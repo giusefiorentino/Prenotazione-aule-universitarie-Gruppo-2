@@ -19,6 +19,21 @@ public class Prenotazione {
     private String codiceSerie; // ID condiviso da tutte le prenotazioni della stessa serie
     private LocalDate dataTermineSerie; // Data limite della serie (valida se ricorrente == true) }
 
+    public Prenotazione(String id, Aula aula, Docente docente, TipoAttivita tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, String codiceSerie, LocalDate dataTermineSerie) {
+        this.id = id;
+        this.aula = aula;
+        this.docente = docente;
+        this.tipo = tipo;
+        this.denominazioneCorso = denominazioneCorso;
+        this.data = data;
+        this.oraInizio = oraInizio;
+        this.oraFine = oraFine;
+        this.ricorrente = ricorrente;
+        this.codiceSerie = codiceSerie;
+        this.dataTermineSerie = dataTermineSerie;
+    }
+    
+
     public String getId() {
         return id;
     }
