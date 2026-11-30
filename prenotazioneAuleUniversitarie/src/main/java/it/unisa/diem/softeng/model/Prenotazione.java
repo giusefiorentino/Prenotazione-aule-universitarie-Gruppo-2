@@ -34,7 +34,6 @@ public class Prenotazione {
         this.dataTermineSerie = dataTermineSerie;
     }
     
-
     public String getId() {
         return id;
     }
@@ -152,5 +151,4 @@ public class Prenotazione {
     public String toString() {
         return "Prenotazione{" + "id=" + id + ", aula=" + aula + ", docente=" + docente + ", tipo=" + tipo + ", denominazioneCorso=" + denominazioneCorso + ", data=" + data + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", codiceSerie=" + codiceSerie + ", dataTermineSerie=" + dataTermineSerie + '}';
     }
-   
 }

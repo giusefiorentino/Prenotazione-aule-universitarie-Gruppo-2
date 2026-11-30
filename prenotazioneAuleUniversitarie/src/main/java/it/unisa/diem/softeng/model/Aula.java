@@ -82,5 +82,4 @@ public class Aula {
     public String toString() {
         return "Aula{" + "id=" + id + ", nome=" + nome + ", edificio=" + edificio + ", piano=" + piano + ", capienza=" + capienza + '}';
     }
-
 }
