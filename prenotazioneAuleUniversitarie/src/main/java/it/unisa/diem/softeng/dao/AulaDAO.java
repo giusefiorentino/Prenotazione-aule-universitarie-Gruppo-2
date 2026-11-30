@@ -1,5 +1,23 @@
 package it.unisa.diem.softeng.dao;
 
-public class AulaDAO {
-    
+import it.unisa.diem.softeng.model.Aula;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AulaDAO implements AulaDAOInterface {
+    private final String dbPath;
+
+    public AulaDAO(String dbPath) {
+        this.dbPath = dbPath;
+    }
+
+    @Override
+    public void salvaTutti(List<Aula> aule) {
+        // Implementazione salvataggio
+    }
+
+    @Override
+    public List<Aula> caricaTutti() {
+        return new ArrayList<>();
+    }
 }
