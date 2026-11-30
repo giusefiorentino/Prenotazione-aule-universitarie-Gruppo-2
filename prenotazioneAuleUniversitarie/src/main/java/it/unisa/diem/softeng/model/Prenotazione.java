@@ -1,4 +1,4 @@
-package it.unisa.diem.softeng.prenotazioneauleuniversitarie;
+package it.unisa.diem.softeng.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

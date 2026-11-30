@@ -1,4 +1,4 @@
-package it.unisa.diem.softeng.prenotazioneauleuniversitarie;
+package it.unisa.diem.softeng.model;
 
 public class Aula {
     private final String id;
@@ -15,7 +15,7 @@ public class Aula {
         this.capienza = capienza;
     }
 
-    public String Id() {
+    public String getId() {
         return id;
     }
 
