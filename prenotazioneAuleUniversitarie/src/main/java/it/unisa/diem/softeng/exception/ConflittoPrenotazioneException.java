@@ -9,7 +9,7 @@ package it.unisa.diem.softeng.exception;
  *
  * @author giuse
  */
-public class ConflittoPrenotazioneException {
+public class ConflittoPrenotazioneException extends Exception {
 
     /**
      * Creates a new instance of <code>ConflittoPrenotazioneException</code>

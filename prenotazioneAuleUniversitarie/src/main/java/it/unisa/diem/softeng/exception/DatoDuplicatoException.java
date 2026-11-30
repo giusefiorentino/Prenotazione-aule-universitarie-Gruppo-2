@@ -9,7 +9,7 @@ package it.unisa.diem.softeng.exception;
  *
  * @author giuse
  */
-public class DatoDuplicatoException {
+public class DatoDuplicatoException extends Exception {
 
     /**
      * Creates a new instance of <code>DatoDuplicatoException</code> without
