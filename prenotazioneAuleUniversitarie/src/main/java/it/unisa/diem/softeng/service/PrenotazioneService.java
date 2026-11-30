@@ -11,7 +11,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class PrenotazioneService {
     private final PrenotazioneDAOInterface prenotazioneDAO;
     private final List<Prenotazione> prenotazioni;
