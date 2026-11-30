@@ -2,6 +2,7 @@ package it.unisa.diem.softeng.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
 
 public class Prenotazione {
     private String id;
@@ -120,6 +121,36 @@ public class Prenotazione {
 
     public void setDataTermineSerie(LocalDate dataTermineSerie) {
         this.dataTermineSerie = dataTermineSerie;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 3;
+        hash = 41 * hash + Objects.hashCode(this.id);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Prenotazione other = (Prenotazione) obj;
+        if (!Objects.equals(this.id, other.id)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "Prenotazione{" + "id=" + id + ", aula=" + aula + ", docente=" + docente + ", tipo=" + tipo + ", denominazioneCorso=" + denominazioneCorso + ", data=" + data + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", codiceSerie=" + codiceSerie + ", dataTermineSerie=" + dataTermineSerie + '}';
     }
    
 }
