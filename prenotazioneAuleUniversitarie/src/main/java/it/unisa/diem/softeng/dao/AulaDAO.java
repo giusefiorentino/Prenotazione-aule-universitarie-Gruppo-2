@@ -7,7 +7,7 @@ package it.unisa.diem.softeng.dao;
 
 /**
  *
- * @author giuse
+ * @author raffa
  */
 public class AulaDAO {
     
