@@ -7,8 +7,8 @@ package it.unisa.diem.softeng.controller;
 
 /**
  *
- * @author giuse
+ * @author raffa
  */
-public class NewClass {
+public class DocenteController {
     
 }

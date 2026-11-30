@@ -9,7 +9,7 @@ package it.unisa.diem.softeng.exception;
  *
  * @author giuse
  */
-public class ValidazioneException {
+public class ValidazioneException extends Exception {
 
     /**
      * Creates a new instance of <code>ValidazioneException</code> without
