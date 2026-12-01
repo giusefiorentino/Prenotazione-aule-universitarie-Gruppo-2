@@ -1,5 +1,84 @@
 package it.unisa.diem.softeng.controller;
 
+import it.unisa.diem.softeng.model.Aula;
+import it.unisa.diem.softeng.model.Docente;
+import it.unisa.diem.softeng.model.Prenotazione;
+import it.unisa.diem.softeng.model.TipoAttivita;
+import it.unisa.diem.softeng.service.AulaService;
+import it.unisa.diem.softeng.service.DocenteService;
+import it.unisa.diem.softeng.service.PrenotazioneService;
+import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+
 public class PrenotazioneController {
-    
+
+    @FXML private TableView<Prenotazione> prenotazioniTable;
+    @FXML private ComboBox<Aula> aulaBox;
+    @FXML private ComboBox<Docente> docenteBox;
+    @FXML private ComboBox<TipoAttivita> tipoBox;
+    @FXML private TextField denominazioneField;
+    @FXML private DatePicker dataPicker;
+    @FXML private TextField oraInizioField;
+    @FXML private TextField oraFineField;
+    @FXML private CheckBox ricorrenteCheckBox;
+    @FXML private DatePicker dataFineRicorrenzaPicker;
+
+    private PrenotazioneService prenotazioneService;
+    private AulaService aulaService;
+    private DocenteService docenteService;
+
+    public void setServices(PrenotazioneService pService, AulaService aService, DocenteService dService) {
+        this.prenotazioneService = pService;
+        this.aulaService = aService;
+        this.docenteService = dService;
+    }
+
+    @FXML
+    public void initialize() {
+        // Popola i ComboBox (Aule, Docenti, TipoAttività)
+    }
+
+    /**
+     * Legge la form e invoca PrenotazioneService per creare una nuova prenotazione.
+     */
+    @FXML
+    private void handleInserisciPrenotazione() {
+        // Inserimento e controllo conflitti
+    }
+
+    /**
+     * Cancella la sola prenotazione selezionata nella tabella.
+     */
+    @FXML
+    private void handleEliminaSingola() {
+        // Elimina riga selezionata
+    }
+
+    /**
+     * Cancella l'intera serie ricorrente associata alla prenotazione selezionata.
+     */
+    @FXML
+    private void handleEliminaSerie() {
+        // Elimina tutte le prenotazioni con lo stesso codiceSerie
+    }
+
+    /**
+     * Filtra la lista delle aule nel ComboBox mostrandone solo alcune libere nello slot orario.
+     */
+    @FXML
+    private void handleFiltraAuleDisponibili() {
+        // Cerca aule libere per data/ora
+    }
+
+    /**
+     * Attiva/Disattiva il campo dataFineRicorrenza in base al CheckBox "ricorrente".
+     */
+    @FXML
+    private void handleToggleRicorrenza() {
+        // Abilita / disabilita dataFineRicorrenzaPicker
+    }
 }
