@@ -15,7 +15,12 @@ public class DocenteService {
         this.docenteDAO = docenteDAO;
         this.docenti = docenteDAO.caricaTutti();
     }
-
+    
+    public String generaEmail(Docente docente){
+        //
+        return "";
+    }
+    
     public void aggiungiDocente(Docente docente) throws DatoDuplicatoException, ValidazioneException {
         // Logica aggiunta
     }
