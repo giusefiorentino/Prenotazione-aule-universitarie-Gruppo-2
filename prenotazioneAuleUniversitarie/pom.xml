@@ -19,4 +19,20 @@
             <version>3.45.1.0</version>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>de.elnarion.util</groupId>
+                <artifactId>plantuml-generator-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <scanPackages>
+                        <scanPackage>it.unisa.diem.softeng</scanPackage>
+                    </scanPackages>
+                    <outputFilename>${project.basedir}/diagramma-classi.puml</outputFilename>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
