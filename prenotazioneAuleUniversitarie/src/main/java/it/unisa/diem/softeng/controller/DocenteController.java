@@ -6,12 +6,16 @@ import it.unisa.diem.softeng.service.PrenotazioneService;
 import java.awt.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 public class DocenteController {
 
     @FXML private TableView<Docente> docentiTable;
+    @FXML private TableColumn<Docente,String> nameCln;
+    @FXML private TableColumn<Docente,String> cognomeCln;
+    @FXML private TableColumn<Docente,String> emailCln;
     @FXML private TextField emailField;
     @FXML private TextField nomeField;
     @FXML private TextField cognomeField;
@@ -19,6 +23,8 @@ public class DocenteController {
     @FXML private Button rimuoviButton;
     @FXML private Button modificaButton;
     @FXML private Button aggiungiButton;
+    @FXML private Button salvaButton;
+    @FXML private Button indietroButton;
 
     private DocenteService docenteService;
     private PrenotazioneService prenotazioneService;

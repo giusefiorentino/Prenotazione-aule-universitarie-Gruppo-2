@@ -15,11 +15,20 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
 
 
 public class PrenotazioneController {
 
     @FXML private TableView<Prenotazione> prenotazioniTable;
+    @FXML private TableColumn<Prenotazione,String> idCln;
+    @FXML private TableColumn<Prenotazione,String> aulaCln;
+    @FXML private TableColumn<Prenotazione,String> docenteCln;
+    @FXML private TableColumn<Prenotazione,String> tipoCln;
+    @FXML private TableColumn<Prenotazione,String> denominazioneCorsoCln;
+    @FXML private TableColumn<Prenotazione,String> dataCln;
+    @FXML private TableColumn<Prenotazione,String> oraInizioCln;
+    @FXML private TableColumn<Prenotazione,String> oraFineCln;
     @FXML private ComboBox<Aula> aulaBox;
     @FXML private ComboBox<Docente> docenteBox;
     @FXML private ComboBox<TipoAttivita> tipoBox;
@@ -32,6 +41,8 @@ public class PrenotazioneController {
     @FXML private Button aggiungiButton;
     @FXML private Button modificaButton;
     @FXML private Button rimuoviButton;
+    @FXML private Button indietroButton;
+    @FXML private Button salvaButton;
     
     private PrenotazioneService prenotazioneService;
     private AulaService aulaService;
