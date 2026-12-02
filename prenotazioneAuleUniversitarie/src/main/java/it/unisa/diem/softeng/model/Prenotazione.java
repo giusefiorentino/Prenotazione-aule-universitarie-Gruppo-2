@@ -5,7 +5,7 @@ import java.time.LocalTime;
 import java.util.Objects;
 
 public class Prenotazione {
-    private String id;
+    private final String id;
     private Aula aula;
     private Docente docente;
     
@@ -16,11 +16,11 @@ public class Prenotazione {
      private LocalTime oraInizio;
     private LocalTime oraFine;
     
-    private boolean ricorrente; // true se fa parte di una serie settimanale
-    private String codiceSerie; // ID condiviso da tutte le prenotazioni della stessa serie
-    private LocalDate dataTermineSerie; // Data limite della serie (valida se ricorrente == true) }
+    private boolean ricorrente; // true se fa parte di una PrenotazioneRicorrente settimanale
+    private String idPrenotazioneRicorrente; // ID condiviso da tutte le prenotazioni della stessa PrenotazioneRicorrente
+    private LocalDate dataTerminePrenotazioneRicorrente; // Data limite della PrenotazioneRicorrente (valida se ricorrente == true) }
 
-    public Prenotazione(String id, Aula aula, Docente docente, TipoAttivita tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, String codiceSerie, LocalDate dataTermineSerie) {
+    public Prenotazione(String id, Aula aula, Docente docente, TipoAttivita tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, String idPrenotazioneRicorrente, LocalDate dataTerminePrenotazioneRicorrente) {
         this.id = id;
         this.aula = aula;
         this.docente = docente;
@@ -30,16 +30,12 @@ public class Prenotazione {
         this.oraInizio = oraInizio;
         this.oraFine = oraFine;
         this.ricorrente = ricorrente;
-        this.codiceSerie = codiceSerie;
-        this.dataTermineSerie = dataTermineSerie;
+        this.idPrenotazioneRicorrente = idPrenotazioneRicorrente;
+        this.dataTerminePrenotazioneRicorrente = dataTerminePrenotazioneRicorrente;
     }
     
     public String getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public Aula getAula() {
@@ -106,20 +102,20 @@ public class Prenotazione {
         this.ricorrente = ricorrente;
     }
 
-    public String getCodiceSerie() {
-        return codiceSerie;
+    public String getIdPrenotazioneRicorrente() {
+        return idPrenotazioneRicorrente;
     }
 
-    public void setCodiceSerie(String codiceSerie) {
-        this.codiceSerie = codiceSerie;
+    public void setIdPrenotazioneRicorrente(String idPrenotazioneRicorrente) {
+        this.idPrenotazioneRicorrente = idPrenotazioneRicorrente;
     }
 
-    public LocalDate getDataTermineSerie() {
-        return dataTermineSerie;
+    public LocalDate getDataTerminePrenotazioneRicorrente() {
+        return dataTerminePrenotazioneRicorrente;
     }
 
-    public void setDataTermineSerie(LocalDate dataTermineSerie) {
-        this.dataTermineSerie = dataTermineSerie;
+    public void setDataTerminePrenotazioneRicorrente(LocalDate dataTerminePrenotazioneRicorrente) {
+        this.dataTerminePrenotazioneRicorrente = dataTerminePrenotazioneRicorrente;
     }
 
     @Override
@@ -149,6 +145,6 @@ public class Prenotazione {
 
     @Override
     public String toString() {
-        return "Prenotazione{" + "id=" + id + ", aula=" + aula + ", docente=" + docente + ", tipo=" + tipo + ", denominazioneCorso=" + denominazioneCorso + ", data=" + data + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", codiceSerie=" + codiceSerie + ", dataTermineSerie=" + dataTermineSerie + '}';
+        return "Prenotazione{" + "id=" + id + ", aula=" + aula + ", docente=" + docente + ", tipo=" + tipo + ", denominazioneCorso=" + denominazioneCorso + ", data=" + data + ", oraInizio=" + oraInizio + ", oraFine=" + oraFine + ", ricorrente=" + ricorrente + ", idPrenotazioneRicorrente=" + idPrenotazioneRicorrente + ", dataTerminePrenotazioneRicorrente=" + dataTerminePrenotazioneRicorrente + '}';
     }
 }
