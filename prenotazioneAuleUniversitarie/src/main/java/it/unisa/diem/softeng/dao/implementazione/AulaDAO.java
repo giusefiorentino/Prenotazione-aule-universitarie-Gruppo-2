@@ -8,8 +8,11 @@ import java.util.List;
 public class AulaDAO implements AulaDAOInterface {
     private final String dbPath;
 
-    public AulaDAO(String dbPath) {
-        this.dbPath = dbPath;
+    public AulaDAO(String url) {
+        if (url == null || url.trim().isEmpty())
+            throw new IllegalArgumentException("Il percorso del database non può essere nullo o vuoto");
+        
+        this.dbPath = url.startsWith("jdbc:sqlite:") ? url : "jdbc:sqlite:" + url;
     }
 
     @Override
