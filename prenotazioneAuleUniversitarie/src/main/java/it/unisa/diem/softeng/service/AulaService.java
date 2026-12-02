@@ -17,6 +17,13 @@ public class AulaService {
         this.aulaDAO = aulaDAO;
         this.aule = aulaDAO.caricaTutti();
     }
+    
+    
+    public String generaID(){
+        
+        return "";
+        
+    }
 
     public void aggiungiAula(Aula aula) throws DatoDuplicatoException, ValidazioneException {
         // Logica aggiunta
@@ -26,7 +33,7 @@ public class AulaService {
         // Logica modifica
     }
 
-    public void eliminaAula(String codiceAula, PrenotazioneService prenotazioneService) {
+    public void eliminaAula(Aula aula) {
         // Logica eliminazione
     }
 

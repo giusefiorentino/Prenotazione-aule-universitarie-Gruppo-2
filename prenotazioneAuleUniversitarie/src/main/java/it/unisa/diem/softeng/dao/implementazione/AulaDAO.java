@@ -1,5 +1,6 @@
-package it.unisa.diem.softeng.dao;
+package it.unisa.diem.softeng.dao.implementazione;
 
+import it.unisa.diem.softeng.dao.AulaDAOInterface;
 import it.unisa.diem.softeng.model.Aula;
 import java.util.ArrayList;
 import java.util.List;

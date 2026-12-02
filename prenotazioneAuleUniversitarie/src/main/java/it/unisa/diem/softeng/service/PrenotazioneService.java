@@ -32,7 +32,7 @@ public class PrenotazioneService {
         // Cancellazione singola
     }
 
-    public void cancellaSeriePrenotazioni(String codiceSerie) {
+    public void cancellaPrenotazioniRicorrenti(String idPrenotazioneRicorrente) {
         // Cancellazione serie
     }
 

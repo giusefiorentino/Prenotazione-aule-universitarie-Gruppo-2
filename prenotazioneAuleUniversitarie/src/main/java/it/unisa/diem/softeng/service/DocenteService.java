@@ -16,12 +16,12 @@ public class DocenteService {
         this.docenti = docenteDAO.caricaTutti();
     }
     
-    public String generaEmail(Docente docente){
+    public String generaEmail(String nome, String cognome){
         //
         return "";
     }
     
-    public void aggiungiDocente(Docente docente) throws DatoDuplicatoException, ValidazioneException {
+    public void aggiungiDocente(String nome, String cognome) throws DatoDuplicatoException, ValidazioneException {
         // Logica aggiunta
     }
 
@@ -29,7 +29,7 @@ public class DocenteService {
         // Logica modifica
     }
 
-    public void eliminaDocente(String email, PrenotazioneService prenotazioneService) {
+    public void eliminaDocente(Docente docente) {
         // Logica eliminazione
     }
 
