@@ -7,12 +7,15 @@ import it.unisa.diem.softeng.model.TipoAttivita;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.awt.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Button;
+
 
 public class PrenotazioneController {
 
@@ -26,7 +29,10 @@ public class PrenotazioneController {
     @FXML private TextField oraFineField;
     @FXML private CheckBox ricorrenteCheckBox;
     @FXML private DatePicker dataFineRicorrenzaPicker;
-
+    @FXML private Button aggiungiButton;
+    @FXML private Button modificaButton;
+    @FXML private Button rimuoviButton;
+    
     private PrenotazioneService prenotazioneService;
     private AulaService aulaService;
     private DocenteService docenteService;
@@ -46,7 +52,7 @@ public class PrenotazioneController {
      * Legge la form e invoca PrenotazioneService per creare una nuova prenotazione.
      */
     @FXML
-    private void handleInserisciPrenotazione() {
+    private void handleInserisciPrenotazione(ActionEvent event) {
         // Inserimento e controllo conflitti
     }
 
@@ -54,7 +60,7 @@ public class PrenotazioneController {
      * Cancella la sola prenotazione selezionata nella tabella.
      */
     @FXML
-    private void handleEliminaSingola() {
+    private void handleEliminaSingola(ActionEvent event) {
         // Elimina riga selezionata
     }
 
@@ -62,7 +68,7 @@ public class PrenotazioneController {
      * Cancella l'intera serie ricorrente associata alla prenotazione selezionata.
      */
     @FXML
-    private void handleEliminaSerie() {
+    private void handleEliminaSerie(ActionEvent event) {
         // Elimina tutte le prenotazioni con lo stesso codiceSerie
     }
 
@@ -70,7 +76,7 @@ public class PrenotazioneController {
      * Filtra la lista delle aule nel ComboBox mostrandone solo alcune libere nello slot orario.
      */
     @FXML
-    private void handleFiltraAuleDisponibili() {
+    private void handleFiltraAuleDisponibili(ActionEvent event) {
         // Cerca aule libere per data/ora
     }
 
@@ -78,7 +84,17 @@ public class PrenotazioneController {
      * Attiva/Disattiva il campo dataFineRicorrenza in base al CheckBox "ricorrente".
      */
     @FXML
-    private void handleToggleRicorrenza() {
+    private void handleToggleRicorrenza(ActionEvent event) {
         // Abilita / disabilita dataFineRicorrenzaPicker
+    }
+    
+    @FXML
+    private void handleModificaPrenotazione(ActionEvent event){
+        
+    }
+    
+    @FXML
+    private void handleSalvaPrenotazione(ActionEvent event){
+        
     }
 }

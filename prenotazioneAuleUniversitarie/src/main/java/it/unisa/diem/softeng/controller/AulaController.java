@@ -3,7 +3,9 @@ package it.unisa.diem.softeng.controller;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.awt.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -16,6 +18,10 @@ public class AulaController {
     @FXML private TextField pianoField;
     @FXML private TextField capienzaField;
     @FXML private TextField cercaField;
+    @FXML private Button rimuoviButton;
+    @FXML private Button modificaButton;
+    @FXML private Button aggiungiButton;
+    
 
     private AulaService aulaService;
     private PrenotazioneService prenotazioneService;
@@ -34,7 +40,7 @@ public class AulaController {
      * Gestisce l'aggiunta o la modifica di un'aula leggendo dai campi form.
      */
     @FXML
-    private void handleSalvaAula() {
+    private void handleAggiungiAula(ActionEvent event) {
         // Inserimento / Modifica
     }
 
@@ -42,7 +48,7 @@ public class AulaController {
      * Gestisce l'eliminazione dell'aula selezionata nella TableView.
      */
     @FXML
-    private void handleEliminaAula() {
+    private void handleEliminaAula(ActionEvent event) {
         // Cancellazione aula e relative prenotazioni collegate
     }
 
@@ -50,22 +56,25 @@ public class AulaController {
      * Filtra l'elenco delle aule in tabella in base al testo inserito.
      */
     @FXML
-    private void handleCercaAula() {
+    private void handleCercaAula(ActionEvent event) {
         // Ricerca/Filtro
-    }
-
-    /**
-     * Pulisce i campi di testo del modulo e deseleziona la tabella.
-     */
-    @FXML
-    private void handlePulisciForm() {
-        // Reset form
     }
 
     /**
      * Popola i campi di testo quando l'utente seleziona una riga della tabella.
      */
-    private void popolaCampiDaTabella(Aula aulaSelezionata) {
+    @FXML
+    private void popolaCampiDaTabella(ActionEvent event) {
         // Helper per la modifica
+    }
+    
+    @FXML
+    private void handleModificaAula(ActionEvent event){
+        
+    }
+    
+    @FXML
+    private void handleSalvaAula(ActionEvent event){
+        
     }
 }
