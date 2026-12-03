@@ -18,7 +18,7 @@ public class Prenotazione {
     
     private boolean ricorrente; // true se fa parte di una PrenotazioneRicorrente settimanale
     private String idPrenotazioneRicorrente; // ID condiviso da tutte le prenotazioni della stessa PrenotazioneRicorrente
-    private LocalDate dataTerminePrenotazioneRicorrente; // Data limite della PrenotazioneRicorrente (valida se ricorrente == true) }
+    private LocalDate dataTerminePrenotazioneRicorrente; // Data limite della PrenotazioneRicorrente (valida se ricorrente == true) 
 
     public Prenotazione(String id, Aula aula, Docente docente, TipoAttivita tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, String idPrenotazioneRicorrente, LocalDate dataTerminePrenotazioneRicorrente) {
         this.id = id;

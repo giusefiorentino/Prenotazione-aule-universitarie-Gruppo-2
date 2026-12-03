@@ -3,7 +3,7 @@ package it.unisa.diem.softeng.controller;
 import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
-import java.awt.event.ActionEvent;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
@@ -63,13 +63,6 @@ public class DocenteController {
         // Cerca docente
     }
 
-    /**
-     * Pulisce i campi di testo.
-     */
-    @FXML
-    private void handlePulisciForm(ActionEvent event) {
-        // Reset form
-    }
     
     @FXML
     private void handleAggiungiDocente(ActionEvent event){

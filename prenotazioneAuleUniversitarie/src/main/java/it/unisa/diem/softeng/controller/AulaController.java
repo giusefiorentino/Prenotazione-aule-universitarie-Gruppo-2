@@ -3,7 +3,7 @@ package it.unisa.diem.softeng.controller;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
-import java.awt.event.ActionEvent;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
@@ -16,8 +16,8 @@ public class AulaController {
     @FXML private TableColumn<Aula,String> nomeCln;
     @FXML private TableColumn<Aula,String> idCln;
     @FXML private TableColumn<Aula,String> edificioCln;
-    @FXML private TableColumn<Aula,String> pianoCln;
-    @FXML private TableColumn<Aula,String> capienzaCln;
+    @FXML private TableColumn<Aula,Integer> pianoCln;
+    @FXML private TableColumn<Aula,Integer> capienzaCln;
     @FXML private TextField codiceField;
     @FXML private TextField nomeField;
     @FXML private TextField edificioField;
@@ -68,13 +68,6 @@ public class AulaController {
         // Ricerca/Filtro
     }
 
-    /**
-     * Popola i campi di testo quando l'utente seleziona una riga della tabella.
-     */
-    @FXML
-    private void popolaCampiDaTabella(ActionEvent event) {
-        // Helper per la modifica
-    }
     
     @FXML
     private void handleModificaAula(ActionEvent event){

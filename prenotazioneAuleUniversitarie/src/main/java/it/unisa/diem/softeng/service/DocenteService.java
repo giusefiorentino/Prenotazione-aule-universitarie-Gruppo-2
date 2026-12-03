@@ -21,7 +21,7 @@ public class DocenteService {
         return "";
     }
     
-    public void aggiungiDocente(String nome, String cognome) throws DatoDuplicatoException, ValidazioneException {
+    public void aggiungiDocente(Docente docente) throws DatoDuplicatoException, ValidazioneException {
         // Logica aggiunta
     }
 

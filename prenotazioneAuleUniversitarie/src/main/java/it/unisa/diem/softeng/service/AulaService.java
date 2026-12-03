@@ -40,8 +40,10 @@ public class AulaService {
     public List<Aula> cercaAule(String filtroTesto, int capienzaMinima) {
         return new ArrayList<>();
     }
-
-    public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, PrenotazioneService prenotazioneService) {
+    
+    
+    //solo lista degli id delle aule occupate per evitare accoppiamento
+    public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, List<String> idAuleOccupate) {
         return new ArrayList<>();
     }
 
