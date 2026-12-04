@@ -14,7 +14,11 @@ import java.util.Objects;
 
 /**
  * @brief Rappresenta un docente di un dipartimento universitario
-*/
+ * 
+ * @invariant email != null && !email.trim().isEmpty()
+ * @invariant nome != null && !nome.trim().isEmpty()
+ * @invariant cognome != null && !cognome.trim().isEmpty()
+ */
 public class Docente{
     private final String email; /**< Email univoca del docente */
     private String nome; /**< Nome del docente */
@@ -22,6 +26,11 @@ public class Docente{
     
     /**
      * @brief Costruttore della classe Docente, serve ad istanziare un nuovo oggetto della classe Docente
+     * 
+     * @pre email != null && !email.trim().isEmpty()
+     * @pre nome != null && !nome.trim().isEmpty()
+     * @pre cognome != null && !cognome.trim().isEmpty()
+     * @post Viene creata una nuova istanza valida di Docente con gli attributi inizializzati ai valori passati come parametri.
      * 
      * @param[in] email Indirizzo mail univoco del docente
      * @param[in] nome Nome del docente
@@ -61,19 +70,25 @@ public class Docente{
     }
 
     /**
-     * @brief Imposta il nome del docente
-     * 
-     * @param[in] nome Il nuovo nome da assegnare al docente
-     */
+   * @brief Imposta il nome del docente
+   * 
+   * @pre nome != null && !nome.trim().isEmpty()
+   * @post L'attributo nome è aggiornato al nuovo valore fornito.
+   * 
+   * @param[in] nome Il nuovo nome da assegnare al docente
+   */
     public void setNome(String nome) {
         this.nome = nome;
     }
 
     /**
-     * @brief Imposta il cognome del docente
-     * 
-     * @param[in] cognome Il nuovo cognome da assegnare al docente
-     */
+   * @brief Imposta il cognome del docente
+   * 
+   * @pre cognome != null && !cognome.trim().isEmpty()
+   * @post L'attributo cognome è aggiornato al nuovo valore fornito.
+   * 
+   * @param[in] cognome Il nuovo cognome da assegnare al docente
+   */
     public void setCognome(String cognome) {
         this.cognome = cognome;
     }

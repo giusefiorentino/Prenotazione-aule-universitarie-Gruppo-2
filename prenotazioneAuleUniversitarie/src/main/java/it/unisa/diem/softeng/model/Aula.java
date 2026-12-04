@@ -14,6 +14,11 @@ import java.util.Objects;
 
 /**
  * @brief Rappresenta un'aula di un dipartimento universitario
+ * 
+ * @invariant id != null && !id.trim().isEmpty()
+ * @invariant nome != null && !nome.trim().isEmpty()
+ * @invariant edificio != null && !edificio.trim().isEmpty()
+ * @invariant capienza > 0
 */
 public class Aula {
     private final String id; /**< Codice identificativo univoco dell'aula */
@@ -24,6 +29,12 @@ public class Aula {
 
     /**
      * @brief Costruttore della classe Aula, serve ad istanziare un nuovo oggetto della classe Aula
+     * 
+     * @pre id != null && !id.trim().isEmpty()
+     * @pre nome != null && !nome.trim().isEmpty()
+     * @pre edificio != null && !edificio.trim().isEmpty()
+     * @pre capienza > 0
+     * @post Viene creata una nuova istanza valida di Aula con gli attributi inizializzati ai valori passati come parametri.
      * 
      * @param[in] id codice identificativo univoco
      * @param[in] nome nome dell'aula
@@ -87,6 +98,9 @@ public class Aula {
     /**
      * @brief Imposta il nome dell'aula
      * 
+     * @pre nome != null && !nome.trim().isEmpty()
+     * @post L'attributo nome è aggiornato al nuovo valore fornito.
+     * 
      * @param[in] nome Il nuovo nome da assegnare all'aula
      */
     public void setNome(String nome) {
@@ -95,6 +109,9 @@ public class Aula {
 
     /**
      * @brief Imposta l'edificio dell'aula
+     * 
+     * @pre edificio != null && !edificio.trim().isEmpty()
+     * @post L'attributo edificio è aggiornato al nuovo valore fornito.
      * 
      * @param[in] edificio Il nuovo edificio da assegnare all'aula
      */
@@ -113,6 +130,9 @@ public class Aula {
 
     /**
      * @brief Imposta la capienza dell'aula
+     * 
+     * @pre capienza > 0
+     * @post L'attributo capienza è aggiornato al nuovo valore fornito.
      * 
      * @param[in] capienza La nuova capienza da assegnare all'aula
      */

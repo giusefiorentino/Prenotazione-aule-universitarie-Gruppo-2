@@ -16,7 +16,16 @@ import java.util.Objects;
 
 /**
  * @brief Rappresenta una prenotazione da parte di un docente di un'aula di un dipartimento universitario
-*/
+ * 
+ * @invariant id != null && !id.trim().isEmpty()
+ * @invariant aula != null
+ * @invariant docente != null
+ * @invariant tipo != null
+ * @invariant denominazioneCorso != null && !denominazioneCorso.trim().isEmpty()
+ * @invariant data != null
+ * @invariant oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
+ * @invariant !ricorrente || (idPrenotazioneRicorrente != null && !idPrenotazioneRicorrente.trim().isEmpty() && dataTerminePrenotazioneRicorrente != null && !dataTerminePrenotazioneRicorrente.isBefore(data))
+ */
 public class Prenotazione {
     private final String id; /**< Codice identificativo univoco della prenotazione */
     private Aula aula; /**< Aula prenotata */
@@ -35,6 +44,13 @@ public class Prenotazione {
 
     /**
      * @brief Costruttore della classe Prenotazione, serve ad istanziare un nuovo oggetto della classe Prenotazione
+     * 
+     * @pre id != null && !id.trim().isEmpty()
+     * @pre aula != null && docente != null && tipo != null
+     * @pre denominazioneCorso != null && !denominazioneCorso.trim().isEmpty()
+     * @pre data != null && oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
+     * @pre !ricorrente || (idPrenotazioneRicorrente != null && !idPrenotazioneRicorrente.trim().isEmpty() && dataTerminePrenotazioneRicorrente != null && !dataTerminePrenotazioneRicorrente.isBefore(data))
+     * @post Viene creata una nuova istanza valida di Prenotazione con gli attributi inizializzati ai valori passati come parametri.
      * 
      * @param[in] id Codice identificativo univoco
      * @param[in] aula Aula prenotata 
@@ -164,6 +180,9 @@ public class Prenotazione {
     /**
      * @brief Imposta l'aula della prenotazione
      * 
+     * @pre aula != null
+     * @post L'attributo aula è aggiornato al nuovo valore fornito.
+     * 
      * @param[in] aula La nuova aula da assegnare alla prenotazione
      */
     public void setAula(Aula aula) {
@@ -172,6 +191,9 @@ public class Prenotazione {
     
     /**
      * @brief Imposta il docente responsabile della prenotazione
+     * 
+     * @pre docente != null
+     * @post L'attributo docente è aggiornato al nuovo valore fornito.
      * 
      * @param[in] docente Il nuovo docente da assegnare alla prenotazione
      */
@@ -182,6 +204,9 @@ public class Prenotazione {
     /**
      * @brief Imposta il tipo di attività della prenotazione
      * 
+     * @pre tipo != null
+     * @post L'attributo tipo è aggiornato al nuovo valore fornito.
+     * 
      * @param[in] tipo Il nuovo tipo da assegnare alla prenotazione
      */
     public void setTipo(TipoAttivita tipo) {
@@ -190,6 +215,9 @@ public class Prenotazione {
 
     /**
      * @brief Imposta la denominazione del corso della prenotazione
+     * 
+     * @pre denominazioneCorso != null && !denominazioneCorso.trim().isEmpty()
+     * @post L'attributo denominazioneCorso è aggiornato al nuovo valore fornito.
      * 
      * @param[in] denominazioneCorso La nuova denominazione del corso da assegnare alla prenotazione
      */
@@ -200,6 +228,9 @@ public class Prenotazione {
     /**
      * @brief Imposta la data della prenotazione
      * 
+     * @pre data != null
+     * @post L'attributo data è aggiornato al nuovo valore fornito.
+     * 
      * @param[in] data La nuova data da assegnare alla prenotazione
      */
     public void setData(LocalDate data) {
@@ -209,6 +240,9 @@ public class Prenotazione {
     /**
      * @brief Imposta l'ora di inizio della prenotazione
      * 
+     * @pre oraInizio != null && (this.oraFine == null || oraInizio.isBefore(this.oraFine))
+     * @post L'attributo oraInizio è aggiornato al nuovo valore fornito.
+     * 
      * @param[in] oraInizio La nuova ora d'inizio da assegnare alla prenotazione
      */
     public void setOraInizio(LocalTime oraInizio) {
@@ -217,6 +251,9 @@ public class Prenotazione {
 
     /**
      * @brief Imposta l'ora di fine della prenotazione
+     * 
+     * @pre oraFine != null && (this.oraInizio == null || this.oraInizio.isBefore(oraFine))
+     * @post L'attributo oraFine è aggiornato al nuovo valore fornito.
      * 
      * @param[in] oraFine La nuova ora di fine da assegnare alla prenotazione
      */
