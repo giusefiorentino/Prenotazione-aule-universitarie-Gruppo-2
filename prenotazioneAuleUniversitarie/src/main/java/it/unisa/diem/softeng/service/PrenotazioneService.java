@@ -27,6 +27,11 @@ import java.util.List;
  * Si occupa di verificare che i dati delle prenotazioni siano corretti (es. assenza di sovrapposizioni),
  * mantiene aggiornata la lista delle prenotazioni in memoria e comunica con il DAO
  * per salvare o recuperare i dati dal meccanismo per la persistenza.
+ * 
+ * @invariant prenotazioneDAO != null
+ * @invariant prenotazioni != null
+ * @invariant La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo stesso id,
+ * né prenotazioni sovrapposte nella stessa data per la stessa aula o lo stesso docente.
  */
 public class PrenotazioneService {
     private final PrenotazioneDAOInterface prenotazioneDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente. */
@@ -34,6 +39,10 @@ public class PrenotazioneService {
 
     /**
      * @brief Costruttore della classe PrenotazioneService, serve ad istanziare un nuovo oggetto della classe PrenotazioneService.
+     * 
+     * @pre prenotazioneDAO != null
+     * @post L'istanza di PrenotazioneService è inizializzata con il DAO specificato e la lista prenotazioni
+     * contiene i dati caricati dalla persistenza.
      * 
      * @param[in] prenotazioneDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
@@ -45,6 +54,10 @@ public class PrenotazioneService {
     /**
      * @brief Inserisce una prenotazione all'interno del suo attributo prenotazioni e al meccanismo 
      * per la persistenza solo se è verificata la validità dei dati.
+     * 
+     * @pre prenotazione != null
+     * @post Se la prenotazione è valida e priva di conflitti (anche per eventuali occorrenze ricorrenti),
+     * viene aggiunta alla lista prenotazionie salvata tramite prenotazioneDAO; in caso di eccezione, lo stato rimane invariato.
      * 
      * @param[in] prenotazione Oggetto che verrà potenzialmente inserito nella lista.
      * @throws ConflittoPrenotazioneException Viene lanciata se la prenotazione entra in conflitto 
@@ -59,6 +72,10 @@ public class PrenotazioneService {
      * @brief Aggiorna i dati di una prenotazione già esistente nel meccanismo per la persistenza e nella lista,
      * individuandola tramite il suo id e sovrascrivendo gli altri attributi.
      * 
+     * @pre prenotazione != null
+     * @post Se i dati sono validi, l'id esiste e non sussistono conflitti,la prenotazione corrispondente
+     * viene aggiornata in memoria e salvata tramite prenotazioneDAO; in caso di eccezione, lo stato rimane invariato.
+     * 
      * @param[in] prenotazione Oggetto Prenotazione contenente l'id della prenotazione da modificare e i nuovi valori degli attributi.
      * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori.
      * @throws ConflittoPrenotazioneException Viene lanciata se la prenotazione entra in conflitto
@@ -72,6 +89,10 @@ public class PrenotazioneService {
      * @brief Elimina una prenotazione già esistente nel meccanismo per la persistenza e nella lista,
      * individuandola tramite il suo id.
      * 
+     * @pre idPrenotazione != null && !idPrenotazione.trim().isEmpty()
+     * @post La prenotazione con id corrispondente non è più presente
+     * nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.
+     * 
      * @param[in] idPrenotazione Stringa contenente l'id della prenotazione da eliminare.
      */
     public void cancellaPrenotazioneSingola(String idPrenotazione) {
@@ -81,6 +102,10 @@ public class PrenotazioneService {
     /**
      * @brief Elimina dal meccanismo per la persistenza e dalla lista tutte le prenotazioni con attributo 
      * idPrenotazioneRicorrente uguale a quello passato come parametro.
+     *
+     * @pre idPrenotazioneRicorrente != null && !idPrenotazioneRicorrente.trim().isEmpty()
+     * @post Nessuna prenotazione con idPrenotazioneRicorrente corrispondente è più presente
+     * nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.
      * 
      * @param[in] idPrenotazioneRicorrente Stringa contenente l'id della prenotazione ricorrente da eliminare.
      */
@@ -92,6 +117,10 @@ public class PrenotazioneService {
      * @brief Elimina tutte le prenotazioni associate a una specifica aula dal meccanismo
      * per la persistenza e dalla lista, individuandole tramite il codice dell'aula.
      * 
+     * @pre idAula != null && !idAula.trim().isEmpty()
+     * @post Nessuna prenotazione riferita all'aula con idAula è più presente 
+     * nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.
+     * 
      * @param[in] idAula Codice identificativo univoco dell'aula utilizzata per individuare le prenotazioni da eliminare.
      */
     public void cancellaPrenotazioniPerAula(String idAula) {
@@ -102,6 +131,10 @@ public class PrenotazioneService {
      * @brief Elimina tutte le prenotazioni associate ad uno specifico docente dal meccanismo
      * per la persistenza e dalla lista, individuandole tramite l'email del docente.
      * 
+     * @pre emailDocente != null && !emailDocente.trim().isEmpty()
+     * @post Nessuna prenotazione riferita al docente con emailDocente è più presente 
+     * nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.
+     * 
      * @param[in] emailDocente Stringa rappresentativa dell'email univoca del docente
      * utilizzata per individuare le prenotazioni da eliminare.
      */
@@ -111,8 +144,12 @@ public class PrenotazioneService {
 
     /**
      * @brief Verifica se esiste una sovrapposizione temporale nella data e fascia oraria indicate
-     *        per l'aula o per il docente specificati.
+     * per l'aula o per il docente specificati.
      *
+     * @pre data != null && oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
+     * @post Restituisce true se e solo se esiste almeno una prenotazione (con id diverso da idEscluso) nella stessa data e 
+     * con fascia oraria sovrapposta sulla stessa aula o sullo stesso docente, senza modificare lo stato interno.
+     * 
      * @param[in] aula Aula per cui verificare eventuali prenotazioni sovrapposte.
      * @param[in] docente Docente per cui verificare eventuali impegni contemporanei.
      * @param[in] data Data della prenotazione da controllare.
@@ -131,6 +168,9 @@ public class PrenotazioneService {
      *        Le prenotazioni vengono filtrate solo per i parametri diversi da null; se tutti i parametri
      *        sono null, viene restituita l'intera lista delle prenotazioni esistenti.
      * 
+     * @post Restituisce una lista non nulla contenente tutte e sole le prenotazioni in prenotazioni
+     * che corrispondono ai filtri specificati, senza modificare lo stato interno.
+     * 
      * @param[in] aula Aula per cui filtrare le prenotazioni (se null, non viene applicato alcun filtro sull'aula).
      * @param[in] docente Docente per cui filtrare le prenotazioni (se null, non viene applicato alcun filtro sul docente).
      * @return Lista delle prenotazioni filtrate (lista vuota se nessuna prenotazione soddisfa i criteri).
@@ -142,6 +182,8 @@ public class PrenotazioneService {
 
     /**
      * @brief Restituisce tutte le prenotazioni presenti nel meccanismo per la persistenza.
+     * 
+     * @post Restituisce una lista non nulla contenente le prenotazioni gestite dal service.
      * 
      * @return lista delle prenotazioni presenti nel meccanismo per la persistenza.
      */
