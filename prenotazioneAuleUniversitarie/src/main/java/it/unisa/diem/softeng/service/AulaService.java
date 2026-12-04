@@ -1,6 +1,6 @@
 /**
  * @file AulaService.java
- * @brief   Definizione della classe AulaService
+ * @brief   Definizione della classe AulaService.
  *          
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
  * 
@@ -27,13 +27,13 @@ import java.util.List;
  * per salvare o recuperare i dati dal meccanismo per la persistenza.
  */
 public class AulaService {
-    private final AulaDAOInterface aulaDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente */
-    private final List<Aula> aule; /**< Collezione di aule presenti nel dipartimento universitario*/
+    private final AulaDAOInterface aulaDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente. */
+    private final List<Aula> aule; /**< Collezione di aule presenti nel dipartimento universitario. */
 
     /**
-     * @brief Costruttore della classe AulaService, serve ad istanziare un nuovo oggetto della classe AulaService
+     * @brief Costruttore della classe AulaService, serve ad istanziare un nuovo oggetto della classe AulaService.
      * 
-     * @param[in] aulaDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente
+     * @param[in] aulaDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
     public AulaService(AulaDAOInterface aulaDAO) {
         this.aulaDAO = aulaDAO;
@@ -41,9 +41,9 @@ public class AulaService {
     }
     
     /**
-     * @brief Restituisce un codice identificativo univoco da assegnare ad un'aula
+     * @brief Restituisce un codice identificativo univoco da assegnare ad un'aula.
      * 
-     * @return Codice identificativo univoco
+     * @return Codice identificativo univoco.
      */
     public String generaID(){
         
@@ -52,11 +52,11 @@ public class AulaService {
     }
 
     /**
-     * @brief Aggiunge un'aula al suo attributo aule e al meccanismo per la persistenza solo se è verificata la validità dei dati
+     * @brief Aggiunge un'aula al suo attributo aule e al meccanismo per la persistenza solo se è verificata la validità dei dati.
      * 
-     * @param[in] aula Oggetto che verrà potenzialmente inserito nella lista
-     * @throws DatoDuplicatoException Viene lanciata se il dato è già presente in elenco
-     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori
+     * @param[in] aula Oggetto che verrà potenzialmente inserito nella lista.
+     * @throws DatoDuplicatoException Viene lanciata se il dato è già presente in elenco.
+     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori.
      */
     public void aggiungiAula(Aula aula) throws DatoDuplicatoException, ValidazioneException {
         // Logica aggiunta
@@ -67,7 +67,7 @@ public class AulaService {
      * individuandola tramite il suo id e sovrascrivendo gli altri attributi.
      * 
      * @param[in] aula Oggetto Aula contenente l'id dell'aula da modificare e i nuovi valori degli attributi.
-     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori
+     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori..
      */
     public void modificaAula(Aula aula) throws ValidazioneException {
         // Logica modifica
@@ -99,20 +99,20 @@ public class AulaService {
      * @brief Cerca le aule disponibili in una determinata data, potendo specificare ora di inizio, fine.
      * Viene passata come parametro anche la lista delle aule occupate.
      * 
-     * @param[in] data Data per cui verificare la disponibilità delle aule
-     * @param[in] oraInizio Ora d'inizio della fascia oraria richiesta
-     * @param[in] oraFine Ora di fine della fascia oraria richiesta
-     * @param[in] idAuleOccupate Codici identificativi univoci delle aule occupate per data e fascia oraria richiesta
-     * @return Lista delle aule disponibili in data e fascia oraria richiesta
+     * @param[in] data Data per cui verificare la disponibilità delle aule.
+     * @param[in] oraInizio Ora d'inizio della fascia oraria richiesta.
+     * @param[in] oraFine Ora di fine della fascia oraria richiesta.
+     * @param[in] idAuleOccupate Codici identificativi univoci delle aule occupate per data e fascia oraria richiesta.
+     * @return Lista delle aule disponibili in data e fascia oraria richiesta.
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, List<String> idAuleOccupate) {
         return new ArrayList<>();
     }
 
     /**
-     * @brief Restituisce tutte le aule presenti nel meccanismo per la persistenza
+     * @brief Restituisce tutte le aule presenti nel meccanismo per la persistenza.
      * 
-     * @return lista delle aule presenti nel meccanismo per la persistenza
+     * @return lista delle aule presenti nel meccanismo per la persistenza.
      */
     public List<Aula> getTutteAule() {
         return aule;

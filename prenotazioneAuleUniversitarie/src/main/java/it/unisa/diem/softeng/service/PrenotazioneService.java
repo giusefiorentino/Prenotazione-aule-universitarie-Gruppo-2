@@ -1,6 +1,6 @@
 /**
  * @file PrenotazioneService.java
- * @brief   Definizione della classe PrenotazioneService
+ * @brief   Definizione della classe PrenotazioneService.
  *          
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
  * 
@@ -29,8 +29,8 @@ import java.util.List;
  * per salvare o recuperare i dati dal meccanismo per la persistenza.
  */
 public class PrenotazioneService {
-    private final PrenotazioneDAOInterface prenotazioneDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente */
-    private final List<Prenotazione> prenotazioni; /**< Collezione di prenotazioni presenti nel dipartimento universitario*/
+    private final PrenotazioneDAOInterface prenotazioneDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente. */
+    private final List<Prenotazione> prenotazioni; /**< Collezione di prenotazioni presenti nel dipartimento universitario. */
 
     /**
      * @brief Costruttore della classe PrenotazioneService, serve ad istanziare un nuovo oggetto della classe PrenotazioneService.
@@ -92,7 +92,7 @@ public class PrenotazioneService {
      * @brief Elimina tutte le prenotazioni associate a una specifica aula dal meccanismo
      * per la persistenza e dalla lista, individuandole tramite il codice dell'aula.
      * 
-     * @param[in] idAula Codice identificativo univoco dell'aula utilizzata per individuare le prenotazioni da eliminare
+     * @param[in] idAula Codice identificativo univoco dell'aula utilizzata per individuare le prenotazioni da eliminare.
      */
     public void cancellaPrenotazioniPerAula(String idAula) {
         // Cancellazione a cascata

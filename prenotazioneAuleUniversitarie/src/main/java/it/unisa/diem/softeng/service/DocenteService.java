@@ -1,6 +1,6 @@
 /**
  * @file DocenteService.java
- * @brief   Definizione della classe DocenteService
+ * @brief   Definizione della classe DocenteService.
  *          
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
  * 
@@ -25,13 +25,13 @@ import java.util.List;
  * per salvare o recuperare i dati dal meccanismo per la persistenza.
  */
 public class DocenteService {
-    private final DocenteDAOInterface docenteDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente */
-    private final List<Docente> docenti; /**< Collezione di docenti presenti nel dipartimento universitario*/
+    private final DocenteDAOInterface docenteDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente. */
+    private final List<Docente> docenti; /**< Collezione di docenti presenti nel dipartimento universitario. */
 
     /**
-     * @brief Costruttore della classe DocenteService, serve ad istanziare un nuovo oggetto della classe DocenteService
+     * @brief Costruttore della classe DocenteService, serve ad istanziare un nuovo oggetto della classe DocenteService.
      * 
-     * @param[in] docenteDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente
+     * @param[in] docenteDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
     public DocenteService(DocenteDAOInterface docenteDAO) {
         this.docenteDAO = docenteDAO;
@@ -39,11 +39,11 @@ public class DocenteService {
     }
     
     /**
-     * @brief Restituisce una email istituzionale univoca da assegnare ad un docente
+     * @brief Restituisce una email istituzionale univoca da assegnare ad un docente.
      * 
-     * @param[in] nome Nome del docente
-     * @param[in] cognome Cognome del docente
-     * @return Email istituzionale univoca
+     * @param[in] nome Nome del docente.
+     * @param[in] cognome Cognome del docente.
+     * @return Email istituzionale univoca.
      */
     public String generaEmail(String nome, String cognome){
         //
@@ -51,11 +51,11 @@ public class DocenteService {
     }
     
     /**
-     * @brief Aggiunge un docente al suo attributo docenti e al meccanismo per la persistenza solo se è verificata la validità dei dati
+     * @brief Aggiunge un docente al suo attributo docenti e al meccanismo per la persistenza solo se è verificata la validità dei dati.
      * 
-     * @param[in] docente Oggetto che verrà potenzialmente inserito nella lista
-     * @throws DatoDuplicatoException Viene lanciata se il dato è già presente in elenco
-     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori
+     * @param[in] docente Oggetto che verrà potenzialmente inserito nella lista.
+     * @throws DatoDuplicatoException Viene lanciata se il dato è già presente in elenco.
+     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori.
      */
     public void aggiungiDocente(Docente docente) throws DatoDuplicatoException, ValidazioneException {
         // Logica aggiunta
@@ -66,7 +66,7 @@ public class DocenteService {
      * individuandolo tramite la sua email e sovrascrivendo gli altri attributi.
      * 
      * @param[in] docente Oggetto Docente contenente la mail del docente da modificare e i nuovi valori degli attributi.
-     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori
+     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori.
      */
     public void modificaDocente(Docente docente) throws ValidazioneException {
         // Logica modifica
@@ -93,18 +93,18 @@ public class DocenteService {
     }
 
     /**
-     * @brief Ritorna una lista di docenti ordinata per cognome e poi nome
+     * @brief Ritorna una lista di docenti ordinata per cognome e poi nome.
      * 
-     * @return Lista ordinata per cognome e nome dei docenti
+     * @return Lista ordinata per cognome e nome dei docenti.
      */
     public List<Docente> getDocentiOrdinatiPerCognome() {
         return new ArrayList<>();
     }
 
     /**
-     * @brief Restituisce tutti i docenti presenti nel meccanismo per la persistenza
+     * @brief Restituisce tutti i docenti presenti nel meccanismo per la persistenza.
      * 
-     * @return lista dei docenti presenti nel meccanismo per la persistenza
+     * @return lista dei docenti presenti nel meccanismo per la persistenza.
      */
     public List<Docente> getTuttiDocenti() {
         return docenti;
