@@ -1,14 +1,36 @@
+/**
+ * @file Aula.java
+ * @brief   Definizione della classe Aula
+ *          
+ * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
+ * 
+ * @author Gruppo2
+ * 
+ * 
+*/
 package it.unisa.diem.softeng.model;
 
 import java.util.Objects;
 
+/**
+ * @brief Rappresenta un'aula di un dipartimento universitario
+*/
 public class Aula {
-    private final String id;
-    private String nome;
-    private String edificio;
-    private int piano;
-    private int capienza;
+    private final String id; /**< Codice identificativo univoco dell'aula */
+    private String nome;/**< Nome dell'aula */
+    private String edificio;/**< Edificio in cui si trova l'aula */
+    private int piano;/**< Piano dell'edificio in cui si trova l'aula */
+    private int capienza;/**< Capienza massima dell'aula */
 
+    /**
+     * @brief Costruttore della classe Aula, serve ad istanziare un nuovo oggetto della classe Aula
+     * 
+     * @param[in] id codice identificativo univoco
+     * @param[in] nome nome dell'aula
+     * @param[in] edificio edificio in cui risiede l'aula
+     * @param[in] piano piano in cui si trova l'aula
+     * @param[in] capienza capienza massima dell'aula
+     */
     public Aula(String id, String nome, String edificio, int piano, int capienza) {
         this.id = id;
         this.nome = nome;
@@ -17,42 +39,92 @@ public class Aula {
         this.capienza = capienza;
     }
 
+    /**
+     * @brief Restituisce l'id del chiamante
+     * 
+     * @return Id Attributo del chiamante
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * @brief Restituisce il nome del chiamante
+     * 
+     * @return Nome Attributo del chiamante 
+     */
     public String getNome() {
         return nome;
     }
 
+    /**
+     *@brief Restituisce l'edificio del chiamante
+     * 
+     * @return Edificio Attributo del chiamante 
+     */
     public String getEdificio() {
         return edificio;
     }
 
+    /**
+     * @brief Restituisce il piano del chiamante
+     * 
+     * @return Piano Attributo del chiamante 
+     */
     public int getPiano() {
         return piano;
     }
 
+    /**
+     * @brief Restituisce la capienza del chiamante
+     * 
+     * @return Capienza Attributo del chiamante
+     */
     public int getCapienza() {
         return capienza;
     }
     
+    /**
+     * @brief Imposta il nome dell'aula
+     * 
+     * @param[in] nome Il nuovo nome da assegnare all'aula
+     */
     public void setNome(String nome) {
         this.nome = nome;
     }
 
+    /**
+     * @brief Imposta l'edificio dell'aula
+     * 
+     * @param[in] edificio Il nuovo edificio da assegnare all'aula
+     */
     public void setEdificio(String edificio) {
         this.edificio = edificio;
     }
 
+    /**
+     * @brief Imposta il piano dell'aula
+     * 
+     * @param[in] piano  Il nuovo piano da assegnare all'aula
+     */
     public void setPiano(int piano) {
         this.piano = piano;
     }
 
+    /**
+     * @brief Imposta la capienza dell'aula
+     * 
+     * @param[in] capienza La nuova capienza da assegnare all'aula
+     */
     public void setCapienza(int capienza) {
         this.capienza = capienza;
     }
 
+    /**
+     * @brief Realizza il codice hash dell'aula
+     * 
+     * @return Codice hash
+     */
     @Override
     public int hashCode() {
         int hash = 7;
@@ -60,6 +132,12 @@ public class Aula {
         return hash;
     }
 
+    /**
+     * @brief Confronta l'oggetto passato come parametro con l'oggetto aula che l'ha chiamato e verifica se sono uguali
+     * 
+     * @param[in] obj Oggetto da confrontare con l'aula
+     * @return Vero (true) se sono uguali, falso (false) se sono diversi
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -78,6 +156,11 @@ public class Aula {
         return true;
     }
 
+    /**
+     * @brief Realizza una rappresentazione dell'oggetto aula su stringa
+     * 
+     * @return Stringa rappresentativa dell'oggetto
+     */
     @Override
     public String toString() {
         return "Aula{" + "id=" + id + ", nome=" + nome + ", edificio=" + edificio + ", piano=" + piano + ", capienza=" + capienza + '}';
