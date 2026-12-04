@@ -1,9 +1,11 @@
-/InputOutput/nbproject/private/
-/InputOutput/build/
-/GestioneAeromobile/nbproject/private/
-/GestioneAeromobile/build/
-/GestioneAeromobile/dist/
-/terremoti/nbproject/private/
+# Build Maven / NetBeans
+/prenotazioneAuleUniversitarie/target/
+/prenotazioneAuleUniversitarie/nbproject/private/
 
-html/
+# Output Doxygen non necessario (manteniamo invece html/ tracciato)
 latex/
+
+# File di sistema (Windows / macOS)
+Thumbs.db
+desktop.ini
+.DS_Store

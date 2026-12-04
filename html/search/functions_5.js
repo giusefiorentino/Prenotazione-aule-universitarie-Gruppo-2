@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['generaemail_0',['generaEmail',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html#a4aa22ffc787af3f508d2ddeb9eb715e8',1,'it::unisa::diem::softeng::service::DocenteService']]],
+  ['generaid_1',['generaID',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html#a9d661c0065d15b92f578ecf3d900e8de',1,'it::unisa::diem::softeng::service::AulaService']]],
+  ['getaula_2',['getAula',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a0bebd908b65a27e9eb77b2ec495a8c2d',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getcapienza_3',['getCapienza',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html#a64820d08e8a429a3c77a79b3bc2e175c',1,'it::unisa::diem::softeng::model::Aula']]],
+  ['getcognome_4',['getCognome',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html#ad9e76a38bc498c11fe8ddd127fcd5b29',1,'it::unisa::diem::softeng::model::Docente']]],
+  ['getdata_5',['getData',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#ad3acc4811529117e4d2fbd39890238ec',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getdatatermineprenotazionericorrente_6',['getDataTerminePrenotazioneRicorrente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#afeb05207fb1d6ce9957a634070c3758f',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getdenominazionecorso_7',['getDenominazioneCorso',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a1bb45b48624b525089db86f9352c959d',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getdocente_8',['getDocente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a3c6a89593d263f3921aa76fe375c9e31',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getdocentiordinatipercognome_9',['getDocentiOrdinatiPerCognome',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html#ac270a63c3f6d51d70e8abd3d2a9ac825',1,'it::unisa::diem::softeng::service::DocenteService']]],
+  ['getedificio_10',['getEdificio',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html#aa97d41a66c64c86a65add538e6d12760',1,'it::unisa::diem::softeng::model::Aula']]],
+  ['getemail_11',['getEmail',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html#a77654b4f634702a9631568f9511fad6e',1,'it::unisa::diem::softeng::model::Docente']]],
+  ['getid_12',['getId',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html#ab13cf42b24b98373f0093e4b3c187764',1,'it.unisa.diem.softeng.model.Aula.getId()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#aac9ef0281f06250ae33e0dd507acf37d',1,'it.unisa.diem.softeng.model.Prenotazione.getId()']]],
+  ['getidprenotazionericorrente_13',['getIdPrenotazioneRicorrente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a2e86aabfaac6a6e7a8e88bdf0c445b4a',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getnome_14',['getNome',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html#a825dedc75abd57e24cc9a2e1e7bbc100',1,'it.unisa.diem.softeng.model.Aula.getNome()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html#aecbb28998bcbe213bbdaaf5ce2cc2b9b',1,'it.unisa.diem.softeng.model.Docente.getNome()']]],
+  ['getorafine_15',['getOraFine',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#ad32cd6cb93c4393b3a1117639aa1a45a',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getorainizio_16',['getOraInizio',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a0cafb7c74ec390dfefbb49f82606c7b5',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['getpiano_17',['getPiano',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html#a8d633a28fba3d988d02c50e07dbb8b0f',1,'it::unisa::diem::softeng::model::Aula']]],
+  ['gettipo_18',['getTipo',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a7a521abf0f2512d6b4ee22fa40304144',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['gettutteaule_19',['getTutteAule',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html#a6faad25cdd23c27a54052cd2d71067ff',1,'it::unisa::diem::softeng::service::AulaService']]],
+  ['gettutteprenotazioni_20',['getTuttePrenotazioni',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html#a28d7514c7fbb12edbc46cf6e1880b941',1,'it::unisa::diem::softeng::service::PrenotazioneService']]],
+  ['gettuttidocenti_21',['getTuttiDocenti',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html#a9a804e5e3281b36eb46e963c54543ae1',1,'it::unisa::diem::softeng::service::DocenteService']]]
+];

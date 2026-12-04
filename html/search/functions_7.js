@@ -1,0 +1,7 @@
+var searchData=
+[
+  ['initialize_0',['initialize',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_aula_controller.html#a3595d62e3bd8b3e7a8202d2c980fadd3',1,'it.unisa.diem.softeng.controller.AulaController.initialize()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_docente_controller.html#a9d5e66eda79f746aa3d739038217202c',1,'it.unisa.diem.softeng.controller.DocenteController.initialize()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a6b4a754faf1cc28efea22eb8538a3598',1,'it.unisa.diem.softeng.controller.MainController.initialize()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#a29256de619473045c82a5c985e2dd327',1,'it.unisa.diem.softeng.controller.PrenotazioneController.initialize()']]],
+  ['inizializzaarchiviazione_1',['inizializzaArchiviazione',['../classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_database_manager.html#a837f85b578369a60015f1752fe33983e',1,'it::unisa::diem::softeng::dao::DatabaseManager']]],
+  ['inserisciprenotazione_2',['inserisciPrenotazione',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html#a8893951e380e92f0aff73d091d8a9316',1,'it::unisa::diem::softeng::service::PrenotazioneService']]],
+  ['isricorrente_3',['isRicorrente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a48834a9c0661a197aebf79eb781df7de',1,'it::unisa::diem::softeng::model::Prenotazione']]]
+];
