@@ -22,12 +22,18 @@ public interface PrenotazioneDAOInterface {
     /**
      * @brief Salva tutte le istanze delle prenotazioni presenti nella lista su sistema di persistenza.
      * 
+     * @pre prenotazioni != null
+     * @post Tutte le istanze di Prenotazione contenute nella lista prenotazioni sono state salvate nel sistema di persistenza.
+     * 
      * @param[in] prenotazioni Lista di oggetti della classe Prenotazione
      */
     void salvaTutti(List<Prenotazione> prenotazioni);
     
     /**
      * @brief Restituisce una lista composta da tutte le istanze delle prenotazioni presenti sul sistema di persistenza.
+     * 
+     * @post Restituisce una lista non nulla (eventualmente vuota) 
+     * contenente tutte le istanze di Prenotazione recuperate dal sistema di persistenza.
      * 
      * @return Lista contenente oggetti di tipo Prenotazione
      */

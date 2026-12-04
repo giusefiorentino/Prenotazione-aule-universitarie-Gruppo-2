@@ -22,12 +22,18 @@ public interface DocenteDAOInterface {
     /**
      * @brief Salva tutte le istanze dei docenti presenti nella lista su sistema di persistenza.
      * 
+     * @pre docenti != null
+     * @post Tutte le istanze di Docente contenute nella lista docenti sono state salvate nel sistema di persistenza.
+     * 
      * @param[in] docenti Lista di oggetti della classe Docente
      */
     void salvaTutti(List<Docente> docenti);
     
     /**
      * @brief Restituisce una lista composta da tutte le istanze dei docenti presenti sul sistema di persistenza.
+     * 
+     * @post Restituisce una lista non nulla (eventualmente vuota) 
+     * contenente tutte le istanze di Docente recuperate dal sistema di persistenza.
      * 
      * @return Lista contenente oggetti di tipo Docente
      */

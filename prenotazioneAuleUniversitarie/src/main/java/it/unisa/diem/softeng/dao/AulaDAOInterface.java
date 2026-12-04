@@ -22,12 +22,18 @@ public interface AulaDAOInterface {
     /**
      * @brief Salva tutte le istanze delle aule presenti nella lista su sistema di persistenza.
      * 
+     * @pre aule != null
+     * @post Tutte le istanze di Aula contenute nella lista aule sono state salvate nel sistema di persistenza.
+     * 
      * @param[in] aule Lista di oggetti della classe Aula
      */
     void salvaTutti(List<Aula> aule);
     
     /**
      * @brief Restituisce una lista composta da tutte le istanze delle aule presenti sul sistema di persistenza.
+     * 
+     * @post Restituisce una lista non nulla (eventualmente vuota) 
+     * contenente tutte le istanze di Aula recuperate dal sistema di persistenza.
      * 
      * @return Lista contenente oggetti di tipo Aula
      */
