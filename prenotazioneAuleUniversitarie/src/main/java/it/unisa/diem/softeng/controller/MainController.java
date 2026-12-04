@@ -1,3 +1,11 @@
+/**
+ * @file MainController.java
+ * @brief   Definizione della classe MainController.
+ *          
+ * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
+ * 
+ * @author Gruppo2
+ */
 package it.unisa.diem.softeng.controller;
 
 import it.unisa.diem.softeng.service.AulaService;
@@ -6,17 +14,27 @@ import it.unisa.diem.softeng.service.PrenotazioneService;
 import javafx.fxml.FXML;
 import javafx.scene.layout.StackPane;
 
+/**
+ * @brief Controller principale dell'applicazione.
+ * 
+ * Gestisce il layout principale e la navigazione tra le diverse viste (Aule, Docenti, Prenotazioni),
+ * caricandole dinamicamente all'interno del contenitore centrale e fornendo metodi di utilità per la GUI.
+ */
 public class MainController {
 
     @FXML
-    private StackPane contenitoreCentrale;
+    private StackPane contenitoreCentrale; /**< Pannello contenitore centrale in cui vengono caricate dinamicamente le diverse viste. */
 
-    private AulaService aulaService;
-    private DocenteService docenteService;
-    private PrenotazioneService prenotazioneService;
+    private AulaService aulaService; /**< Riferimento al service condiviso per la gestione delle aule. */
+    private DocenteService docenteService; /**< Riferimento al service condiviso per la gestione dei docenti. */
+    private PrenotazioneService prenotazioneService; /**< Riferimento al service condiviso per la gestione delle prenotazioni. */
 
     /**
-     * Inietta le istanze dei Service condivisi nell'applicazione.
+     * @brief Inietta le istanze dei Service condivisi nell'applicazione.
+     * 
+     * @param[in] aulaService Service per la gestione delle operazioni sulle aule.
+     * @param[in] docenteService Service per la gestione delle operazioni sui docenti.
+     * @param[in] prenotazioneService Service per la gestione delle operazioni sulle prenotazioni.
      */
     public void setServices(AulaService aulaService, DocenteService docenteService, PrenotazioneService prenotazioneService) {
         this.aulaService = aulaService;
@@ -24,13 +42,16 @@ public class MainController {
         this.prenotazioneService = prenotazioneService;
     }
 
+    /**
+     * @brief Inizializza i componenti della vista principale al caricamento del file FXML.
+     */
     @FXML
     public void initialize() {
         // Inizializzazione della vista principale
     }
 
     /**
-     * Carica la vista di gestione Aule nel pannello centrale.
+     * @brief Carica la vista di gestione delle aule all'interno del pannello centrale.
      */
     @FXML
     private void handleMostraAule() {
@@ -38,7 +59,7 @@ public class MainController {
     }
 
     /**
-     * Carica la vista di gestione Docenti nel pannello centrale.
+     * @brief Carica la vista di gestione dei docenti all'interno del pannello centrale.
      */
     @FXML
     private void handleMostraDocenti() {
@@ -46,7 +67,7 @@ public class MainController {
     }
 
     /**
-     * Carica la vista di gestione Prenotazioni nel pannello centrale.
+     * @brief Carica la vista di gestione delle prenotazioni all'interno del pannello centrale.
      */
     @FXML
     private void handleMostraPrenotazioni() {
@@ -54,7 +75,10 @@ public class MainController {
     }
 
     /**
-     * Mostra una finestra di pop-up di errore generico.
+     * @brief Mostra una finestra di dialogo (alert) per notificare all'utente un errore.
+     * 
+     * @param[in] titolo Titolo della finestra di dialogo di errore.
+     * @param[in] messaggio Testo descrittivo dell'errore da visualizzare.
      */
     private void mostraAlertErrore(String titolo, String messaggio) {
         // Utility per la GUI
