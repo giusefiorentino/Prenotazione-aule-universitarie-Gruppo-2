@@ -15,9 +15,8 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 /**
  * @brief Controller principale dell'applicazione.
@@ -28,7 +27,11 @@ import javafx.scene.layout.StackPane;
 public class MainController {
 
     @FXML
+    private VBox homeBox; /**< Contenitore della schermata iniziale (titolo, sottotitolo e pulsanti). */
+
+    @FXML
     private StackPane contenitoreCentrale; /**< Pannello contenitore centrale in cui vengono caricate dinamicamente le diverse viste. */
+
     private AulaService aulaService; /**< Riferimento al service condiviso per la gestione delle aule. */
     private DocenteService docenteService; /**< Riferimento al service condiviso per la gestione dei docenti. */
     private PrenotazioneService prenotazioneService; /**< Riferimento al service condiviso per la gestione delle prenotazioni. */
@@ -47,10 +50,11 @@ public class MainController {
     }
 
     /**
-     * @brief Ripristina la vista iniziale svuotando il contenitore centrale.
+     * @brief Ripristina la vista iniziale svuotando il contenitore centrale e mostrando la home.
      */
     public void mostraHome() {
         contenitoreCentrale.getChildren().clear();
+        setHomeVisible(true);
     }
 
     /**
@@ -67,7 +71,7 @@ public class MainController {
         controller.setServices(aulaService, prenotazioneService);
         controller.setMainController(this);
 
-        contenitoreCentrale.getChildren().setAll(vista);
+        mostraVista(vista);
     }
 
     /**
@@ -84,7 +88,7 @@ public class MainController {
         controller.setServices(docenteService, prenotazioneService);
         controller.setMainController(this);
 
-        contenitoreCentrale.getChildren().setAll(vista);
+        mostraVista(vista);
     }
 
     /**
@@ -101,6 +105,28 @@ public class MainController {
         controller.setServices(prenotazioneService, aulaService, docenteService);
         controller.setMainController(this);
 
+        mostraVista(vista);
+    }
+
+    /**
+     * @brief Inserisce la vista selezionata in contenitoreCentrale e nasconde la home.
+     *
+     * @param[in] vista Nodo radice della vista da visualizzare.
+     */
+    private void mostraVista(Parent vista) {
         contenitoreCentrale.getChildren().setAll(vista);
+        setHomeVisible(false);
+    }
+
+    /**
+     * @brief Imposta visibilità del contenitore della home.
+     *
+     * @param[in] visibile {@code true} per mostrare la home, {@code false} per nasconderla.
+     */
+    private void setHomeVisible(boolean visibile) {
+        if (homeBox != null) {
+            homeBox.setVisible(visibile);
+            homeBox.setManaged(visibile);
+        }
     }
 }

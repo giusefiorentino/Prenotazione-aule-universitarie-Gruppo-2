@@ -202,7 +202,7 @@ public class PrenotazioneController {
      *
      * @param[in] event Evento generato dalla pressione del pulsante di aggiunta.
      */
-    @FXML
+    /*@FXML
     private void handleInserisciPrenotazione(ActionEvent event) {
         try {
             Aula aula = aulaBox.getValue();
@@ -234,7 +234,7 @@ public class PrenotazioneController {
      *
      * @param[in] event Evento generato dalla pressione del pulsante di rimozione singola.
      */
-    @FXML
+    /*@FXML
     private void handleEliminaSingola(ActionEvent event) {
         Prenotazione p = prenotazioniTable.getSelectionModel().getSelectedItem();
 
@@ -264,7 +264,7 @@ public class PrenotazioneController {
      *
      * @param[in] event Evento generato dalla pressione del pulsante di rimozione dell'intera serie.
      */
-    @FXML
+    /*@FXML
     private void handleEliminaSerie(ActionEvent event) {
         Prenotazione p = prenotazioniTable.getSelectionModel().getSelectedItem();
 
@@ -294,7 +294,7 @@ public class PrenotazioneController {
      *
      * @param[in] event Evento generato dall'interazione con il controllo di filtro delle aule disponibili.
      */
-    @FXML
+    /*@FXML
     private void handleFiltraAuleDisponibili(ActionEvent event) {
         try {
             LocalDate data = dataPicker != null ? dataPicker.getValue() : null;
@@ -374,7 +374,7 @@ public class PrenotazioneController {
      *
      * @param[in] event Evento generato dalla pressione del pulsante di salvataggio.
      */
-    @FXML
+    /*@FXML
     private void handleSalvaPrenotazione(ActionEvent event) {
         Prenotazione p = prenotazioniTable.getSelectionModel().getSelectedItem();
 

@@ -202,7 +202,7 @@ public class DocenteController {
      *
      * @param[in] event Evento generato dalla pressione del pulsante di aggiunta.
      */
-    @FXML
+    /*@FXML
     private void handleAggiungiDocente(ActionEvent event) {
         try {
             String nome = nomeField.getText().trim();
