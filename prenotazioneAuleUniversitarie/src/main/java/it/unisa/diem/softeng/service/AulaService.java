@@ -18,6 +18,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @brief Classe di servizio per la gestione delle aule del dipartimento.
@@ -32,13 +33,13 @@ import java.util.List;
  */
 public class AulaService {
     private final AulaDAOInterface aulaDAO; /**< Oggetto responsabile del salvataggio delle informazioni in maniera persistente. */
-    private final List<Aula> aule; /**< Collezione di aule presenti nel dipartimento universitario. */
+    private final Map<String,Aula> aule; /**< Collezione di aule presenti nel dipartimento universitario. */
 
     /**
      * @brief Costruttore della classe AulaService, serve ad istanziare un nuovo oggetto della classe AulaService.
      * 
      * @pre aulaDAO != null
-     * @post L'istanza di AulaService è inizializzata con il DAO specificato e la lista aule contiene i dati caricati dalla persistenza.
+     * @post L'istanza di AulaService è inizializzata con il DAO specificato e la mappa aule contiene i dati caricati dalla persistenza.
      * 
      * @param[in] aulaDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
@@ -48,57 +49,154 @@ public class AulaService {
     }
     
     /**
-     * @brief Restituisce un codice identificativo univoco da assegnare ad un'aula.
-     * 
-     * @post Restituisce una stringa non nulla, non vuota e non ancora utilizzata come id in aule.
-     * 
-     * @return Codice identificativo univoco.
+     * @brief Restituisce il primo codice identificativo sequenziale disponibile nel formato "AULA-XXXX".
+     *
+     * Cerca il numero intero positivo più piccolo non ancora presente come chiave nella mappa aule
+     * (es. se esistono AULA-0001, AULA-0002 e AULA-0004, restituisce AULA-0003).
+     *
+     * @post Restituisce una stringa non nulla nel formato "AULA-XXXX" non ancora utilizzata come chiave in aule.
+     *
+     * @return Codice identificativo univoco più piccolo disponibile.
      */
-    public String generaID(){
+    private String generaID() {
+        int numero = 1;
+        while (true) {
+            String idCandidato = String.format("AULA-%04d", numero);
+            if (!aule.containsKey(idCandidato)) {
+                return idCandidato;
+            }
+            numero++;
+        }
+    }
+    
+    /**
+     * @brief Verifica la validità formale degli attributi di un'aula.
+     *
+     * @param[in] nome Nome dell'aula.
+     * @param[in] edificio Edificio in cui si trova l'aula.
+     * @param[in] capienza Numero massimo di posti.
+     * @return true se tutti gli attributi sono validi, false altrimenti.
+     */
+    private boolean controlloAttributi(String nome, String edificio, int capienza) {
+        if (nome == null || nome.trim().isEmpty() || edificio == null || edificio.trim().isEmpty() || capienza < 1) {
+            return false;
+        }
+        return true;
+    }
+
+    private boolean esisteDuplicato(String nome, String edificio, int piano, String idDaIgnorare){
         
-        return "";
+        String nomePulito = nome.trim();
+        String edificioPulito = edificio.trim();
+        
+        for(Aula a : aule.values()){
+            
+            if(idDaIgnorare != null && idDaIgnorare.equals(a.getId())){
+                ;
+            }else{
+            
+                boolean stessoNome = a.getNome().trim().equalsIgnoreCase(nomePulito);
+                boolean stessoEdificio = a.getEdificio().trim().equalsIgnoreCase(edificioPulito);
+                boolean stessoPiano = (a.getPiano() == piano);
+
+                if (stessoNome && stessoEdificio && stessoPiano) {
+                    return true;
+                }
+            }
+            
+        }
+        
+        return false;
+        
+    }
+    
+    /**
+     * @brief Crea e aggiunge una nuova aula alla mappa in memoria e al meccanismo per la persistenza.
+     *
+     * @post Se i dati sono validi e non duplicati, viene generato un nuovo ID univoco, l'aula viene aggiunta
+     *       alla mappa aule e salvata tramite aulaDAO; in caso di eccezione, lo stato rimane invariato.
+     *
+     * @param[in] nome Nome dell'aula.
+     * @param[in] edificio Edificio dell'aula.
+     * @param[in] piano Piano dell'aula.
+     * @param[in] capienza Capienza massima dell'aula.
+     * @throws DatoDuplicatoException Se esiste già un'aula con lo stesso nome, edificio e piano.
+     * @throws ValidazioneException Se i dati inseriti non sono validi.
+     */
+    public void aggiungiAula(String nome, String edificio, int piano, int capienza) throws DatoDuplicatoException, ValidazioneException {
+        
+        if (!controlloAttributi(nome, edificio, capienza)) {
+            throw new ValidazioneException("Dati inseriti non validi: verificare nome, edificio e capienza.");
+        }
+
+        if (esisteDuplicato(nome, edificio, piano, null)) {
+            throw new DatoDuplicatoException("Aula già esistente nello stesso edificio e piano.");
+        }
+        
+        String idAula = generaID();
+        Aula nuovaAula = new Aula(idAula, nome.trim(), edificio.trim(), piano, capienza);
+        
+        aulaDAO.salva(nuovaAula); 
+        aule.put(idAula, nuovaAula);
         
     }
 
     /**
-     * @brief Aggiunge un'aula al suo attributo aule e al meccanismo per la persistenza solo se è verificata la validità dei dati.
-     * 
+     * @brief Aggiorna i dati di un'aula già esistente mantenendo invariato il suo ID.
+     *
      * @pre aula != null
-     * @post Se l'aula è valida e non duplicata, viene aggiunta alla lista aule e salvata tramite aulaDAO; in caso di eccezione, lo stato di aule rimane invariato.
-     * 
-     * @param[in] aula Oggetto che verrà potenzialmente inserito nella lista.
-     * @throws DatoDuplicatoException Viene lanciata se il dato è già presente in elenco.
-     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori.
+     * @post Se i dati sono validi e non creano duplicati con altre aule, l'aula viene aggiornata
+     *       in memoria e persistita tramite aulaDAO; in caso di eccezione, lo stato rimane invariato.
+     *
+     * @param[in] nome Nuovo nome dell'aula.
+     * @param[in] edificio Nuovo edificio dell'aula.
+     * @param[in] piano Nuovo piano dell'aula.
+     * @param[in] capienza Nuova capienza dell'aula.
+     * @param[in] aula Oggetto Aula selezionato da modificare.
+     * @throws DatoDuplicatoException Se i nuovi dati coincidono con un'altra aula già presente.
+     * @throws ValidazioneException Se i dati inseriti non sono validi o l'aula non esiste.
      */
-    public void aggiungiAula(Aula aula) throws DatoDuplicatoException, ValidazioneException {
-        // Logica aggiunta
+    public void modificaAula(String nome, String edificio, int piano, int capienza, Aula aula) throws DatoDuplicatoException, ValidazioneException {
+        
+        if (aula == null || !aule.containsKey(aula.getId())) {
+        
+            throw new ValidazioneException("Aula da modificare non trovata.");
+        
+        }
+        
+        if (!controlloAttributi(nome, edificio, capienza)) {
+        
+            throw new ValidazioneException("Dati inseriti non validi: verificare nome, edificio e capienza.");
+        
+        }
+        
+        if (esisteDuplicato(nome, edificio, piano, aula.getId())) {
+        
+            throw new DatoDuplicatoException("Aula già esistente nello stesso edificio e piano.");
+        
+        }
+
+        Aula aulaAggiornata = new Aula(aula.getId(), nome.trim(), edificio.trim(), piano, capienza);
+        aulaDAO.aggiorna(aulaAggiornata);
+        aule.put(aula.getId(), aulaAggiornata);
     }
 
     /**
-     * @brief Aggiorna i dati di un'aula già esistente nel meccanismo per la persistenza e nella lista,
-     * individuandola tramite il suo id e sovrascrivendo gli altri attributi.
-     * 
+     * @brief Elimina un'aula esistente dalla mappa in memoria e dal meccanismo per la persistenza.
+     *
      * @pre aula != null
-     * @post Se i dati sono validi e l'id esiste in aule, l'aula corrispondente viene aggiornata in memoria e salvata tramite aulaDAO; in caso di eccezione, lo stato rimane invariato.
-     * 
-     * @param[in] aula Oggetto Aula contenente l'id dell'aula da modificare e i nuovi valori degli attributi.
-     * @throws ValidazioneException Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori.
+     * @post L'aula con id corrispondente non è più presente in aule e la modifica è salvata tramite aulaDAO.
+     *
+     * @param[in] aula Oggetto Aula da eliminare.
+     * @throws ValidazioneException Se l'aula passata è nulla o non presente nel sistema.
      */
-    public void modificaAula(Aula aula) throws ValidazioneException {
-        // Logica modifica
-    }
-
-    /**
-     * @brief Elimina un'aula già esistente nel meccanismo per la persistenza e nella lista,
-     * individuandola tramite il suo id.
-     * 
-     * @pre aula != null
-     * @post L'aula con id corrispondente non è più presente nella lista aule e la modifica è persistita tramite aulaDAO.
-     * 
-     * @param[in] aula Oggetto Aula contenente l'id dell'aula da eliminare.
-     */
-    public void eliminaAula(Aula aula) {
-        // Logica eliminazione
+    public void eliminaAula(Aula aula) throws ValidazioneException {
+        if (aula == null || !aule.containsKey(aula.getId())) {
+            throw new ValidazioneException("Selezionare un'aula valida da eliminare.");
+        }
+        
+        aulaDAO.elimina(aula.getId());
+        aule.remove(aula.getId());
     }
 
     /**
@@ -113,7 +211,23 @@ public class AulaService {
      * @return Lista delle aule che corrispondono ai criteri di ricerca (lista vuota se nessuna aula soddisfa i requisiti).
      */
     public List<Aula> cercaAule(String filtroTesto, int capienzaMinima) {
-        return new ArrayList<>();
+    List<Aula> risultati = new ArrayList<>();
+    String filtro = (filtroTesto == null) ? "" : filtroTesto.trim().toLowerCase();
+
+    for (Aula a : aule.values()) {
+        if (a.getCapienza() >= capienzaMinima) {
+            boolean matchTesto = filtro.isEmpty()
+                    || a.getId().toLowerCase().contains(filtro)
+                    || a.getNome().toLowerCase().contains(filtro)
+                    || a.getEdificio().toLowerCase().contains(filtro);
+
+            if (matchTesto) {
+                risultati.add(a);
+            }
+        }
+    }
+
+    return risultati;
     }
     
     /**
@@ -130,17 +244,23 @@ public class AulaService {
      * @return Lista delle aule disponibili in data e fascia oraria richiesta.
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, List<String> idAuleOccupate) {
-        return new ArrayList<>();
+        List<Aula> auleDisponibili = new ArrayList<>();
+        for (Aula a : aule.values()) {
+            if (!idAuleOccupate.contains(a.getId())) {
+                auleDisponibili.add(a);
+            }
+        }
+        return auleDisponibili;
     }
 
     /**
      * @brief Restituisce tutte le aule presenti nel meccanismo per la persistenza.
      * 
-     * @post Restituisce una lista non nulla contenente le aule gestite dal service.
+     * @post Restituisce una mappa non nulla contenente le aule gestite dal service.
      * 
-     * @return lista delle aule presenti nel meccanismo per la persistenza.
+     * @return mappa delle aule presenti nel meccanismo per la persistenza.
      */
-    public List<Aula> getTutteAule() {
+    public Map<String,Aula> getTutteAule() {
         return aule;
     }
 }

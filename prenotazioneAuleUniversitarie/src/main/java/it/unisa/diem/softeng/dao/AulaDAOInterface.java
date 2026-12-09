@@ -1,41 +1,67 @@
 /**
  * @file AulaDAOInterface.java
- * @brief   Definizione dell'interfaccia AulaDAOInterface.
- *          
+ * @brief Definizione dell'interfaccia AulaDAOInterface.
+ *
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
- * 
+ *
  * @author Gruppo2
- * 
- * 
-*/
+ */
 package it.unisa.diem.softeng.dao;
 
 import it.unisa.diem.softeng.model.Aula;
-import java.util.List;
+import java.util.Map;
 
 /**
- * @brief Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Aula su
- * sistema di persistenza
+ * @brief Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Aula.
  */
 public interface AulaDAOInterface {
-    
+
     /**
-     * @brief Salva tutte le istanze delle aule presenti nella lista su sistema di persistenza.
-     * 
-     * @pre aule != null
-     * @post Tutte le istanze di Aula contenute nella lista aule sono state salvate nel sistema di persistenza.
-     * 
-     * @param[in] aule Lista di oggetti della classe Aula
+     * @brief Salva una nuova istanza di Aula nel sistema di persistenza.
+     *
+     * @pre aula != null
+     * @post L'istanza di Aula passata come parametro è salvata in maniera persistente.
+     *
+     * @param[in] aula Oggetto della classe Aula da salvare.
      */
-    void salvaTutti(List<Aula> aule);
-    
+    void salva(Aula aula);
+
     /**
-     * @brief Restituisce una lista composta da tutte le istanze delle aule presenti sul sistema di persistenza.
-     * 
-     * @post Restituisce una lista non nulla (eventualmente vuota) 
-     * contenente tutte le istanze di Aula recuperate dal sistema di persistenza.
-     * 
-     * @return Lista contenente oggetti di tipo Aula
+     * @brief Aggiorna i dati di un'istanza di Aula già presente nel sistema di persistenza.
+     *
+     * @pre aula != null
+     * @post I dati dell'aula corrispondente all'id di aula sono stati aggiornati nel sistema di persistenza.
+     *
+     * @param[in] aula Oggetto della classe Aula contenente l'id dell'aula da aggiornare e i nuovi valori.
      */
-    List<Aula> caricaTutti();
+    void aggiorna(Aula aula);
+
+    /**
+     * @brief Elimina un'istanza di Aula dal sistema di persistenza individuandola tramite il suo id.
+     *
+     * @pre idAula != null && !idAula.trim().isEmpty()
+     * @post L'aula con identificativo pari a idAula non è più presente nel sistema di persistenza.
+     *
+     * @param[in] idAula Codice identificativo univoco dell'aula da eliminare.
+     */
+    void elimina(String idAula);
+
+    /**
+     * @brief Elimina tutte le istanze di Aula presenti nel sistema di persistenza.
+     *
+     * Utile principalmente per il reset dell'ambiente durante i test automatizzati.
+     *
+     * @post Il sistema di persistenza non contiene alcuna istanza di Aula.
+     */
+    void eliminaTutti();
+
+    /**
+     * @brief Restituisce una mappa composta da tutte le istanze delle aule presenti sul sistema di persistenza.
+     *
+     * @post Restituisce una mappa non nulla (eventualmente vuota)
+     *       contenente tutte le istanze di Aula recuperate dal sistema di persistenza, indicizzate per id.
+     *
+     * @return Mappa contenente oggetti di tipo Aula associati al proprio identificativo.
+     */
+    Map<String, Aula> caricaTutti();
 }

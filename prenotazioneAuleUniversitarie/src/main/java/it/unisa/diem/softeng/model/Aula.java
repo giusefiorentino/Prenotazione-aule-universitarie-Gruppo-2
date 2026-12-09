@@ -21,7 +21,7 @@ import java.util.Objects;
  * @invariant capienza > 0
 */
 public class Aula {
-    private final String id; /**< Codice identificativo univoco dell'aula */
+    private String id; /**< Codice identificativo univoco dell'aula */
     private String nome;/**< Nome dell'aula */
     private String edificio;/**< Edificio in cui si trova l'aula */
     private int piano;/**< Piano dell'edificio in cui si trova l'aula */
@@ -105,6 +105,15 @@ public class Aula {
      */
     public void setNome(String nome) {
         this.nome = nome;
+    }
+    
+    /**
+     * 
+     * @param id 
+     */
+    public void setIdAula(String id) {
+        //modifica commenti
+        this.id = id;
     }
 
     /**
