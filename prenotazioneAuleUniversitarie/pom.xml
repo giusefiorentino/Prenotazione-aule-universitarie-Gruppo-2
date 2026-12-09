@@ -13,12 +13,14 @@
     </properties>
 
     <dependencies>
+        <!-- Database SQLite locale -->
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
             <version>3.45.1.0</version>
         </dependency>
 
+        <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
@@ -28,6 +30,17 @@
     </dependencies>
 
     <build>
+        <!-- Copia i file .fxml dal package src/main/java/it/unisa/diem/softeng/view -->
+        <resources>
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>**/*.fxml</include>
+                    <include>**/*.css</include>
+                </includes>
+            </resource>
+        </resources>
+
         <plugins>
             <plugin>
                 <groupId>de.elnarion.util</groupId>
