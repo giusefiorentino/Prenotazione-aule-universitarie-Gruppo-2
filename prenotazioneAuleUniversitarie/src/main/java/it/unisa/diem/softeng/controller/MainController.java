@@ -11,7 +11,10 @@ package it.unisa.diem.softeng.controller;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.io.IOException;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -54,24 +57,45 @@ public class MainController {
      * @brief Carica la vista di gestione delle aule all'interno del pannello centrale.
      */
     @FXML
-    private void handleMostraAule() {
+    private void handleMostraAule() throws IOException {
         // Caricamento FXML AuleView
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/AulaView.fxml"));
+        Parent vista = loader.load();
+
+        AulaController controller = loader.getController();
+        controller.setServices(aulaService, prenotazioneService);
+
+        contenitoreCentrale.getChildren().setAll(vista);
     }
 
     /**
      * @brief Carica la vista di gestione dei docenti all'interno del pannello centrale.
      */
     @FXML
-    private void handleMostraDocenti() {
+    private void handleMostraDocenti() throws IOException {
         // Caricamento FXML DocentiView
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/DocenteView.fxml"));
+        Parent vista = loader.load();
+
+        DocenteController controller = loader.getController();
+        controller.setServices(docenteService, prenotazioneService);
+
+        contenitoreCentrale.getChildren().setAll(vista);
     }
 
     /**
      * @brief Carica la vista di gestione delle prenotazioni all'interno del pannello centrale.
      */
     @FXML
-    private void handleMostraPrenotazioni() {
+    private void handleMostraPrenotazioni() throws IOException {
         // Caricamento FXML PrenotazioniView
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/PrenotazioneController.fxml"));
+        Parent vista = loader.load();
+
+        PrenotazioneController controller = loader.getController();
+        controller.setServices(prenotazioneService, aulaService, docenteService);
+
+        contenitoreCentrale.getChildren().setAll(vista);
     }
 
     /**
