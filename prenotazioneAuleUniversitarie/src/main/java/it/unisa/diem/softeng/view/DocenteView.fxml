@@ -12,23 +12,19 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="520.0" prefWidth="880.0"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="it.unisa.diem.softeng.controller.DocenteController">
+<AnchorPane id="AnchorPane" prefHeight="520.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.controller.DocenteController">
     <children>
-        <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0"
-              AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
+        <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
             <children>
                 <!-- Barra superiore: Indietro e Ricerca -->
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Button fx:id="indietroButton" text="Indietro"/>
-                        <Label text="Cerca docente:"/>
-                        <TextField fx:id="cercaField" onAction="#handleCercaDocente"
-                                   promptText="Nome, cognome o email..." HBox.hgrow="ALWAYS"/>
-                        <Button onAction="#handleCercaDocente" text="Cerca"/>
+                        <Button fx:id="indietroButton" onAction="#handleIndietro" text="Indietro" />
+                        <Label text="Cerca docente:" />
+                        <TextField fx:id="cercaField" onAction="#handleCercaDocente" promptText="Nome, cognome o email..." HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleCercaDocente" text="Cerca" />
                     </children>
                 </HBox>
 
@@ -37,49 +33,52 @@
                     <children>
                         <TableView fx:id="docentiTable" HBox.hgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="nameCln" prefWidth="150.0" text="Nome"/>
-                                <TableColumn fx:id="cognomeCln" prefWidth="150.0" text="Cognome"/>
-                                <TableColumn fx:id="emailCln" prefWidth="240.0" text="Email"/>
+                                <TableColumn fx:id="nomeCln" prefWidth="150.0" text="Nome" />
+                                <TableColumn fx:id="cognomeCln" prefWidth="150.0" text="Cognome" />
+                                <TableColumn fx:id="emailCln" prefWidth="240.0" text="Email" />
                             </columns>
                         </TableView>
 
                         <VBox prefWidth="280.0" spacing="10.0">
                             <padding>
-                                <Insets top="4.0" right="4.0" bottom="4.0" left="4.0"/>
+                                <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                             </padding>
                             <children>
-                                <Label text="Dettagli Docente"/>
-                                <GridPane hgap="8.0" vgap="8.0">
+                                <Label text="Dettagli Docente">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font></Label>
+                                <GridPane hgap="8.0" prefHeight="102.0" prefWidth="272.0" vgap="8.0">
                                     <columnConstraints>
-                                        <ColumnConstraints minWidth="80.0" prefWidth="90.0"/>
-                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="80.0" prefWidth="90.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
                                     </columnConstraints>
                                     <rowConstraints>
-                                        <RowConstraints/>
-                                        <RowConstraints/>
-                                        <RowConstraints/>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
                                     </rowConstraints>
                                     <children>
-                                        <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                        <TextField fx:id="nomeField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="nomeField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                                        <Label text="Cognome:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                                        <TextField fx:id="cognomeField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                        <Label text="Cognome:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="cognomeField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                                        <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                                        <TextField fx:id="emailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                     </children>
                                 </GridPane>
 
                                 <HBox spacing="8.0">
                                     <children>
-                                        <Button fx:id="aggiungiButton" onAction="#handleAggiungiDocente" text="Aggiungi"/>
-                                        <Button fx:id="modificaButton" onAction="#handleModificaDocente" text="Modifica"/>
-                                        <Button fx:id="salvaButton" onAction="#handleSalvaDocente" text="Salva"/>
+                                        <Button fx:id="aggiungiButton" onAction="#handleAggiungiDocente" text="Aggiungi" />
+                                        <Button fx:id="modificaButton" onAction="#handleModificaDocente" text="Modifica" />
+      
+                                      <Button fx:id="rimuoviButton" onAction="#handleEliminaDocente" text="Rimuovi selezionato" />
                                     </children>
                                 </HBox>
-
-                                <Button fx:id="rimuoviButton" onAction="#handleEliminaDocente" text="Rimuovi selezionato"/>
+                                  <Button fx:id="salvaButton" onAction="#handleSalvaDocente" text="Salva" />
                             </children>
                         </VBox>
                     </children>

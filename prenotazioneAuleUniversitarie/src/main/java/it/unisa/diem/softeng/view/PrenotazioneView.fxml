@@ -15,15 +15,16 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="580.0" prefWidth="1040.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.controller.PrenotazioneController">
+<AnchorPane id="AnchorPane" prefHeight="529.0" prefWidth="891.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.controller.PrenotazioneController">
     <children>
         <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
             <children>
                 <!-- Barra superiore -->
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Button fx:id="indietroButton" text="Indietro" />
+                        <Button fx:id="indietroButton" onAction="#handleIndietro" text="Indietro" />
                         <Label text="Gestione Prenotazioni" />
                     </children>
                 </HBox>
@@ -49,7 +50,10 @@
                                 <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                             </padding>
                             <children>
-                                <Label text="Dettagli Prenotazione" />
+                                <Label text="Dettagli Prenotazione">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font></Label>
 
                                 <GridPane hgap="8.0" vgap="8.0">
                                     <columnConstraints>
@@ -65,10 +69,15 @@
                                         <RowConstraints />
                                         <RowConstraints />
                                         <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
                                     </rowConstraints>
                                     <children>
                                         <Label text="Data:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                        <DatePicker fx:id="dataPicker" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <DatePicker fx:id="dataPicker" GridPane.columnIndex="1" />
 
                                         <Label text="Ora inizio:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                         <TextField fx:id="oraInizioField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -76,26 +85,27 @@
                                         <Label text="Ora fine:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                         <TextField fx:id="oraFineField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                                        <Label text="Aula:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                        <ComboBox fx:id="aulaBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                              <CheckBox fx:id="ricorrenteCheckBox" onAction="#handleToggleRicorrenza" text="Ricorrente" GridPane.rowIndex="3" />
+                              <Label text="Data Fine:" GridPane.rowIndex="4" />
+                                        <DatePicker fx:id="dataFineRicorrenzaPicker" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      
+                                                                    <Button alignment="CENTER_RIGHT" onAction="#handleFiltraAuleDisponibili" text="Filtra aule disponibili" GridPane.rowIndex="7" />
 
-                                        <Label text="Docente:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                        <ComboBox fx:id="docenteBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                        <Label text="Aula:" GridPane.rowIndex="8" />
+                                        <ComboBox fx:id="aulaBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />
 
-                                        <Label text="Tipo attività:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                                        <ComboBox fx:id="tipoBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                        <Label text="Docente:" GridPane.rowIndex="9" />
+                                        <ComboBox fx:id="docenteBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="9" />
 
-                                        <Label text="Denominazione:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                                        <TextField fx:id="denominazioneField" promptText="Corso o attività" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                        <Label text="Tipo attività:" GridPane.rowIndex="10" />
+                                        <ComboBox fx:id="tipoBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="10" />
 
-                                        <CheckBox fx:id="ricorrenteCheckBox" onAction="#handleToggleRicorrenza" text="Ricorrente" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-                                        <DatePicker fx:id="dataFineRicorrenzaPicker" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                        <Label text="Denominazione:" GridPane.rowIndex="11" />
+                                        <TextField fx:id="denominazioneField" promptText="Corso o attività" GridPane.columnIndex="1" GridPane.rowIndex="11" />
                                     </children>
                                 </GridPane>
 
-                                <Button onAction="#handleFiltraAuleDisponibili" text="Filtra aule disponibili" />
-
-                                <HBox spacing="8.0">
+                                <HBox alignment="CENTER" spacing="8.0">
                                     <children>
                                         <Button fx:id="aggiungiButton" onAction="#handleInserisciPrenotazione" text="Aggiungi" />
                                         <Button fx:id="modificaButton" onAction="#handleModificaPrenotazione" text="Modifica" />
@@ -103,7 +113,7 @@
                                     </children>
                                 </HBox>
 
-                                <HBox spacing="8.0">
+                                <HBox alignment="CENTER" spacing="8.0">
                                     <children>
                                         <Button fx:id="rimuoviButton" onAction="#handleEliminaSingola" text="Elimina singola" />
                                         <Button onAction="#handleEliminaSerie" text="Elimina serie" />

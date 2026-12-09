@@ -63,12 +63,7 @@ public class MainApp extends Application {
      * @param[in] args Argomenti passati da riga di comando.
      */
     public static void main(String[] args) {
-        try {
-            launch(args);
-        } catch (Throwable t) {
-            System.err.println("Errore durante l'avvio dell'applicazione:");
-            t.printStackTrace();
-            System.exit(1);
-        }
+        launch(args);
     }
+
 }

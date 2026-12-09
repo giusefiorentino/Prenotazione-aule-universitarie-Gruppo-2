@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane id="AnchorPane" prefHeight="520.0" prefWidth="880.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.controller.AulaController">
     <children>
@@ -20,7 +21,7 @@
                 <!-- Barra superiore: Indietro e Ricerca -->
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
-                        <Button fx:id="indietroButton" text="Indietro" />
+                        <Button fx:id="indietroButton" onAction="#handleIndietro" text="Indietro" />
                         <Label text="Cerca aula:" />
                         <TextField fx:id="cercaField" onAction="#handleCercaAula" promptText="Codice, nome o edificio..." HBox.hgrow="ALWAYS" />
                         <Button onAction="#handleCercaAula" text="Cerca" />
@@ -30,7 +31,7 @@
                 <!-- Area centrale: Tabella a sinistra, Form a destra -->
                 <HBox spacing="16.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <TableView fx:id="auleTable" HBox.hgrow="ALWAYS">
+                        <TableView fx:id="auleTable" prefHeight="450.0" prefWidth="565.0" HBox.hgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="idCln" prefWidth="120.0" text="Codice" />
                                 <TableColumn fx:id="nomeCln" prefWidth="150.0" text="Nome" />
@@ -45,7 +46,10 @@
                                 <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                             </padding>
                             <children>
-                                <Label text="Dettagli Aula" />
+                                <Label text="Dettagli Aula">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font></Label>
                                 <GridPane hgap="8.0" vgap="8.0">
                                     <columnConstraints>
                                         <ColumnConstraints minWidth="80.0" prefWidth="90.0" />
@@ -80,11 +84,11 @@
                                     <children>
                                         <Button fx:id="aggiungiButton" onAction="#handleAggiungiAula" text="Aggiungi" />
                                         <Button fx:id="modificaButton" onAction="#handleModificaAula" text="Modifica" />
-                                        <Button fx:id="salvaButton" onAction="#handleSalvaAula" text="Salva" />
+      
+                                      <Button fx:id="rimuoviButton" onAction="#handleEliminaAula" text="Rimuovi" />
                                     </children>
                                 </HBox>
-
-                                <Button fx:id="rimuoviButton" onAction="#handleEliminaAula" text="Rimuovi selezionata" />
+                                  <Button fx:id="salvaButton" onAction="#handleSalvaAula" text="Salva" />
                             </children>
                         </VBox>
                     </children>
