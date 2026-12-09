@@ -8,7 +8,15 @@
  */
 package it.unisa.diem.softeng.main;
 
+import it.unisa.diem.softeng.controller.MainController;
+import it.unisa.diem.softeng.service.AulaService;
+import it.unisa.diem.softeng.service.DocenteService;
+import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.net.URL;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
@@ -27,7 +35,26 @@ public class MainApp extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // Inizializzazione applicazione (da completare)
+        URL fxmlUrl = getClass().getResource("/it/unisa/diem/softeng/view/MainView.fxml");
+        if (fxmlUrl == null) {
+            throw new IllegalStateException("File FXML non trovato in /it/unisa/diem/softeng/view/MainView.fxml");
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
+        Parent root = loader.load();
+
+        MainController mainController = loader.getController();
+
+        // Per testare solo l'interfaccia puoi lasciare null o istanziare i tuoi service
+        AulaService aulaService = null;
+        DocenteService docenteService = null;
+        PrenotazioneService prenotazioneService = null;
+        mainController.setServices(aulaService, docenteService, prenotazioneService);
+
+        Scene scene = new Scene(root, 960, 600);
+        primaryStage.setTitle("Gestione Risorse");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
 
     /**
@@ -36,6 +63,12 @@ public class MainApp extends Application {
      * @param[in] args Argomenti passati da riga di comando.
      */
     public static void main(String[] args) {
-        launch(args);
+        try {
+            launch(args);
+        } catch (Throwable t) {
+            System.err.println("Errore durante l'avvio dell'applicazione:");
+            t.printStackTrace();
+            System.exit(1);
+        }
     }
 }
