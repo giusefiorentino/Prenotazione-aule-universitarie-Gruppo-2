@@ -12,8 +12,14 @@ package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.DocenteDAOInterface;
 import it.unisa.diem.softeng.model.Docente;
-import java.util.ArrayList;
-import java.util.List;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @brief Classe che implementa l'interfaccia DocenteDAOInterface.
@@ -42,28 +48,138 @@ public class DocenteDAO implements DocenteDAOInterface{
     }
 
     /**
-     * @brief Salva tutte le istanze dei docenti presenti nella lista su sistema di persistenza.
+     * @brief Salva una nuova istanza di Docente nel database SQLite.
      * 
-     * @pre docenti != null
-     * @post Tutte le istanze di Docente contenute nella lista docenti sono state salvate nel database SQLite indicato da dbPath.
+     * @pre docente != null
+     * @post L'istanza di Docente passata come parametro è stata salvata nel database SQLite indicato da dbPath.
      * 
-     * @param[in] docenti Lista di oggetti della classe Docente
+     * @param[in] docente Oggetto della classe Docente da salvare.
+     * @throws IllegalArgumentException Se il docente passato è null.
      */
     @Override
-    public void salvaTutti(List<Docente> docenti) {
-        // Implementazione salvataggio
+    public void salva(Docente docente) {
+        if(docente==null){
+            throw new IllegalArgumentException("Il docente da salvare non può essere null");
+        }
+        
+        String sql="INSERT INTO docenti (email,nome,cognome) VALUES (?, ?, ?)";
+        
+        try(Connection conn=DriverManager.getConnection(dbPath);
+                PreparedStatement pstmt=conn.prepareStatement(sql)){
+            
+            pstmt.setString(1, docente.getEmail());
+            pstmt.setString(2, docente.getNome());
+            pstmt.setString(3, docente.getCognome());
+            
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante il salvataggio del docente sul database: " + e.getMessage(), e);
+        }
     }
 
     /**
-     * @brief Restituisce una lista composta da tutte le istanze dei docenti presenti sul sistema di persistenza.
+     * @brief Restituisce una mappa composta da tutte le istanze dei docenti presenti sul sistema di persistenza.
      * 
-     * @post Restituisce una lista non nulla (eventualmente vuota) contenente tutte le istanze di 
+     * @post Restituisce una mappa non nulla (eventualmente vuota) contenente tutte le istanze di 
      * Docente recuperate dal database SQLite indicato da dbPath.
      * 
-     * @return Lista contenente oggetti di tipo Docente
+     * @return mappa contenente oggetti di tipo Docente
      */
     @Override
-    public List<Docente> caricaTutti() {
-        return new ArrayList<>();
+    public Map<String,Docente> caricaTutti() {
+        Map<String,Docente> docentiMap=new HashMap<>();
+        String sql="SELECT email, nome, cognome FROM docenti";
+        
+        try(Connection conn=DriverManager.getConnection(dbPath);
+            Statement stmt=conn.createStatement();
+            ResultSet rs=stmt.executeQuery(sql)){
+        
+            while(rs.next()){
+                String email=rs.getString("email");
+                String nome=rs.getString("nome");
+                String cognome=rs.getString("cognome");
+                
+                Docente docente=new Docente(email,nome,cognome);
+                docentiMap.put(email, docente);
+            }
+        }catch (SQLException e) {
+            throw new RuntimeException("Errore durante il caricamento dei docenti dal database: " + e.getMessage(), e);
+        }
+        return docentiMap;
+    }
+
+    /**
+     * @brief Aggiorna i dati di un'istanza di Docente già presente nel sistema di persistenza.
+     * 
+     * @pre docente != null
+     * @post I dati del docente corrispondente all'email di docente sono stati aggiornati nel database SQLite.
+     * 
+     * @param[in] docente Oggetto della classe Docente contenente l'email identificativa e i nuovi valori.
+     * @throws IllegalArgumentException Se il docente passato è nullo.
+     */
+    @Override
+    public void aggiorna(Docente docente) {
+        if(docente==null){
+            throw new IllegalArgumentException("Il docente da aggiornare non può essere null");
+        }
+        
+        String sql="UPDATE docenti SET nome = ?, cognome = ? WHERE email = ?";
+    
+        try(Connection conn=DriverManager.getConnection(dbPath);
+                PreparedStatement pstmt=conn.prepareStatement(sql)){
+            
+            pstmt.setString(1, docente.getNome());
+            pstmt.setString(2, docente.getCognome());
+            pstmt.setString(3, docente.getEmail());
+            
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'aggiornamento del docente sul database: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * @brief Elimina un'istanza di Docente dal sistema di persistenza individuandola tramite la sua email.
+     * 
+     * @pre email != null && !email.trim().isEmpty()
+     * @post Il docente con email pari al parametro passato non è più presente nel database SQLite.
+     * 
+     * @param[in] email Indirizzo email istituzionale univoco del docente da eliminare.
+     * @throws IllegalArgumentException Se l'email passata è nulla o vuota.
+     */
+    @Override
+    public void elimina(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'email del docente da eliminare non può essere nullo o vuoto");
+        }
+
+        String sql = "DELETE FROM docenti WHERE email = ?";
+
+        try (Connection conn = DriverManager.getConnection(dbPath);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, email);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'eliminazione del docente dal database: " + e.getMessage(), e);
+        }
+    }
+
+     /**
+     * @brief Elimina tutte le istanze di Docente presenti nel sistema di persistenza.
+     * 
+     * @post La tabella docenti nel database SQLite non contiene alcuna riga.
+     */
+    @Override
+    public void eliminaTutti() {
+        String sql="DELETE FROM docenti";
+        
+        try(Connection conn=DriverManager.getConnection(dbPath);
+                Statement stmt=conn.createStatement()){
+            
+            stmt.executeUpdate(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante lo svuotamento della tabella docenti: " + e.getMessage(), e);
+        }
     }
 }
