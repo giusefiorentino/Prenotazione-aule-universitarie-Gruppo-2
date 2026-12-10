@@ -101,7 +101,7 @@ public class DocenteService {
 
        for (Docente d : docenti.values()) {
            if (emailDaIgnorare != null && emailDaIgnorare.equalsIgnoreCase(d.getEmail())) {
-               continue; // Salta il docente stesso durante una modifica
+               continue;
            }
 
            boolean stessoNome = d.getNome().trim().equalsIgnoreCase(nomePulito);
