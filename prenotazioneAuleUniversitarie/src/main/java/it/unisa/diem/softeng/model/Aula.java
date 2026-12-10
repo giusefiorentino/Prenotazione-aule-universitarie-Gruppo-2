@@ -192,6 +192,6 @@ public class Aula {
      */
     @Override
     public String toString() {
-        return "Aula{" + "id=" + id + ", nome=" + nome + ", edificio=" + edificio + ", piano=" + piano + ", capienza=" + capienza + '}';
+        return id + ", " + nome + ", Edificio: " + edificio + ", Piano: " + piano + ", Posti: " + capienza;
     }
 }

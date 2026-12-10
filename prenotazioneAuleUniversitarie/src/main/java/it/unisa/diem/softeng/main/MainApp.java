@@ -9,6 +9,10 @@
 package it.unisa.diem.softeng.main;
 
 import it.unisa.diem.softeng.controller.MainController;
+import it.unisa.diem.softeng.dao.DatabaseManager;
+import it.unisa.diem.softeng.dao.implementazione.AulaDAO;
+import it.unisa.diem.softeng.dao.implementazione.DocenteDAO;
+import it.unisa.diem.softeng.dao.implementazione.PrenotazioneDAO;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
@@ -47,9 +51,12 @@ public class MainApp extends Application {
 
         MainController mainController = loader.getController();
 
-        AulaService aulaService = null;
-        DocenteService docenteService = null;
-        PrenotazioneService prenotazioneService = null;
+        DatabaseManager dbManager = new DatabaseManager("C:/Users/raffa/Desktop/prenotazioni.db");
+        dbManager.inizializzaArchiviazione();
+
+        AulaService aulaService = new AulaService(new AulaDAO(dbManager));
+        DocenteService docenteService = new DocenteService(new DocenteDAO("C:/Users/raffa/Desktop/prenotazioni.db"));
+        PrenotazioneService prenotazioneService = new PrenotazioneService(new PrenotazioneDAO("C:/Users/raffa/Desktop/prenotazioni.db"));
         mainController.setServices(aulaService, docenteService, prenotazioneService);
 
         

@@ -61,16 +61,40 @@ public class DatabaseManager {
      */
     public void inizializzaArchiviazione() {
         String sqlAule = "CREATE TABLE IF NOT EXISTS aule ("
-                       + "id_aula TEXT PRIMARY KEY, "
-                       + "nome TEXT NOT NULL, "
-                       + "edificio TEXT NOT NULL, "
-                       + "piano INTEGER NOT NULL, "
-                       + "capienza INTEGER NOT NULL"
-                       + ");";
+                        + "id_aula TEXT PRIMARY KEY, "
+                        + "nome TEXT NOT NULL, "
+                        + "edificio TEXT NOT NULL, "
+                        + "piano INTEGER NOT NULL, "
+                        + "capienza INTEGER NOT NULL"
+                        + ");";
+
+        String sqlDocenti = "CREATE TABLE IF NOT EXISTS docenti ("
+                        + "email TEXT PRIMARY KEY, "
+                        + "nome TEXT NOT NULL, "
+                        + "cognome TEXT NOT NULL"
+                        + ");";
+
+        String sqlPrenotazioni = "CREATE TABLE IF NOT EXISTS prenotazioni ("
+                                + "id TEXT PRIMARY KEY, "
+                                + "id_aula TEXT NOT NULL, "
+                                + "email_docente TEXT NOT NULL, "
+                                + "tipo_attivita TEXT NOT NULL, "
+                                + "denominazione_corso TEXT NOT NULL, "
+                                + "data TEXT NOT NULL, "
+                                + "ora_inizio TEXT NOT NULL, "
+                                + "ora_fine TEXT NOT NULL, "
+                                + "ricorrente INTEGER NOT NULL, "
+                                + "id_prenotazione_ricorrente TEXT, "
+                                + "data_termine_ricorrente TEXT, "
+                                + "FOREIGN KEY (id_aula) REFERENCES aule(id_aula), "
+                                + "FOREIGN KEY (email_docente) REFERENCES docenti(email)"
+                                + ");";
 
         try (Connection conn = getConnection();
-             Statement stmt = conn.createStatement()) {
+            Statement stmt = conn.createStatement()) {
             stmt.execute(sqlAule);
+            stmt.execute(sqlDocenti);
+            stmt.execute(sqlPrenotazioni);
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'inizializzazione del database: " + e.getMessage(), e);
         }

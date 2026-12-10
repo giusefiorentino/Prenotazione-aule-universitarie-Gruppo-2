@@ -136,7 +136,7 @@ public class Docente{
      */
     @Override
     public String toString() {
-        return "Docente{" + "email=" + email + ", nome=" + nome + ", cognome=" + cognome + '}';
+        return nome + " " + cognome + ", email: " + email;
     }
     
     

@@ -69,7 +69,7 @@ public class DocenteService {
 
         int i = 1;
         while (true) {
-            String mailCandidata = base + i + "@studenti.unisa.it";
+            String mailCandidata = base + i + "@docenti.unisa.it";
             if (!docenti.containsKey(mailCandidata)) {
                 return mailCandidata;
             }
