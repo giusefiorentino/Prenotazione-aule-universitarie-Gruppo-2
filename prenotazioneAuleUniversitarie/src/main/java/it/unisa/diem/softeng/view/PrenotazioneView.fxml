@@ -14,50 +14,77 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="529.0" prefWidth="891.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.controller.PrenotazioneController">
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.softeng.controller.PrenotazioneController">
     <children>
-        <VBox spacing="12.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
+        <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
-                <!-- Barra superiore -->
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <!-- Layout principale: Indietro a sinistra, Ricerca + Tabella al centro, Azioni a destra -->
+                <HBox spacing="18.0">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                    </padding>
                     <children>
-                        <Button fx:id="indietroButton" onAction="#handleIndietro" text="Indietro" />
-                        <Label text="Gestione Prenotazioni" />
+                        <!-- Colonna sinistra: Tasto Indietro -->
+                        <VBox alignment="TOP_CENTER">
+                            <children>
+                                <Button fx:id="indietroButton" onAction="#handleIndietro" styleClass="btn-cerchio-grande" text="←" />
+                            </children>
+                        </VBox>
+
+                        <!-- Colonna centrale: Barra ricerca + Sottotitolo + Tabella -->
+                        <VBox alignment="TOP_CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-ricerca-pillola">
+                                    <children>
+                                        <Label style="-fx-font-size: 18px;" text="🔍" />
+                                        <TextField fx:id="cercaField" onAction="#handleCercaPrenotazione" promptText="Cerca per aula, docente, corso o tipo..." styleClass="campo-ricerca-trasparente" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+
+                                <Label style="-fx-font-size: 13px; -fx-text-fill: #222222;" text="&quot;Seleziona una prenotazione dall'elenco per modificarla o eliminarla&quot;" />
+
+                                <TableView fx:id="prenotazioniTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="idCln" prefWidth="85.0" text="ID" />
+                                        <TableColumn fx:id="aulaCln" prefWidth="110.0" text="AULA" />
+                                        <TableColumn fx:id="docenteCln" prefWidth="140.0" text="DOCENTE" />
+                                        <TableColumn fx:id="tipoCln" prefWidth="105.0" text="TIPO" />
+                                        <TableColumn fx:id="denominazioneCorsoCln" prefWidth="140.0" text="ATTIVITÀ" />
+                                        <TableColumn fx:id="dataCln" prefWidth="100.0" text="DATA" />
+                                        <TableColumn fx:id="oraInizioCln" prefWidth="75.0" text="INIZIO" />
+                                        <TableColumn fx:id="oraFineCln" prefWidth="75.0" text="FINE" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+                        <!-- Colonna destra: Bottoni circolari Modifica, Elimina, Aggiungi -->
+                        <VBox alignment="TOP_CENTER" spacing="14.0">
+                            <children>
+                                <Button fx:id="modificaButton" onAction="#handleModificaPrenotazione" styleClass="btn-cerchio-grande" text="✎" />
+                                <Button fx:id="rimuoviButton" onAction="#handleEliminaPrenotazione" styleClass="btn-cerchio-grande" text="🗑" />
+                                <Button fx:id="aggiungiButton" onAction="#handleInserisciPrenotazione" styleClass="btn-cerchio-grande" text="+" />
+                            </children>
+                        </VBox>
                     </children>
                 </HBox>
 
-                <!-- Area centrale: Tabella a sinistra, Form a destra -->
-                <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                <!-- Pannello overlay a comparsa per inserimento / modifica prenotazione -->
+                <StackPane fx:id="formOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.35);" visible="false">
                     <children>
-                        <TableView fx:id="prenotazioniTable" HBox.hgrow="ALWAYS">
-                            <columns>
-                                <TableColumn fx:id="idCln" prefWidth="70.0" text="ID" />
-                                <TableColumn fx:id="aulaCln" prefWidth="110.0" text="Aula" />
-                                <TableColumn fx:id="docenteCln" prefWidth="140.0" text="Docente" />
-                                <TableColumn fx:id="tipoCln" prefWidth="110.0" text="Tipo" />
-                                <TableColumn fx:id="denominazioneCorsoCln" prefWidth="130.0" text="Attività" />
-                                <TableColumn fx:id="dataCln" prefWidth="100.0" text="Data" />
-                                <TableColumn fx:id="oraInizioCln" prefWidth="80.0" text="Inizio" />
-                                <TableColumn fx:id="oraFineCln" prefWidth="80.0" text="Fine" />
-                            </columns>
-                        </TableView>
-
-                        <VBox prefWidth="330.0" spacing="10.0">
-                            <padding>
-                                <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
-                            </padding>
+                        <VBox maxHeight="-Infinity" maxWidth="440.0" spacing="12.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 22px;">
                             <children>
-                                <Label text="Dettagli Prenotazione">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font></Label>
+                                <Label fx:id="formTitoloLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Dettagli Prenotazione" />
 
-                                <GridPane hgap="8.0" vgap="8.0">
+                                <GridPane hgap="10.0" vgap="9.0">
                                     <columnConstraints>
-                                        <ColumnConstraints minWidth="100.0" prefWidth="115.0" />
+                                        <ColumnConstraints minWidth="115.0" prefWidth="125.0" />
                                         <ColumnConstraints hgrow="ALWAYS" />
                                     </columnConstraints>
                                     <rowConstraints>
@@ -69,15 +96,12 @@
                                         <RowConstraints />
                                         <RowConstraints />
                                         <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
                                     </rowConstraints>
                                     <children>
                                         <Label text="Data:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                        <DatePicker fx:id="dataPicker" GridPane.columnIndex="1" />
+                                        <DatePicker fx:id="dataPicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                         <Label text="Ora inizio:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                         <TextField fx:id="oraInizioField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -85,45 +109,38 @@
                                         <Label text="Ora fine:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                         <TextField fx:id="oraFineField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                                              <CheckBox fx:id="ricorrenteCheckBox" onAction="#handleToggleRicorrenza" text="Ricorrente" GridPane.rowIndex="3" />
-                              <Label text="Data Fine:" GridPane.rowIndex="4" />
-                                        <DatePicker fx:id="dataFineRicorrenzaPicker" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-      
-                                                                    <Button alignment="CENTER_RIGHT" onAction="#handleFiltraAuleDisponibili" text="Filtra aule disponibili" GridPane.rowIndex="7" />
+                                        <CheckBox fx:id="ricorrenteCheckBox" onAction="#handleToggleRicorrenza" text="Ricorrente settimanale" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3" />
 
-                                        <Label text="Aula:" GridPane.rowIndex="8" />
-                                        <ComboBox fx:id="aulaBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                        <Label text="Data fine serie:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                        <DatePicker fx:id="dataFineRicorrenzaPicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                                        <Label text="Docente:" GridPane.rowIndex="9" />
-                                        <ComboBox fx:id="docenteBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                                        <Button maxWidth="Infinity" onAction="#handleFiltraAuleDisponibili" text="Filtra aule disponibili" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="5" />
 
-                                        <Label text="Tipo attività:" GridPane.rowIndex="10" />
-                                        <ComboBox fx:id="tipoBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+                                        <Label text="Aula:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                        <ComboBox fx:id="aulaBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
 
-                                        <Label text="Denominazione:" GridPane.rowIndex="11" />
-                                        <TextField fx:id="denominazioneField" promptText="Corso o attività" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                                        <Label text="Docente:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                        <ComboBox fx:id="docenteBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                                        <Label text="Tipo attività:" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                        <ComboBox fx:id="tipoBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                                        <Label text="Denominazione:" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                        <TextField fx:id="denominazioneField" promptText="Corso o attività" GridPane.columnIndex="1" GridPane.rowIndex="9" />
                                     </children>
                                 </GridPane>
 
-                                <HBox alignment="CENTER" spacing="8.0">
+                                <HBox alignment="CENTER_RIGHT" spacing="12.0">
                                     <children>
-                                        <Button fx:id="aggiungiButton" onAction="#handleInserisciPrenotazione" text="Aggiungi" />
-                                        <Button fx:id="modificaButton" onAction="#handleModificaPrenotazione" text="Modifica" />
-                                        <Button fx:id="salvaButton" onAction="#handleSalvaPrenotazione" text="Salva" />
-                                    </children>
-                                </HBox>
-
-                                <HBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <Button fx:id="rimuoviButton" onAction="#handleEliminaSingola" text="Elimina singola" />
-                                        <Button onAction="#handleEliminaSerie" text="Elimina serie" />
+                                        <Button onAction="#handleAnnullaForm" styleClass="btn-cerchio" text="✕" />
+                                        <Button fx:id="salvaButton" onAction="#handleSalvaPrenotazione" styleClass="btn-cerchio btn-conferma-attivo" text="✓" />
                                     </children>
                                 </HBox>
                             </children>
                         </VBox>
                     </children>
-                </HBox>
+                </StackPane>
             </children>
-        </VBox>
+        </StackPane>
     </children>
 </AnchorPane>

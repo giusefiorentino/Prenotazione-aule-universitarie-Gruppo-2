@@ -12,11 +12,13 @@ import it.unisa.diem.softeng.controller.MainController;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.io.InputStream;
 import java.net.URL;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /**
@@ -50,9 +52,40 @@ public class MainApp extends Application {
         PrenotazioneService prenotazioneService = null;
         mainController.setServices(aulaService, docenteService, prenotazioneService);
 
-        Scene scene = new Scene(root, 960, 600);
-        primaryStage.setTitle("Portale Prenotazioni Universitarie");
+        
+        
+        /*Scene scene = new Scene(root, 960, 600);
+        
+        // Collegamento del foglio di stile CSS
+        scene.getStylesheets().add(getClass().getResource("/it/unisa/diem/softeng/view/style.css").toExternalForm());
+
+        primaryStage.setTitle("Portale Prenotazioni");
         primaryStage.setScene(scene);
+
+        // Caricamento icona finestra e barra delle applicazioni
+        InputStream iconStream = getClass().getResourceAsStream("/it/unisa/diem/softeng/view/logo.png");
+        if (iconStream != null) {
+            primaryStage.getIcons().add(new Image(iconStream));
+        }
+
+        primaryStage.show();*/
+        
+        Scene scene = new Scene(root, 1024, 650);
+
+        URL cssUrl = getClass().getResource("/it/unisa/diem/softeng/view/style.css");
+        if (cssUrl != null) {
+            scene.getStylesheets().add(cssUrl.toExternalForm());
+        }
+
+        primaryStage.setTitle("Portale Prenotazioni");
+        primaryStage.setScene(scene);
+
+        InputStream iconStream = getClass().getResourceAsStream("/it/unisa/diem/softeng/view/logo.png");
+        if (iconStream != null) {
+            primaryStage.getIcons().add(new Image(iconStream));
+        }
+
+        
         primaryStage.show();
     }
 

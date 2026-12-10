@@ -17,20 +17,23 @@ import java.util.Optional;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.control.Alert;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.StackPane;
 
 /**
  * @brief Controller della vista dedicata alla gestione delle aule.
  *
- * Gestisce le interazioni dell'utente con l'interfaccia grafica (tabella, form di inserimento/modifica
+ * Gestisce le interazioni dell'utente con l'interfaccia grafica (tabella, form a comparsa di inserimento/modifica
  * e barra di ricerca), delegando la logica di business ai rispettivi Service.
  */
 public class AulaController {
@@ -48,15 +51,18 @@ public class AulaController {
     @FXML private TextField capienzaField; /**< Campo di testo per l'inserimento della capienza. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle aule. */
     @FXML private Button rimuoviButton; /**< Pulsante per eliminare l'aula selezionata. */
-    @FXML private Button modificaButton; /**< Pulsante per abilitare la modifica dell'aula selezionata. */
-    @FXML private Button aggiungiButton; /**< Pulsante per aggiungere una nuova aula. */
-    @FXML private Button salvaButton; /**< Pulsante per salvare le modifiche apportate a un'aula. */
+    @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica dell'aula selezionata. */
+    @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova aula. */
+    @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
     @FXML private Button indietroButton; /**< Pulsante per tornare alla schermata precedente. */
+    @FXML private StackPane formOverlay; /**< Pannello overlay a comparsa per il form di inserimento e modifica. */
+    @FXML private Label formTitoloLabel; /**< Etichetta del titolo del form a comparsa. */
 
     private AulaService aulaService; /**< Riferimento al service per la gestione delle aule. */
     private PrenotazioneService prenotazioneService; /**< Riferimento al service per la gestione delle prenotazioni collegate. */
     private ObservableList<Aula> aule; /**< Lista osservabile delle aule mostrate nella tabella. */
     private MainController mainController; /**< Riferimento al controller principale per la navigazione tra viste. */
+    private boolean modalitaModifica; /**< Indica se il form aperto è in modalità modifica (true) o nuova creazione (false). */
 
     /**
      * @brief Imposta il controller principale per la gestione della navigazione.
@@ -85,6 +91,7 @@ public class AulaController {
     public void initialize() {
         aule = FXCollections.observableArrayList();
         auleTable.setItems(aule);
+        auleTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
 
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
         idCln.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -96,15 +103,36 @@ public class AulaController {
             codiceField.setEditable(false); // L'ID è generato automaticamente da AulaService
         }
 
-        // Bindings per abilitare/disabilitare i pulsanti in base allo stato del form e della tabella
-        BooleanBinding missingField = nomeField.textProperty().isEmpty().or(edificioField.textProperty().isEmpty())
-                .or(pianoField.textProperty().isEmpty()).or(capienzaField.textProperty().isEmpty());
+        // Il pulsante conferma nel form si abilita solo quando tutti i campi obbligatori sono compilati
+        BooleanBinding missingField = nomeField.textProperty().isEmpty()
+                .or(edificioField.textProperty().isEmpty())
+                .or(pianoField.textProperty().isEmpty())
+                .or(capienzaField.textProperty().isEmpty());
+        salvaButton.disableProperty().bind(missingField);
 
-        BooleanBinding nessunaSelezione = auleTable.getSelectionModel().selectedItemProperty().isNull();
-        aggiungiButton.disableProperty().bind(missingField);
-        modificaButton.disableProperty().bind(nessunaSelezione);
-        rimuoviButton.disableProperty().bind(nessunaSelezione);
-        salvaButton.setDisable(true);
+        // Stato iniziale dei bottoni laterali: aggiungi sempre attivo, modifica ed elimina disattivati
+        aggiungiButton.setDisable(false);
+        modificaButton.setDisable(true);
+        rimuoviButton.setDisable(true);
+
+        // Aggiorna stato e colori dei pulsanti modifica ed elimina in base alla selezione nella tabella
+        auleTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
+            boolean selezionato = (nuovaSelezione != null);
+            modificaButton.setDisable(!selezionato);
+            rimuoviButton.setDisable(!selezionato);
+
+            if (selezionato) {
+                if (!modificaButton.getStyleClass().contains("btn-modifica-attivo")) {
+                    modificaButton.getStyleClass().add("btn-modifica-attivo");
+                }
+                if (!rimuoviButton.getStyleClass().contains("btn-elimina-attivo")) {
+                    rimuoviButton.getStyleClass().add("btn-elimina-attivo");
+                }
+            } else {
+                modificaButton.getStyleClass().remove("btn-modifica-attivo");
+                rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
+            }
+        });
     }
 
     /**
@@ -117,7 +145,7 @@ public class AulaController {
     }
 
     /**
-     * @brief Ripulisce i campi del form e disabilita il pulsante di salvataggio.
+     * @brief Ripulisce i campi del form di inserimento/modifica.
      */
     public void clearFields() {
         nomeField.clear();
@@ -125,31 +153,51 @@ public class AulaController {
         edificioField.clear();
         capienzaField.clear();
         pianoField.clear();
-        salvaButton.setDisable(true);
     }
 
     /**
-     * @brief Gestisce l'aggiunta di una nuova aula leggendo i dati dai campi del form.
+     * @brief Mostra il pannello overlay del form con il titolo specificato.
+     *
+     * @param[in] titolo Titolo da visualizzare in cima al pannello del form.
+     */
+    private void apriForm(String titolo) {
+        if (formTitoloLabel != null) {
+            formTitoloLabel.setText(titolo);
+        }
+        formOverlay.setVisible(true);
+        formOverlay.setManaged(true);
+    }
+
+    /**
+     * @brief Nasconde il pannello overlay del form e ripulisce i campi.
+     */
+    private void chiudiForm() {
+        formOverlay.setVisible(false);
+        formOverlay.setManaged(false);
+        clearFields();
+    }
+
+    /**
+     * @brief Chiude il form a comparsa annullando l'operazione in corso.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di annullamento.
+     */
+    @FXML
+    private void handleAnnullaForm(ActionEvent event) {
+        chiudiForm();
+    }
+
+    /**
+     * @brief Apre il form vuoto per l'inserimento di una nuova aula.
      *
      * @param[in] event Evento generato dalla pressione del pulsante di aggiunta.
      */
     @FXML
     private void handleAggiungiAula(ActionEvent event) {
-        try {
-            String nome = nomeField.getText().trim();
-            String edificio = edificioField.getText().trim();
-            int piano = Integer.parseInt(pianoField.getText().trim());
-            int capienza = Integer.parseInt(capienzaField.getText().trim());
-
-            // Delega al service validazione, generazione ID e salvataggio
-            aulaService.aggiungiAula(nome, edificio, piano, capienza);
-
-            aggiornaTabella();
-            clearFields();
-
-        } catch (NumberFormatException | ValidazioneException | DatoDuplicatoException ex) {
-            mostraErrore("Errore:", ex.getMessage());
-        }
+        auleTable.getSelectionModel().clearSelection();
+        modalitaModifica = false;
+        clearFields();
+        apriForm("Nuova Aula");
     }
 
     /**
@@ -186,7 +234,7 @@ public class AulaController {
     /**
      * @brief Filtra l'elenco delle aule visualizzate in tabella in base al testo inserito.
      *
-     * @param[in] event Evento generato dall'interazione con il campo o pulsante di ricerca.
+     * @param[in] event Evento generato dall'interazione con il campo di ricerca.
      */
     @FXML
     private void handleCercaAula(ActionEvent event) {
@@ -198,7 +246,7 @@ public class AulaController {
     }
 
     /**
-     * @brief Prepara il form caricando i dati dell'aula selezionata per consentirne la modifica.
+     * @brief Prepara e apre il form caricando i dati dell'aula selezionata per consentirne la modifica.
      *
      * @param[in] event Evento generato dalla pressione del pulsante di modifica.
      */
@@ -211,6 +259,7 @@ public class AulaController {
             return;
         }
 
+        modalitaModifica = true;
         if (codiceField != null) {
             codiceField.setText(a.getId());
         }
@@ -218,32 +267,35 @@ public class AulaController {
         edificioField.setText(a.getEdificio());
         pianoField.setText(String.valueOf(a.getPiano()));
         capienzaField.setText(String.valueOf(a.getCapienza()));
-        salvaButton.setDisable(false);
+        apriForm("Modifica Aula");
     }
 
     /**
-     * @brief Conferma e salva le modifiche apportate ai dati dell'aula selezionata.
+     * @brief Conferma e salva i dati inseriti nel form, creando una nuova aula o aggiornando quella selezionata.
      *
-     * @param[in] event Evento generato dalla pressione del pulsante di salvataggio.
+     * @param[in] event Evento generato dalla pressione del pulsante di conferma del form.
      */
     @FXML
     private void handleSalvaAula(ActionEvent event) {
-        Aula a = auleTable.getSelectionModel().getSelectedItem();
-
-        if (a == null) {
-            mostraErrore("Nessuna selezione", "Seleziona un'aula dalla tabella prima di salvare le modifiche.");
-            return;
-        }
-
         try {
             String nome = nomeField.getText().trim();
             String edificio = edificioField.getText().trim();
             int piano = Integer.parseInt(pianoField.getText().trim());
             int capienza = Integer.parseInt(capienzaField.getText().trim());
 
-            aulaService.modificaAula(nome, edificio, piano, capienza, a);
+            if (modalitaModifica) {
+                Aula a = auleTable.getSelectionModel().getSelectedItem();
+                if (a == null) {
+                    mostraErrore("Nessuna selezione", "Seleziona un'aula dalla tabella prima di salvare le modifiche.");
+                    return;
+                }
+                aulaService.modificaAula(nome, edificio, piano, capienza, a);
+            } else {
+                aulaService.aggiungiAula(nome, edificio, piano, capienza);
+            }
+
             aggiornaTabella();
-            clearFields();
+            chiudiForm();
 
         } catch (NumberFormatException | ValidazioneException | DatoDuplicatoException ex) {
             mostraErrore("Errore:", ex.getMessage());

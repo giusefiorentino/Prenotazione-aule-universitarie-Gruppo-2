@@ -15,6 +15,7 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -27,7 +28,7 @@ import javafx.scene.layout.VBox;
 public class MainController {
 
     @FXML
-    private VBox homeBox; /**< Contenitore della schermata iniziale (titolo, sottotitolo e pulsanti). */
+    private BorderPane homeBox; /**< Contenitore della schermata iniziale (titolo, sottotitolo e pulsanti). */
 
     @FXML
     private StackPane contenitoreCentrale; /**< Pannello contenitore centrale in cui vengono caricate dinamicamente le diverse viste. */
@@ -54,6 +55,8 @@ public class MainController {
      */
     public void mostraHome() {
         contenitoreCentrale.getChildren().clear();
+        contenitoreCentrale.setVisible(false);
+        contenitoreCentrale.setManaged(false);
         setHomeVisible(true);
     }
 
@@ -98,7 +101,7 @@ public class MainController {
      */
     @FXML
     private void handleMostraPrenotazioni() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/PrenotazioneController.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/PrenotazioneView.fxml"));
         Parent vista = loader.load();
 
         PrenotazioneController controller = loader.getController();
@@ -115,6 +118,8 @@ public class MainController {
      */
     private void mostraVista(Parent vista) {
         contenitoreCentrale.getChildren().setAll(vista);
+        contenitoreCentrale.setVisible(true);
+        contenitoreCentrale.setManaged(true);
         setHomeVisible(false);
     }
 

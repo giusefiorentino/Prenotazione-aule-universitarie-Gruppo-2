@@ -1,0 +1,228 @@
+/* Font e stile base */
+@font-face {
+    font-family: 'Nunito';
+    src: url('Nunito-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'Nunito';
+    font-weight: bold;
+    src: url('Nunito-Bold.ttf');
+}
+
+.root {
+    -fx-background-color: #ffffff;
+    -fx-font-family: 'Nunito';
+    -fx-text-fill: #111111;
+}
+
+.sfondo-app {
+    -fx-background-image: url("sfondo.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+/* Bottoni schermata principale */
+.btn-menu-principale {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 2.2px;
+    -fx-border-radius: 35px;
+    -fx-background-radius: 35px;
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-min-width: 280px;
+    -fx-min-height: 55px;
+    -fx-cursor: hand;
+}
+
+.btn-menu-principale:hover {
+    -fx-background-color: #f2f2f2;
+    -fx-font-family: 'Nunito-Bold';
+}
+
+/* Barra di ricerca */
+.barra-ricerca-pillola {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 1.8px;
+    -fx-border-radius: 30px;
+    -fx-background-radius: 30px;
+    -fx-padding: 4px 16px;
+    -fx-min-height: 46px;
+    -fx-max-height: 46px;
+}
+
+.campo-ricerca-trasparente {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.search-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 25px;
+    -fx-background-radius: 25px;
+    -fx-padding: 6px 18px;
+    -fx-font-size: 13px;
+}
+
+.search-bar:focused {
+    -fx-border-color: #00b0f0;
+    -fx-border-width: 2px;
+}
+
+/* Bottoni circolari e stati */
+.btn-cerchio {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-max-width: 38px;
+    -fx-max-height: 38px;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.btn-cerchio-grande {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 1.8px;
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+    -fx-min-width: 50px;
+    -fx-min-height: 50px;
+    -fx-max-width: 50px;
+    -fx-max-height: 50px;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.btn-cerchio:disabled,
+.btn-cerchio-grande:disabled {
+    -fx-background-color: #cccccc;
+    -fx-opacity: 0.9;
+}
+
+.btn-modifica-attivo {
+    -fx-background-color: #00b0f0;
+}
+
+.btn-elimina-attivo {
+    -fx-background-color: #e53935;
+}
+
+.btn-conferma-attivo {
+    -fx-background-color: #2ecc71;
+}
+
+.button:hover,
+.btn-menu-principale:hover,
+.btn-cerchio:hover,
+.btn-cerchio-grande:hover {
+    -fx-border-color: #00b0f0;
+}
+
+.btn-cerchio:disabled:hover,
+.btn-cerchio-grande:disabled:hover,
+.button:disabled:hover {
+    -fx-border-color: #111111;
+}
+
+/* Tabella */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 1.8px;
+}
+
+.table-view .column-header-background,
+.table-view .column-header {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 0 1px 1.5px 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 4px;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 0 0 1px 0;
+    -fx-cell-size: 36px;
+}
+
+.table-cell {
+    -fx-border-color: #111111;
+    -fx-border-width: 0 1px 0 0;
+    -fx-text-fill: #111111;
+    -fx-alignment: center;
+    -fx-font-size: 13px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #00b0f0;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+}
+
+/* Form aggiungi e modifica */
+.barra-titolo-form {
+    -fx-background-color: #d9d9d9;
+    -fx-padding: 8px 16px;
+}
+
+.barra-titolo-form .label {
+    -fx-text-fill: #888888;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.form-riga {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #111111;
+    -fx-border-width: 1.5px;
+    -fx-min-height: 36px;
+}
+
+.form-etichetta {
+    -fx-border-color: #111111;
+    -fx-border-width: 0 1.5px 0 0;
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-alignment: center;
+    -fx-min-width: 130px;
+    -fx-padding: 0 10px;
+}
+
+.form-campo,
+.form-campo .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4px 10px;
+    -fx-font-size: 13px;
+}
