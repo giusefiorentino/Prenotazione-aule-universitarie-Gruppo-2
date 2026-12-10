@@ -11,9 +11,20 @@
 package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.PrenotazioneDAOInterface;
+import it.unisa.diem.softeng.model.Aula;
+import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.model.Prenotazione;
-import java.util.ArrayList;
-import java.util.List;
+import it.unisa.diem.softeng.model.TipoAttivita;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @brief Classe che implementa l'interfaccia PrenotazioneDAOInterface.
@@ -50,8 +61,36 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
      * @param[in] prenotazioni Lista di oggetti della classe Prenotazione
      */
     @Override
-    public void salvaTutti(List<Prenotazione> prenotazioni) {
-        // Implementazione salvataggio
+    public void salva(Prenotazione prenotazione) {
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("La prenotazione da salvare non può essere null");
+        }
+
+        String sql = "INSERT INTO prenotazioni (id, id_aula, email_docente, tipo_attivita, denominazione_corso, " +
+                     "data, ora_inizio, ora_fine, ricorrente, id_prenotazione_ricorrente, data_termine_ricorrente) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DriverManager.getConnection(dbPath);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, prenotazione.getId());
+            pstmt.setString(2, prenotazione.getAula().getId());
+            pstmt.setString(3, prenotazione.getDocente().getEmail());
+            pstmt.setString(4, prenotazione.getTipo().name());
+            pstmt.setString(5, prenotazione.getDenominazioneCorso());
+            pstmt.setString(6, prenotazione.getData().toString());
+            pstmt.setString(7, prenotazione.getOraInizio().toString());
+            pstmt.setString(8, prenotazione.getOraFine().toString());
+            pstmt.setInt(9, prenotazione.isRicorrente() ? 1 : 0);
+            pstmt.setString(10, prenotazione.getIdPrenotazioneRicorrente());
+            pstmt.setString(11, prenotazione.getDataTerminePrenotazioneRicorrente() != null 
+                                ? prenotazione.getDataTerminePrenotazioneRicorrente().toString() 
+                                : null);
+
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante il salvataggio della prenotazione sul database: " + e.getMessage(), e);
+        }
     }
 
     /**
@@ -63,7 +102,146 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
      * @return Lista contenente oggetti di tipo Prenotazione
      */
     @Override
-    public List<Prenotazione> caricaTutti() {
-        return new ArrayList<>();
+    public Map<String,Prenotazione> caricaTutti() {
+        Map<String, Prenotazione> prenotazioniMap = new HashMap<>();
+        String sql = "SELECT p.id, p.tipo_attivita, p.denominazione_corso, p.data, p.ora_inizio, p.ora_fine, " +
+                     "p.ricorrente, p.id_prenotazione_ricorrente, p.data_termine_ricorrente, " +
+                     "a.id_aula, a.nome AS aula_nome, a.edificio AS aula_edificio, a.piano AS aula_piano, a.capienza AS aula_capienza, " +
+                     "d.email AS docente_email, d.nome AS docente_nome, d.cognome AS docente_cognome " +
+                     "FROM prenotazioni p " +
+                     "JOIN aule a ON p.id_aula = a.id_aula " +
+                     "JOIN docenti d ON p.email_docente = d.email";
+
+        try (Connection conn = DriverManager.getConnection(dbPath);
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            while (rs.next()) {
+                String id = rs.getString("id");
+                
+                Aula aula = new Aula(
+                        rs.getString("id_aula"),
+                        rs.getString("aula_nome"),
+                        rs.getString("aula_edificio"),
+                        rs.getInt("aula_piano"),
+                        rs.getInt("aula_capienza")
+                );
+                
+                Docente docente = new Docente(
+                        rs.getString("docente_email"),
+                        rs.getString("docente_nome"),
+                        rs.getString("docente_cognome")
+                );
+
+                TipoAttivita tipo = TipoAttivita.valueOf(rs.getString("tipo_attivita"));
+                String denominazioneCorso = rs.getString("denominazione_corso");
+                LocalDate data = LocalDate.parse(rs.getString("data"));
+                LocalTime oraInizio = LocalTime.parse(rs.getString("ora_inizio"));
+                LocalTime oraFine = LocalTime.parse(rs.getString("ora_fine"));
+                boolean ricorrente = rs.getInt("ricorrente") == 1;
+                String idRicorrente = rs.getString("id_prenotazione_ricorrente");
+                
+                String dataTermineStr = rs.getString("data_termine_ricorrente");
+                LocalDate dataTermine = (dataTermineStr != null) ? LocalDate.parse(dataTermineStr) : null;
+
+                Prenotazione prenotazione = new Prenotazione(
+                        id, aula, docente, tipo, denominazioneCorso,
+                        data, oraInizio, oraFine, ricorrente, idRicorrente, dataTermine
+                );
+                prenotazioniMap.put(id, prenotazione);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante il caricamento delle prenotazioni dal database: " + e.getMessage(), e);
+        }
+        return prenotazioniMap;
+    }
+    
+    /**
+    * @brief Aggiorna i dati di un'istanza di Prenotazione già presente nel sistema di persistenza.
+    * 
+    * @pre prenotazione != null
+    * @post I dati della prenotazione corrispondente all'id sono stati aggiornati nel database SQLite.
+    * 
+    * @param[in] prenotazione Oggetto della classe Prenotazione contenente l'id identificativo e i nuovi valori.
+    * @throws IllegalArgumentException Se la prenotazione passata è null.
+    */
+    @Override
+    public void aggiorna(Prenotazione prenotazione) {
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("La prenotazione da aggiornare non può essere null");
+        }
+
+        String sql = "UPDATE prenotazioni SET id_aula = ?, email_docente = ?, tipo_attivita = ?, " +
+                     "denominazione_corso = ?, data = ?, ora_inizio = ?, ora_fine = ?, " +
+                     "ricorrente = ?, id_prenotazione_ricorrente = ?, data_termine_ricorrente = ? "+
+                "WHERE id = ?";
+        
+        try (Connection conn = DriverManager.getConnection(dbPath);
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, prenotazione.getAula().getId());
+            pstmt.setString(2, prenotazione.getDocente().getEmail());
+            pstmt.setString(3, prenotazione.getTipo().name());
+            pstmt.setString(4, prenotazione.getDenominazioneCorso());
+            pstmt.setString(5, prenotazione.getData().toString());
+            pstmt.setString(6, prenotazione.getOraInizio().toString());
+            pstmt.setString(7, prenotazione.getOraFine().toString());
+            pstmt.setInt(8, prenotazione.isRicorrente() ? 1 : 0);
+            pstmt.setString(9, prenotazione.getIdPrenotazioneRicorrente());
+            pstmt.setString(10, prenotazione.getDataTerminePrenotazioneRicorrente() != null
+            ? prenotazione.getDataTerminePrenotazioneRicorrente().toString()
+            : null);
+            
+                pstmt.setString(11, prenotazione.getId());
+                pstmt.executeUpdate();
+                
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'aggiornamento della prenotazione sul database: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+    * @brief Elimina un'istanza di Prenotazione dal database SQLite tramite il suo identificativo.
+    *
+    * @pre id != null && !id.trim().isEmpty()
+    * @post La prenotazione con id corrispondente è stata eliminata dal database SQLite.
+    *
+    * @param[in] id Identificativo univoco della prenotazione da eliminare.
+    * @throws IllegalArgumentException Se l'id passato è nullo o vuoto.
+    */
+    @Override
+    public void elimina(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'id della prenotazione da eliminare non può essere nullo o vuoto");
+        }
+        String sql = "DELETE FROM prenotazioni WHERE id = ?";
+        
+        try (Connection conn = DriverManager.getConnection(dbPath);
+        PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            
+            pstmt.setString(1, id);
+            pstmt.executeUpdate();
+            
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'eliminazione della prenotazione dal database: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+    * @brief Elimina tutte le istanze di Prenotazione presenti nel database SQLite.
+    *
+    * @post La tabella prenotazioni nel database SQLite è vuota.
+    */
+    @Override
+    public void eliminaTutti() {
+        String sql = "DELETE FROM prenotazioni";
+        
+        try (Connection conn = DriverManager.getConnection(dbPath);
+        Statement stmt = conn.createStatement()) {
+            
+            stmt.executeUpdate(sql);
+            
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante lo svuotamento della tabella prenotazioni: " + e.getMessage(), e);
+        }
     }
 }

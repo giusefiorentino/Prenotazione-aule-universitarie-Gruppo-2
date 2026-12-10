@@ -1,9 +1,67 @@
+/**
+ * @file PrenotazioneDAOInterface.java
+ * @brief Definizione dell'interfaccia PrenotazioneDAOInterface.
+ *
+ * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
+ *
+ * @author Gruppo2
+ */
 package it.unisa.diem.softeng.dao;
 
 import it.unisa.diem.softeng.model.Prenotazione;
-import java.util.List;
+import java.util.Map;
 
+/**
+ * @brief Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Prenotazione.
+ */
 public interface PrenotazioneDAOInterface {
-    public void salvaTutti(List<Prenotazione> prenotazioni);
-    public List<Prenotazione> caricaTutti();
+
+    /**
+     * @brief Salva una nuova istanza di Prenotazione nel sistema di persistenza.
+     *
+     * @pre prenotazione != null
+     * @post L'istanza di Prenotazione passata come parametro è salvata in maniera persistente.
+     *
+     * @param[in] prenotazione Oggetto della classe Prenotazione da salvare.
+     */
+    void salva(Prenotazione prenotazione);
+
+    /**
+     * @brief Aggiorna i dati di un'istanza di Prenotazione già presente nel sistema di persistenza.
+     *
+     * @pre prenotazione != null
+     * @post I dati della prenotazione corrispondente all'id di prenotazione sono stati aggiornati nel sistema di persistenza.
+     *
+     * @param[in] prenotazione Oggetto della classe Prenotazione contenente l'id della prenotazione da aggiornare e i nuovi valori.
+     */
+    void aggiorna(Prenotazione prenotazione);
+
+    /**
+     * @brief Elimina un'istanza di Prenotazione dal sistema di persistenza individuandola tramite il suo id.
+     *
+     * @pre id != null && !id.trim().isEmpty()
+     * @post La prenotazione con identificativo pari a id non è più presente nel sistema di persistenza.
+     *
+     * @param[in] id Codice identificativo univoco della prenotazione da eliminare.
+     */
+    void elimina(String id);
+
+    /**
+     * @brief Elimina tutte le istanze di Prenotazione presenti nel sistema di persistenza.
+     *
+     * Utile principalmente per il reset dell'ambiente durante i test automatizzati.
+     *
+     * @post Il sistema di persistenza non contiene alcuna istanza di Prenotazione.
+     */
+    void eliminaTutti();
+
+    /**
+     * @brief Restituisce una mappa composta da tutte le istanze delle prenotazioni presenti sul sistema di persistenza.
+     *
+     * @post Restituisce una mappa non nulla (eventualmente vuota)
+     *       contenente tutte le istanze di Prenotazione recuperate dal sistema di persistenza, indicizzate per id.
+     *
+     * @return Mappa contenente oggetti di tipo Prenotazione associati al proprio identificativo.
+     */
+    Map<String, Prenotazione> caricaTutti();
 }
