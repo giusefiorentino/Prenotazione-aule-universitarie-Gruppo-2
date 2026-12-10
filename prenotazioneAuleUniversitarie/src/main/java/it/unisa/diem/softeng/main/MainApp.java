@@ -45,14 +45,13 @@ public class MainApp extends Application {
 
         MainController mainController = loader.getController();
 
-        // Per testare solo l'interfaccia puoi lasciare null o istanziare i tuoi service
         AulaService aulaService = null;
         DocenteService docenteService = null;
         PrenotazioneService prenotazioneService = null;
         mainController.setServices(aulaService, docenteService, prenotazioneService);
 
         Scene scene = new Scene(root, 960, 600);
-        primaryStage.setTitle("Gestione Risorse");
+        primaryStage.setTitle("Portale Prenotazioni Universitarie");
         primaryStage.setScene(scene);
         primaryStage.show();
     }
@@ -63,12 +62,7 @@ public class MainApp extends Application {
      * @param[in] args Argomenti passati da riga di comando.
      */
     public static void main(String[] args) {
-        try {
-            launch(args);
-        } catch (Throwable t) {
-            System.err.println("Errore durante l'avvio dell'applicazione:");
-            t.printStackTrace();
-            System.exit(1);
-        }
+        launch(args);
     }
+
 }
