@@ -70,7 +70,7 @@ public class MainApp extends Application {
 
         primaryStage.show();*/
         
-        Scene scene = new Scene(root, 1024, 650);
+        Scene scene = new Scene(root, 960, 540);
 
         URL cssUrl = getClass().getResource("/it/unisa/diem/softeng/view/style.css");
         if (cssUrl != null) {
