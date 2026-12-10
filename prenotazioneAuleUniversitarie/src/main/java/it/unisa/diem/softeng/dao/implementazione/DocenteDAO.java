@@ -68,8 +68,8 @@ public class DocenteDAO implements DocenteDAOInterface{
                 PreparedStatement pstmt=conn.prepareStatement(sql)){
             
             pstmt.setString(1, docente.getEmail());
-            pstmt.setString(2, docente.getNome());
-            pstmt.setString(3, docente.getCognome());
+            pstmt.setString(2, docente.getNome().toUpperCase());
+            pstmt.setString(3, docente.getCognome().toUpperCase());
             
             pstmt.executeUpdate();
         } catch (SQLException e) {
@@ -128,8 +128,8 @@ public class DocenteDAO implements DocenteDAOInterface{
         try(Connection conn=DriverManager.getConnection(dbPath);
                 PreparedStatement pstmt=conn.prepareStatement(sql)){
             
-            pstmt.setString(1, docente.getNome());
-            pstmt.setString(2, docente.getCognome());
+            pstmt.setString(1, docente.getNome().toUpperCase());
+            pstmt.setString(2, docente.getCognome().toUpperCase());
             pstmt.setString(3, docente.getEmail());
             
             pstmt.executeUpdate();

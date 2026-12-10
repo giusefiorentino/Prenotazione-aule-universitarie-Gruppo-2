@@ -203,7 +203,7 @@ public class PrenotazioneService {
 
             String idPrenotazione = generaID();
             Prenotazione nuovaPrenotazione = new Prenotazione(
-                    idPrenotazione, aula, docente, tipo, denominazioneCorso.trim(),
+                    idPrenotazione, aula, docente, tipo, denominazioneCorso.trim().toUpperCase(),
                     data, oraInizio, oraFine, false, null, null);
 
             prenotazioneDAO.salva(nuovaPrenotazione);
@@ -225,7 +225,7 @@ public class PrenotazioneService {
         while (!dataCorrente.isAfter(dataTermineRicorrenza)) {
             String idPrenotazione = generaID();
             Prenotazione nuovaPrenotazione = new Prenotazione(
-                    idPrenotazione, aula, docente, tipo, denominazioneCorso.trim(),
+                    idPrenotazione, aula, docente, tipo, denominazioneCorso.trim().toUpperCase(),
                     dataCorrente, oraInizio, oraFine, true, idRicorrente, dataTermineRicorrenza);
 
             prenotazioneDAO.salva(nuovaPrenotazione);
@@ -269,7 +269,7 @@ public class PrenotazioneService {
         }
 
         Prenotazione prenotazioneAggiornata = new Prenotazione(
-                prenotazione.getId(), aula, docente, tipo, denominazioneCorso.trim(),
+                prenotazione.getId(), aula, docente, tipo, denominazioneCorso.trim().toUpperCase(),
                 data, oraInizio, oraFine,
                 prenotazione.isRicorrente(),
                 prenotazione.getIdPrenotazioneRicorrente(),

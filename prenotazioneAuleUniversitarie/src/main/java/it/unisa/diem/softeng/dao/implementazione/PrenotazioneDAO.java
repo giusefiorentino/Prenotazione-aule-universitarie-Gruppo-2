@@ -77,7 +77,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
             pstmt.setString(2, prenotazione.getAula().getId());
             pstmt.setString(3, prenotazione.getDocente().getEmail());
             pstmt.setString(4, prenotazione.getTipo().name());
-            pstmt.setString(5, prenotazione.getDenominazioneCorso());
+            pstmt.setString(5, prenotazione.getDenominazioneCorso().toUpperCase());
             pstmt.setString(6, prenotazione.getData().toString());
             pstmt.setString(7, prenotazione.getOraInizio().toString());
             pstmt.setString(8, prenotazione.getOraFine().toString());
@@ -181,7 +181,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
             pstmt.setString(1, prenotazione.getAula().getId());
             pstmt.setString(2, prenotazione.getDocente().getEmail());
             pstmt.setString(3, prenotazione.getTipo().name());
-            pstmt.setString(4, prenotazione.getDenominazioneCorso());
+            pstmt.setString(4, prenotazione.getDenominazioneCorso().toUpperCase());
             pstmt.setString(5, prenotazione.getData().toString());
             pstmt.setString(6, prenotazione.getOraInizio().toString());
             pstmt.setString(7, prenotazione.getOraFine().toString());

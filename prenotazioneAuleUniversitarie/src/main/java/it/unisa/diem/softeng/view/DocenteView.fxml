@@ -6,11 +6,9 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -18,20 +16,21 @@
     <children>
         <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
-                <!-- Layout principale: Indietro a sinistra, Ricerca + Tabella al centro, Azioni a destra -->
                 <HBox spacing="18.0">
                     <padding>
                         <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
                     </padding>
                     <children>
-                        <!-- Colonna sinistra: Tasto Indietro -->
                         <VBox alignment="TOP_CENTER">
                             <children>
-                                <Button fx:id="indietroButton" onAction="#handleIndietro" styleClass="btn-cerchio-grande" text="←" />
+                                <Button fx:id="indietroButton" onAction="#handleIndietro" styleClass="btn-cerchio-grande" text="←">
+                                    <tooltip>
+                                        <Tooltip text="Indietro" />
+                                    </tooltip>
+                                </Button>
                             </children>
                         </VBox>
 
-                        <!-- Colonna centrale: Barra ricerca + Sottotitolo + Tabella -->
                         <VBox alignment="TOP_CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
                             <children>
                                 <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-ricerca-pillola">
@@ -56,49 +55,69 @@
                             </children>
                         </VBox>
 
-                        <!-- Colonna destra: Bottoni circolari Modifica, Elimina, Aggiungi -->
                         <VBox alignment="TOP_CENTER" spacing="14.0">
                             <children>
-                                <Button fx:id="modificaButton" onAction="#handleModificaDocente" styleClass="btn-cerchio-grande" text="✎" />
-                                <Button fx:id="rimuoviButton" onAction="#handleEliminaDocente" styleClass="btn-cerchio-grande" text="🗑" />
-                                <Button fx:id="aggiungiButton" onAction="#handleAggiungiDocente" styleClass="btn-cerchio-grande" text="+" />
+                                <Button fx:id="modificaButton" onAction="#handleModificaDocente" styleClass="btn-cerchio-grande" text="✎">
+                                    <tooltip>
+                                        <Tooltip text="Modifica" />
+                                    </tooltip>
+                                </Button>
+                                <Button fx:id="rimuoviButton" onAction="#handleEliminaDocente" styleClass="btn-cerchio-grande" text="🗑">
+                                    <tooltip>
+                                        <Tooltip text="Elimina" />
+                                    </tooltip>
+                                </Button>
+                                <Button fx:id="aggiungiButton" onAction="#handleAggiungiDocente" styleClass="btn-cerchio-grande" text="+">
+                                    <tooltip>
+                                        <Tooltip text="Aggiungi" />
+                                    </tooltip>
+                                </Button>
                             </children>
                         </VBox>
                     </children>
                 </HBox>
 
-                <!-- Pannello overlay a comparsa per inserimento / modifica docente -->
-                <StackPane fx:id="formOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.35);" visible="false">
+                <StackPane fx:id="formOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
                     <children>
-                        <VBox maxHeight="-Infinity" maxWidth="380.0" spacing="14.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 24px;">
+                        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="540.0" spacing="22.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 28px 34px;">
                             <children>
                                 <Label fx:id="formTitoloLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Dettagli Docente" />
-                                <GridPane hgap="10.0" vgap="10.0">
-                                    <columnConstraints>
-                                        <ColumnConstraints minWidth="85.0" prefWidth="95.0" />
-                                        <ColumnConstraints hgrow="ALWAYS" />
-                                    </columnConstraints>
-                                    <rowConstraints>
-                                        <RowConstraints />
-                                        <RowConstraints />
-                                        <RowConstraints />
-                                    </rowConstraints>
+
+                                <VBox spacing="14.0">
                                     <children>
-                                        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                        <TextField fx:id="nomeField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <HBox styleClass="form-riga">
+                                            <children>
+                                                <Label styleClass="form-etichetta" text="NOME" />
+                                                <TextField fx:id="nomeField" styleClass="form-campo" HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
 
-                                        <Label text="Cognome:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                        <TextField fx:id="cognomeField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-                                        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <HBox styleClass="form-riga">
+                                            <children>
+                                                <Label styleClass="form-etichetta" text="COGNOME" />
+                                                <TextField fx:id="cognomeField" styleClass="form-campo" HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
                                     </children>
-                                </GridPane>
+                                </VBox>
 
-                                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                                <HBox alignment="CENTER" spacing="36.0">
                                     <children>
-                                        <Button onAction="#handleAnnullaForm" styleClass="btn-cerchio" text="✕" />
-                                        <Button fx:id="salvaButton" onAction="#handleSalvaDocente" styleClass="btn-cerchio btn-conferma-attivo" text="✓" />
+                                        <Button fx:id="salvaButton" onAction="#handleSalvaDocente" styleClass="btn-cerchio-grande, btn-conferma-attivo" text="✓">
+                                            <tooltip>
+                                                <Tooltip text="Conferma" />
+                                            </tooltip>
+                                        </Button>
+                                        <Button fx:id="svuotaButton" onAction="#handleSvuotaForm" styleClass="btn-cerchio-grande, btn-svuota-attivo" text="↺">
+                                            <tooltip>
+                                                <Tooltip text="Svuota" />
+                                            </tooltip>
+                                        </Button>
+                                        <Button fx:id="annullaButton" onAction="#handleAnnullaForm" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
+                                            <tooltip>
+                                                <Tooltip text="Annulla" />
+                                            </tooltip>
+                                        </Button>
                                     </children>
                                 </HBox>
                             </children>

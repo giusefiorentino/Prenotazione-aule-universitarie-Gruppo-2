@@ -139,7 +139,7 @@ public class DocenteService {
         }
 
         String email = generaEmail(nome, cognome);
-        Docente nuovoDocente = new Docente(email, nome.trim(), cognome.trim());
+        Docente nuovoDocente = new Docente(email, nome.trim().toUpperCase(), cognome.trim().toUpperCase());
 
         docenteDAO.salva(nuovoDocente);
         docenti.put(email, nuovoDocente);
@@ -171,7 +171,7 @@ public class DocenteService {
             throw new DatoDuplicatoException("Docente già esistente.");
         }
 
-        Docente docenteAggiornato = new Docente(docente.getEmail(), nome.trim(), cognome.trim());
+        Docente docenteAggiornato = new Docente(docente.getEmail(), nome.trim().toUpperCase(), cognome.trim().toUpperCase());
         docenteDAO.aggiorna(docenteAggiornato);
         docenti.put(docente.getEmail(), docenteAggiornato);
     }

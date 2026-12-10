@@ -134,7 +134,7 @@ public class AulaService {
         }
         
         String idAula = generaID();
-        Aula nuovaAula = new Aula(idAula, nome.trim(), edificio.trim(), piano, capienza);
+        Aula nuovaAula = new Aula(idAula, nome.trim().toUpperCase(), edificio.trim().toUpperCase(), piano, capienza);
         
         aulaDAO.salva(nuovaAula); 
         aule.put(idAula, nuovaAula);
@@ -176,7 +176,7 @@ public class AulaService {
         
         }
 
-        Aula aulaAggiornata = new Aula(aula.getId(), nome.trim(), edificio.trim(), piano, capienza);
+        Aula aulaAggiornata = new Aula(aula.getId(), nome.trim().toUpperCase(), edificio.trim().toUpperCase(), piano, capienza);
         aulaDAO.aggiorna(aulaAggiornata);
         aule.put(aula.getId(), aulaAggiornata);
     }

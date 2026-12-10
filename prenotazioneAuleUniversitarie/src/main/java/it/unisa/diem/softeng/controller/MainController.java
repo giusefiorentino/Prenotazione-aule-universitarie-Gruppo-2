@@ -15,7 +15,6 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -28,7 +27,7 @@ import javafx.scene.layout.VBox;
 public class MainController {
 
     @FXML
-    private BorderPane homeBox; /**< Contenitore della schermata iniziale (titolo, sottotitolo e pulsanti). */
+    private VBox homeBox; /**< Contenitore della schermata iniziale (titolo, sottotitolo e pulsanti). */
 
     @FXML
     private StackPane contenitoreCentrale; /**< Pannello contenitore centrale in cui vengono caricate dinamicamente le diverse viste. */
@@ -58,6 +57,29 @@ public class MainController {
         contenitoreCentrale.setVisible(false);
         contenitoreCentrale.setManaged(false);
         setHomeVisible(true);
+    }
+    
+    /**
+     * @brief Inizializza la vista principale configurando il ridimensionamento proporzionale della schermata home.
+     */
+    @FXML
+    public void initialize() {
+        javafx.beans.value.ChangeListener<Number> homeScaleListener = (obs, oldVal, newVal) -> {
+            if (homeBox.getScene() != null) {
+                double scaleX = homeBox.getScene().getWidth() / 960.0;
+                double scaleY = homeBox.getScene().getHeight() / 540.0;
+                double scale = Math.min(scaleX, scaleY);
+                homeBox.setScaleX(scale);
+                homeBox.setScaleY(scale);
+            }
+        };
+
+        homeBox.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.widthProperty().addListener(homeScaleListener);
+                newScene.heightProperty().addListener(homeScaleListener);
+            }
+        });
     }
 
     /**

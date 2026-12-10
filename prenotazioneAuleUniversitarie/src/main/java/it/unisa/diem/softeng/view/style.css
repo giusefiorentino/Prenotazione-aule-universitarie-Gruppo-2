@@ -18,9 +18,9 @@
 
 .sfondo-app {
     -fx-background-image: url("sfondo.png");
-    -fx-background-repeat: no-repeat;
-    -fx-background-position: center center;
     -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
 }
 
 /* Bottoni schermata principale */
@@ -129,6 +129,17 @@
 
 .btn-conferma-attivo {
     -fx-background-color: #2ecc71;
+    -fx-text-fill: #111111;
+}
+
+.btn-svuota-attivo {
+    -fx-background-color: #f39c12;
+    -fx-text-fill: #111111;
+}
+
+.btn-annulla-attivo {
+    -fx-background-color: #e53935;
+    -fx-text-fill: #111111;
 }
 
 .button:hover,
@@ -202,27 +213,30 @@
 }
 
 .form-riga {
-    -fx-background-color: #ffffff;
     -fx-border-color: #111111;
     -fx-border-width: 1.5px;
-    -fx-min-height: 36px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-background-color: #ffffff;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 2px 10px;
 }
 
 .form-etichetta {
-    -fx-border-color: #111111;
-    -fx-border-width: 0 1.5px 0 0;
-    -fx-text-fill: #111111;
-    -fx-font-weight: bold;
-    -fx-font-size: 11px;
-    -fx-alignment: center;
     -fx-min-width: 130px;
-    -fx-padding: 0 10px;
+    -fx-pref-width: 130px;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #222222;
+    -fx-alignment: CENTER_LEFT;
+    -fx-border-width: 0;
 }
 
-.form-campo,
-.form-campo .text-field {
+.form-campo {
     -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-padding: 4px 10px;
+    -fx-border-width: 0;
     -fx-font-size: 13px;
 }
+
+
+

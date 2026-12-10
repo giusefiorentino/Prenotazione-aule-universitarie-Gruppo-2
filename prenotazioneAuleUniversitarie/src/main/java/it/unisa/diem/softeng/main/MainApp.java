@@ -1,9 +1,9 @@
 /**
  * @file MainApp.java
- * @brief   Definizione della classe MainApp.
- *          
+ * @brief Definizione della classe MainApp.
+ *
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
- * 
+ *
  * @author Gruppo2
  */
 package it.unisa.diem.softeng.main;
@@ -27,7 +27,7 @@ import javafx.stage.Stage;
 
 /**
  * @brief Classe principale di avvio dell'applicazione JavaFX.
- * 
+ *
  * Inizializza i componenti principali del sistema (DAO, Service, viste FXML)
  * e avvia l'interfaccia grafica nello stage principale.
  */
@@ -35,7 +35,7 @@ public class MainApp extends Application {
 
     /**
      * @brief Punto di ingresso principale del ciclo di vita JavaFX.
-     * 
+     *
      * @param[in] primaryStage Finestra principale (Stage) dell'applicazione.
      * @throws Exception Se si verifica un errore durante il caricamento delle risorse o l'avvio della GUI.
      */
@@ -51,32 +51,15 @@ public class MainApp extends Application {
 
         MainController mainController = loader.getController();
 
-        DatabaseManager dbManager = new DatabaseManager("C:/Users/raffa/Desktop/prenotazioni.db");
+        String dbPath = "prenotazioni.db";
+        DatabaseManager dbManager = new DatabaseManager(dbPath);
         dbManager.inizializzaArchiviazione();
 
         AulaService aulaService = new AulaService(new AulaDAO(dbManager));
-        DocenteService docenteService = new DocenteService(new DocenteDAO("C:/Users/raffa/Desktop/prenotazioni.db"));
-        PrenotazioneService prenotazioneService = new PrenotazioneService(new PrenotazioneDAO("C:/Users/raffa/Desktop/prenotazioni.db"));
+        DocenteService docenteService = new DocenteService(new DocenteDAO(dbPath));
+        PrenotazioneService prenotazioneService = new PrenotazioneService(new PrenotazioneDAO(dbPath));
         mainController.setServices(aulaService, docenteService, prenotazioneService);
 
-        
-        
-        /*Scene scene = new Scene(root, 960, 600);
-        
-        // Collegamento del foglio di stile CSS
-        scene.getStylesheets().add(getClass().getResource("/it/unisa/diem/softeng/view/style.css").toExternalForm());
-
-        primaryStage.setTitle("Portale Prenotazioni");
-        primaryStage.setScene(scene);
-
-        // Caricamento icona finestra e barra delle applicazioni
-        InputStream iconStream = getClass().getResourceAsStream("/it/unisa/diem/softeng/view/logo.png");
-        if (iconStream != null) {
-            primaryStage.getIcons().add(new Image(iconStream));
-        }
-
-        primaryStage.show();*/
-        
         Scene scene = new Scene(root, 960, 540);
 
         URL cssUrl = getClass().getResource("/it/unisa/diem/softeng/view/style.css");
@@ -92,13 +75,12 @@ public class MainApp extends Application {
             primaryStage.getIcons().add(new Image(iconStream));
         }
 
-        
         primaryStage.show();
     }
 
     /**
      * @brief Metodo main di avvio dell'applicazione Java.
-     * 
+     *
      * @param[in] args Argomenti passati da riga di comando.
      */
     public static void main(String[] args) {

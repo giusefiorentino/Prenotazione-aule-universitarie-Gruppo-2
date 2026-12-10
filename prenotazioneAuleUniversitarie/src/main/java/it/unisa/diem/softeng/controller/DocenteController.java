@@ -25,9 +25,13 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -42,7 +46,6 @@ public class DocenteController {
     @FXML private TableColumn<Docente, String> nomeCln; /**< Colonna della tabella relativa al nome del docente. */
     @FXML private TableColumn<Docente, String> cognomeCln; /**< Colonna della tabella relativa al cognome del docente. */
     @FXML private TableColumn<Docente, String> emailCln; /**< Colonna della tabella relativa all'indirizzo email istituzionale del docente. */
-    @FXML private TextField emailField; /**< Campo di testo per la visualizzazione dell'indirizzo email istituzionale del docente. */
     @FXML private TextField nomeField; /**< Campo di testo per l'inserimento del nome del docente. */
     @FXML private TextField cognomeField; /**< Campo di testo per l'inserimento del cognome del docente. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio dei docenti. */
@@ -50,6 +53,8 @@ public class DocenteController {
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica del docente selezionato. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di un nuovo docente. */
     @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
+    @FXML private Button svuotaButton; /**< Pulsante per svuotare i campi del form. */
+    @FXML private Button annullaButton; /**< Pulsante per annullare e chiudere il form. */
     @FXML private Button indietroButton; /**< Pulsante per tornare alla schermata precedente. */
     @FXML private StackPane formOverlay; /**< Pannello overlay a comparsa per il form di inserimento e modifica. */
     @FXML private Label formTitoloLabel; /**< Etichetta del titolo del form a comparsa. */
@@ -93,21 +98,44 @@ public class DocenteController {
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
         cognomeCln.setCellValueFactory(new PropertyValueFactory<>("cognome"));
 
-        if (emailField != null) {
-            emailField.setEditable(false); // L'email istituzionale è generata e gestita dal service
-        }
+        Tooltip.install(indietroButton, new Tooltip("Indietro"));
+        Tooltip.install(modificaButton, new Tooltip("Modifica"));
+        Tooltip.install(rimuoviButton, new Tooltip("Elimina"));
+        Tooltip.install(aggiungiButton, new Tooltip("Aggiungi"));
+        Tooltip.install(salvaButton, new Tooltip("Conferma"));
+        Tooltip.install(svuotaButton, new Tooltip("Svuota"));
+        Tooltip.install(annullaButton, new Tooltip("Annulla"));
+        
+        forzaMaiuscolo(nomeField);
+        forzaMaiuscolo(cognomeField);
+        forzaMaiuscolo(cercaField);
 
-        // Il pulsante conferma nel form si abilita solo quando nome e cognome sono compilati
+        docentiTable.setRowFactory(tv -> {
+            TableRow<Docente> row = new TableRow<>();
+            row.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+                if (row.isEmpty()) {
+                    return;
+                }
+                if (event.getClickCount() == 2) {
+                    docentiTable.getSelectionModel().select(row.getIndex());
+                    handleModificaDocente(null);
+                    event.consume();
+                } else if (event.getClickCount() == 1 && row.isSelected()) {
+                    docentiTable.getSelectionModel().clearSelection();
+                    event.consume();
+                }
+            });
+            return row;
+        });
+
         BooleanBinding missingField = nomeField.textProperty().isEmpty()
                 .or(cognomeField.textProperty().isEmpty());
         salvaButton.disableProperty().bind(missingField);
 
-        // Stato iniziale dei bottoni laterali: aggiungi sempre attivo, modifica ed elimina disattivati
         aggiungiButton.setDisable(false);
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        // Aggiorna stato e colori dei pulsanti modifica ed elimina in base alla selezione nella tabella
         docentiTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
             boolean selezionato = (nuovaSelezione != null);
             modificaButton.setDisable(!selezionato);
@@ -131,9 +159,6 @@ public class DocenteController {
      * @brief Ripulisce i campi del form di inserimento/modifica.
      */
     public void clearFields() {
-        if (emailField != null) {
-            emailField.clear();
-        }
         nomeField.clear();
         cognomeField.clear();
     }
@@ -145,6 +170,18 @@ public class DocenteController {
         if (this.docenteService != null && docenti != null) {
             docenti.setAll(docenteService.getDocentiOrdinatiPerCognome());
         }
+    }
+    
+    /**
+     * @brief Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.
+     *
+     * @param[in] field Campo di testo da formattare in maiuscolo.
+     */
+    private void forzaMaiuscolo(TextField field) {
+        field.setTextFormatter(new TextFormatter<>(change -> {
+            change.setText(change.getText().toUpperCase());
+            return change;
+        }));
     }
 
     /**
@@ -166,6 +203,16 @@ public class DocenteController {
     private void chiudiForm() {
         formOverlay.setVisible(false);
         formOverlay.setManaged(false);
+        clearFields();
+    }
+
+    /**
+     * @brief Svuota tutti i campi attualmente compilati nel form.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante svuota.
+     */
+    @FXML
+    private void handleSvuotaForm(ActionEvent event) {
         clearFields();
     }
 
@@ -282,9 +329,6 @@ public class DocenteController {
         }
 
         modalitaModifica = true;
-        if (emailField != null) {
-            emailField.setText(d.getEmail());
-        }
         nomeField.setText(d.getNome());
         cognomeField.setText(d.getCognome());
         apriForm("Modifica Docente");

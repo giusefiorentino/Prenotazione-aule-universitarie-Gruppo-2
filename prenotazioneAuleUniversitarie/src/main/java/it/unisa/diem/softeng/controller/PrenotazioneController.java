@@ -21,8 +21,10 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -39,9 +41,13 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -53,7 +59,6 @@ import javafx.scene.layout.StackPane;
 public class PrenotazioneController {
 
     @FXML private TableView<Prenotazione> prenotazioniTable; /**< Tabella per la visualizzazione dell'elenco delle prenotazioni. */
-    @FXML private TableColumn<Prenotazione, String> idCln; /**< Colonna della tabella relativa al codice identificativo della prenotazione. */
     @FXML private TableColumn<Prenotazione, String> aulaCln; /**< Colonna della tabella relativa all'aula prenotata. */
     @FXML private TableColumn<Prenotazione, String> docenteCln; /**< Colonna della tabella relativa al docente associato. */
     @FXML private TableColumn<Prenotazione, TipoAttivita> tipoCln; /**< Colonna della tabella relativa alla tipologia di attività. */
@@ -77,6 +82,8 @@ public class PrenotazioneController {
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica della prenotazione selezionata. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova prenotazione. */
     @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
+    @FXML private Button svuotaButton; /**< Pulsante per svuotare i campi del form. */
+    @FXML private Button annullaButton; /**< Pulsante per annullare e chiudere il form. */
     @FXML private Button indietroButton; /**< Pulsante per tornare alla schermata precedente. */
     @FXML private StackPane formOverlay; /**< Pannello overlay a comparsa per il form di inserimento e modifica. */
     @FXML private Label formTitoloLabel; /**< Etichetta del titolo del form a comparsa. */
@@ -120,7 +127,6 @@ public class PrenotazioneController {
         prenotazioniTable.setItems(prenotazioni);
         prenotazioniTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
 
-        idCln.setCellValueFactory(new PropertyValueFactory<>("id"));
         aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(
                 cellData.getValue().getAula() != null ? cellData.getValue().getAula().getNome() : ""));
         docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(
@@ -136,7 +142,39 @@ public class PrenotazioneController {
         tipoBox.setItems(FXCollections.observableArrayList(TipoAttivita.values()));
         dataFineRicorrenzaPicker.setDisable(true);
 
-        // Il pulsante conferma nel form si abilita solo quando i campi principali sono compilati
+        Tooltip.install(indietroButton, new Tooltip("Indietro"));
+        Tooltip.install(modificaButton, new Tooltip("Modifica"));
+        Tooltip.install(rimuoviButton, new Tooltip("Elimina"));
+        Tooltip.install(aggiungiButton, new Tooltip("Aggiungi"));
+        Tooltip.install(salvaButton, new Tooltip("Conferma"));
+        Tooltip.install(svuotaButton, new Tooltip("Svuota"));
+        Tooltip.install(annullaButton, new Tooltip("Annulla"));
+        
+        forzaMaiuscolo(denominazioneField);
+        forzaMaiuscolo(cercaField);
+
+        dataPicker.valueProperty().addListener((obs, oldVal, newVal) -> aggiornaDisponibilita());
+        oraInizioField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaDisponibilita());
+        oraFineField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaDisponibilita());
+
+        prenotazioniTable.setRowFactory(tv -> {
+            TableRow<Prenotazione> row = new TableRow<>();
+            row.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+                if (row.isEmpty()) {
+                    return;
+                }
+                if (event.getClickCount() == 2) {
+                    prenotazioniTable.getSelectionModel().select(row.getIndex());
+                    handleModificaPrenotazione(null);
+                    event.consume();
+                } else if (event.getClickCount() == 1 && row.isSelected()) {
+                    prenotazioniTable.getSelectionModel().clearSelection();
+                    event.consume();
+                }
+            });
+            return row;
+        });
+
         BooleanBinding missingField = dataPicker.valueProperty().isNull()
                 .or(oraInizioField.textProperty().isEmpty())
                 .or(oraFineField.textProperty().isEmpty())
@@ -146,12 +184,10 @@ public class PrenotazioneController {
                 .or(denominazioneField.textProperty().isEmpty());
         salvaButton.disableProperty().bind(missingField);
 
-        // Stato iniziale dei bottoni laterali: aggiungi sempre attivo, modifica ed elimina disattivati
         aggiungiButton.setDisable(false);
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        // Aggiorna stato e colori dei pulsanti modifica ed elimina in base alla selezione nella tabella
         prenotazioniTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
             boolean selezionato = (nuovaSelezione != null);
             modificaButton.setDisable(!selezionato);
@@ -172,7 +208,7 @@ public class PrenotazioneController {
     }
 
     /**
-     * @brief Carica le aule e i docenti disponibili nei rispettivi menu a tendina.
+     * @brief Carica tutte le aule e tutti i docenti disponibili nei rispettivi menu a tendina.
      */
     private void popolaComboBox() {
         if (aulaService != null) {
@@ -184,12 +220,101 @@ public class PrenotazioneController {
     }
 
     /**
+     * @brief Filtra automaticamente i menu a tendina di aule e docenti mostrando solo quelli liberi nella data e fascia oraria selezionate.
+     */
+    private void aggiornaDisponibilita() {
+        if (aulaService == null || docenteService == null || prenotazioneService == null) {
+            return;
+        }
+
+        LocalDate data = dataPicker.getValue();
+        String inizioText = oraInizioField.getText() != null ? oraInizioField.getText().trim() : "";
+        String fineText = oraFineField.getText() != null ? oraFineField.getText().trim() : "";
+
+        if (data == null || inizioText.isEmpty() || fineText.isEmpty()) {
+            Aula aulaSelezionata = aulaBox.getValue();
+            Docente docenteSelezionato = docenteBox.getValue();
+            popolaComboBox();
+            aulaBox.setValue(aulaSelezionata);
+            docenteBox.setValue(docenteSelezionato);
+            return;
+        }
+
+        try {
+            LocalTime oraInizio = LocalTime.parse(inizioText);
+            LocalTime oraFine = LocalTime.parse(fineText);
+
+            if (!oraFine.isAfter(oraInizio)) {
+                return;
+            }
+
+            Prenotazione inModifica = modalitaModifica ? prenotazioniTable.getSelectionModel().getSelectedItem() : null;
+            List<String> idAuleOccupate = new ArrayList<>();
+            Set<String> emailDocentiOccupati = new HashSet<>();
+
+            for (Prenotazione p : prenotazioneService.getTuttePrenotazioni().values()) {
+                if (inModifica != null && inModifica.getId().equals(p.getId())) {
+                    continue;
+                }
+                if (p.getData().equals(data) && oraInizio.isBefore(p.getOraFine()) && oraFine.isAfter(p.getOraInizio())) {
+                    if (p.getAula() != null) {
+                        idAuleOccupate.add(p.getAula().getId());
+                    }
+                    if (p.getDocente() != null) {
+                        emailDocentiOccupati.add(p.getDocente().getEmail());
+                    }
+                }
+            }
+
+            List<Aula> auleLibere = aulaService.cercaAuleDisponibili(data, oraInizio, oraFine, idAuleOccupate);
+            List<Docente> docentiLiberi = new ArrayList<>();
+            for (Docente d : docenteService.getDocentiOrdinatiPerCognome()) {
+                if (!emailDocentiOccupati.contains(d.getEmail())) {
+                    docentiLiberi.add(d);
+                }
+            }
+
+            Aula aulaCorrente = aulaBox.getValue();
+            Docente docenteCorrente = docenteBox.getValue();
+
+            aulaBox.setItems(FXCollections.observableArrayList(auleLibere));
+            docenteBox.setItems(FXCollections.observableArrayList(docentiLiberi));
+
+            if (aulaCorrente != null && auleLibere.stream().anyMatch(a -> a.getId().equals(aulaCorrente.getId()))) {
+                aulaBox.setValue(aulaCorrente);
+            } else {
+                aulaBox.setValue(null);
+            }
+
+            if (docenteCorrente != null && docentiLiberi.stream().anyMatch(d -> d.getEmail().equals(docenteCorrente.getEmail()))) {
+                docenteBox.setValue(docenteCorrente);
+            } else {
+                docenteBox.setValue(null);
+            }
+        } catch (DateTimeParseException ex) {
+            // Attende il completamento della digitazione dell'orario nel formato HH:mm
+        }
+    }
+
+    /**
      * @brief Aggiorna gli elementi visualizzati nella tabella con l'elenco completo delle prenotazioni.
      */
     private void aggiornaTabella() {
         if (prenotazioneService != null && prenotazioni != null) {
             prenotazioni.setAll(prenotazioneService.getTuttePrenotazioni().values());
         }
+    }
+    
+    /**
+     * @brief Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.
+     *
+     * @param[in] field Campo di testo da formattare in maiuscolo.
+     */
+    private void forzaMaiuscolo(TextField field) {
+        field.setTextFormatter(new TextFormatter<>(change -> {
+            change.setText(change.getText().toUpperCase());
+            return change;
+        }));
     }
 
     /**
@@ -199,14 +324,17 @@ public class PrenotazioneController {
         dataPicker.setValue(null);
         oraInizioField.clear();
         oraFineField.clear();
-        ricorrenteCheckBox.setSelected(false);
-        ricorrenteCheckBox.setDisable(false);
-        dataFineRicorrenzaPicker.setValue(null);
-        dataFineRicorrenzaPicker.setDisable(true);
+        if (!modalitaModifica) {
+            ricorrenteCheckBox.setSelected(false);
+            ricorrenteCheckBox.setDisable(false);
+            dataFineRicorrenzaPicker.setValue(null);
+            dataFineRicorrenzaPicker.setDisable(true);
+        }
         aulaBox.setValue(null);
         docenteBox.setValue(null);
         tipoBox.setValue(null);
         denominazioneField.clear();
+        popolaComboBox();
     }
 
     /**
@@ -228,6 +356,17 @@ public class PrenotazioneController {
     private void chiudiForm() {
         formOverlay.setVisible(false);
         formOverlay.setManaged(false);
+        modalitaModifica = false;
+        clearFields();
+    }
+
+    /**
+     * @brief Svuota tutti i campi attualmente compilati nel form.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante svuota.
+     */
+    @FXML
+    private void handleSvuotaForm(ActionEvent event) {
         clearFields();
     }
 
@@ -256,48 +395,6 @@ public class PrenotazioneController {
     }
 
     /**
-     * @brief Filtra il menu a tendina delle aule mostrando solo quelle libere nella data e fascia oraria indicate.
-     *
-     * @param[in] event Evento generato dalla pressione del pulsante di filtro aule.
-     */
-    @FXML
-    private void handleFiltraAuleDisponibili(ActionEvent event) {
-        try {
-            LocalDate data = dataPicker.getValue();
-            LocalTime oraInizio = LocalTime.parse(oraInizioField.getText().trim());
-            LocalTime oraFine = LocalTime.parse(oraFineField.getText().trim());
-
-            if (data == null || !oraFine.isAfter(oraInizio)) {
-                mostraErrore("Dati orari non validi", "Inserisci una data valida e un orario di fine successivo a quello di inizio.");
-                return;
-            }
-
-            Prenotazione inModifica = modalitaModifica ? prenotazioniTable.getSelectionModel().getSelectedItem() : null;
-            List<String> idAuleOccupate = new ArrayList<>();
-
-            for (Prenotazione p : prenotazioneService.getTuttePrenotazioni().values()) {
-                if (inModifica != null && inModifica.getId().equals(p.getId())) {
-                    continue;
-                }
-                if (p.getData().equals(data) && oraInizio.isBefore(p.getOraFine()) && oraFine.isAfter(p.getOraInizio())) {
-                    if (p.getAula() != null) {
-                        idAuleOccupate.add(p.getAula().getId());
-                    }
-                }
-            }
-
-            List<Aula> disponibili = aulaService.cercaAuleDisponibili(data, oraInizio, oraFine, idAuleOccupate);
-            aulaBox.setItems(FXCollections.observableArrayList(disponibili));
-
-            if (disponibili.isEmpty()) {
-                mostraErrore("Nessuna aula libera", "Non ci sono aule disponibili nella fascia oraria selezionata.");
-            }
-        } catch (DateTimeParseException ex) {
-            mostraErrore("Formato orario non valido", "Inserisci gli orari nel formato HH:mm (es. 09:00).");
-        }
-    }
-
-    /**
      * @brief Apre il form vuoto per l'inserimento di una nuova prenotazione.
      *
      * @param[in] event Evento generato dalla pressione del pulsante di aggiunta.
@@ -307,7 +404,6 @@ public class PrenotazioneController {
         prenotazioniTable.getSelectionModel().clearSelection();
         modalitaModifica = false;
         clearFields();
-        popolaComboBox();
         apriForm("Nuova Prenotazione");
     }
 
@@ -334,6 +430,7 @@ public class PrenotazioneController {
         ricorrenteCheckBox.setDisable(true);
         dataFineRicorrenzaPicker.setValue(p.getDataTerminePrenotazioneRicorrente());
         dataFineRicorrenzaPicker.setDisable(true);
+        aggiornaDisponibilita();
         aulaBox.setValue(p.getAula());
         docenteBox.setValue(p.getDocente());
         tipoBox.setValue(p.getTipo());
@@ -399,8 +496,7 @@ public class PrenotazioneController {
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setTitle("Conferma eliminazione prenotazione ricorrente");
                 alert.setHeaderText(null);
-                alert.setContentText("La prenotazione fa parte di una serie ricorrente (" + p.getIdPrenotazioneRicorrente()
-                        + "). Vuoi eliminare solo questa occorrenza o l'intera serie?");
+                alert.setContentText("La prenotazione fa parte di una serie ricorrente. Vuoi eliminare solo questa occorrenza o l'intera serie?");
 
                 ButtonType btnSingola = new ButtonType("Solo questa");
                 ButtonType btnSerie = new ButtonType("Intera serie");
@@ -419,7 +515,7 @@ public class PrenotazioneController {
                 }
             } else {
                 if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare la prenotazione "
-                        + p.getDenominazioneCorso() + " (" + p.getId() + ")?")) {
+                        + p.getDenominazioneCorso() + "?")) {
                     return;
                 }
                 prenotazioneService.eliminaPrenotazione(p);
@@ -451,7 +547,6 @@ public class PrenotazioneController {
 
         List<Prenotazione> filtrate = new ArrayList<>();
         for (Prenotazione p : prenotazioneService.getTuttePrenotazioni().values()) {
-            boolean matchId = p.getId() != null && p.getId().toLowerCase().contains(testo);
             boolean matchAula = p.getAula() != null && p.getAula().getNome().toLowerCase().contains(testo);
             boolean matchDocente = p.getDocente() != null
                     && (p.getDocente().getNome().toLowerCase().contains(testo)
@@ -459,7 +554,7 @@ public class PrenotazioneController {
             boolean matchTipo = p.getTipo() != null && p.getTipo().toString().toLowerCase().contains(testo);
             boolean matchCorso = p.getDenominazioneCorso() != null && p.getDenominazioneCorso().toLowerCase().contains(testo);
 
-            if (matchId || matchAula || matchDocente || matchTipo || matchCorso) {
+            if (matchAula || matchDocente || matchTipo || matchCorso) {
                 filtrate.add(p);
             }
         }

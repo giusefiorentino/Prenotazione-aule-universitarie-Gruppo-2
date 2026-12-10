@@ -25,9 +25,13 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -40,11 +44,9 @@ public class AulaController {
 
     @FXML private TableView<Aula> auleTable; /**< Tabella per la visualizzazione dell'elenco delle aule. */
     @FXML private TableColumn<Aula, String> nomeCln; /**< Colonna della tabella relativa al nome dell'aula. */
-    @FXML private TableColumn<Aula, String> idCln; /**< Colonna della tabella relativa al codice identificativo dell'aula. */
     @FXML private TableColumn<Aula, String> edificioCln; /**< Colonna della tabella relativa all'edificio dell'aula. */
     @FXML private TableColumn<Aula, Integer> pianoCln; /**< Colonna della tabella relativa al piano dell'aula. */
     @FXML private TableColumn<Aula, Integer> capienzaCln; /**< Colonna della tabella relativa alla capienza dell'aula. */
-    @FXML private TextField codiceField; /**< Campo di testo per la visualizzazione del codice identificativo dell'aula. */
     @FXML private TextField nomeField; /**< Campo di testo per l'inserimento del nome dell'aula. */
     @FXML private TextField edificioField; /**< Campo di testo per l'inserimento dell'edificio. */
     @FXML private TextField pianoField; /**< Campo di testo per l'inserimento del piano. */
@@ -54,6 +56,8 @@ public class AulaController {
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica dell'aula selezionata. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova aula. */
     @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
+    @FXML private Button svuotaButton; /**< Pulsante per svuotare i campi del form. */
+    @FXML private Button annullaButton; /**< Pulsante per annullare e chiudere il form. */
     @FXML private Button indietroButton; /**< Pulsante per tornare alla schermata precedente. */
     @FXML private StackPane formOverlay; /**< Pannello overlay a comparsa per il form di inserimento e modifica. */
     @FXML private Label formTitoloLabel; /**< Etichetta del titolo del form a comparsa. */
@@ -94,28 +98,50 @@ public class AulaController {
         auleTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
 
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
-        idCln.setCellValueFactory(new PropertyValueFactory<>("id"));
         edificioCln.setCellValueFactory(new PropertyValueFactory<>("edificio"));
         pianoCln.setCellValueFactory(new PropertyValueFactory<>("piano"));
         capienzaCln.setCellValueFactory(new PropertyValueFactory<>("capienza"));
 
-        if (codiceField != null) {
-            codiceField.setEditable(false); // L'ID è generato automaticamente da AulaService
-        }
+        Tooltip.install(indietroButton, new Tooltip("Indietro"));
+        Tooltip.install(modificaButton, new Tooltip("Modifica"));
+        Tooltip.install(rimuoviButton, new Tooltip("Elimina"));
+        Tooltip.install(aggiungiButton, new Tooltip("Aggiungi"));
+        Tooltip.install(salvaButton, new Tooltip("Conferma"));
+        Tooltip.install(svuotaButton, new Tooltip("Svuota"));
+        Tooltip.install(annullaButton, new Tooltip("Annulla"));
+        
+        forzaMaiuscolo(nomeField);
+        forzaMaiuscolo(edificioField);
+        forzaMaiuscolo(cercaField);
 
-        // Il pulsante conferma nel form si abilita solo quando tutti i campi obbligatori sono compilati
+        auleTable.setRowFactory(tv -> {
+            TableRow<Aula> row = new TableRow<>();
+            row.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+                if (row.isEmpty()) {
+                    return;
+                }
+                if (event.getClickCount() == 2) {
+                    auleTable.getSelectionModel().select(row.getIndex());
+                    handleModificaAula(null);
+                    event.consume();
+                } else if (event.getClickCount() == 1 && row.isSelected()) {
+                    auleTable.getSelectionModel().clearSelection();
+                    event.consume();
+                }
+            });
+            return row;
+        });
+
         BooleanBinding missingField = nomeField.textProperty().isEmpty()
                 .or(edificioField.textProperty().isEmpty())
                 .or(pianoField.textProperty().isEmpty())
                 .or(capienzaField.textProperty().isEmpty());
         salvaButton.disableProperty().bind(missingField);
 
-        // Stato iniziale dei bottoni laterali: aggiungi sempre attivo, modifica ed elimina disattivati
         aggiungiButton.setDisable(false);
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        // Aggiorna stato e colori dei pulsanti modifica ed elimina in base alla selezione nella tabella
         auleTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
             boolean selezionato = (nuovaSelezione != null);
             modificaButton.setDisable(!selezionato);
@@ -143,13 +169,24 @@ public class AulaController {
             aule.setAll(aulaService.getTutteAule().values());
         }
     }
+    
+    /**
+     * @brief Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.
+     *
+     * @param[in] field Campo di testo da formattare in maiuscolo.
+     */
+    private void forzaMaiuscolo(TextField field) {
+        field.setTextFormatter(new TextFormatter<>(change -> {
+            change.setText(change.getText().toUpperCase());
+            return change;
+        }));
+    }
 
     /**
      * @brief Ripulisce i campi del form di inserimento/modifica.
      */
     public void clearFields() {
         nomeField.clear();
-        codiceField.clear();
         edificioField.clear();
         capienzaField.clear();
         pianoField.clear();
@@ -174,6 +211,16 @@ public class AulaController {
     private void chiudiForm() {
         formOverlay.setVisible(false);
         formOverlay.setManaged(false);
+        clearFields();
+    }
+
+    /**
+     * @brief Svuota tutti i campi attualmente compilati nel form.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante svuota.
+     */
+    @FXML
+    private void handleSvuotaForm(ActionEvent event) {
         clearFields();
     }
 
@@ -215,7 +262,7 @@ public class AulaController {
         }
 
         if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare l'aula " + a.getNome()
-                + " (" + a.getId() + ") e le relative prenotazioni?")) {
+                + " e le relative prenotazioni?")) {
             return;
         }
 
@@ -260,9 +307,6 @@ public class AulaController {
         }
 
         modalitaModifica = true;
-        if (codiceField != null) {
-            codiceField.setText(a.getId());
-        }
         nomeField.setText(a.getNome());
         edificioField.setText(a.getEdificio());
         pianoField.setText(String.valueOf(a.getPiano()));
@@ -344,3 +388,4 @@ public class AulaController {
         alert.showAndWait();
     }
 }
+

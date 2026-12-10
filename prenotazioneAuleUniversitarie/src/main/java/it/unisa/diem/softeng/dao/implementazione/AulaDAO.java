@@ -65,8 +65,8 @@ public class AulaDAO implements AulaDAOInterface {
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, aula.getId());
-            pstmt.setString(2, aula.getNome());
-            pstmt.setString(3, aula.getEdificio());
+            pstmt.setString(2, aula.getNome().toUpperCase());
+            pstmt.setString(3, aula.getEdificio().toUpperCase());
             pstmt.setInt(4, aula.getPiano());
             pstmt.setInt(5, aula.getCapienza());
 
@@ -95,8 +95,8 @@ public class AulaDAO implements AulaDAOInterface {
         try (Connection conn = dbManager.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setString(1, aula.getNome());
-            pstmt.setString(2, aula.getEdificio());
+            pstmt.setString(1, aula.getNome().toUpperCase());
+            pstmt.setString(2, aula.getEdificio().toUpperCase());
             pstmt.setInt(3, aula.getPiano());
             pstmt.setInt(4, aula.getCapienza());
             pstmt.setString(5, aula.getId());
