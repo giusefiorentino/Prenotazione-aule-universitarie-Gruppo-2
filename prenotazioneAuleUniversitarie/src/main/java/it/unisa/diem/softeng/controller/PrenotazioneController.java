@@ -158,7 +158,7 @@ public class PrenotazioneController {
      */
     private void aggiornaTabella() {
         if (this.prenotazioneService != null && prenotazioni != null) {
-            prenotazioni.setAll(prenotazioneService.getTuttePrenotazioni());
+            prenotazioni.setAll(prenotazioneService.getTuttePrenotazioni().values());
         }
     }
 
