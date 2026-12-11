@@ -11,17 +11,27 @@ package it.unisa.diem.softeng.controller;
 import it.unisa.diem.softeng.exception.DatoDuplicatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
+import it.unisa.diem.softeng.model.Prenotazione;
 import it.unisa.diem.softeng.service.AulaService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.DateCell;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableColumn;
@@ -29,11 +39,10 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
-import javafx.collections.ListChangeListener;
+import javafx.util.StringConverter;
 
 /**
  * @brief Controller della vista dedicata alla gestione delle aule.
@@ -53,8 +62,11 @@ public class AulaController {
     @FXML private TextField pianoField; /**< Campo di testo per l'inserimento del piano. */
     @FXML private TextField capienzaField; /**< Campo di testo per l'inserimento della capienza. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle aule. */
-    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le aule presenti nella tabella*/
-    @FXML private Button rimuoviButton; /**< Pulsante per eliminare le aula selezionate. */
+    @FXML private Button cercaDisponibilitaButton; /**< Pulsante per aprire il filtro delle aule disponibili. */
+    @FXML private Button resetFiltroDisponibilitaButton; /**< Pulsante per rimuovere il filtro di disponibilità attivo. */
+    @FXML private Label statoFiltroLabel; /**< Etichetta informativa sopra la tabella. */
+    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le aule presenti nella tabella. */
+    @FXML private Button rimuoviButton; /**< Pulsante per eliminare le aule selezionate. */
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica dell'aula selezionata. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova aula. */
     @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
@@ -64,11 +76,25 @@ public class AulaController {
     @FXML private StackPane formOverlay; /**< Pannello overlay a comparsa per il form di inserimento e modifica. */
     @FXML private Label formTitoloLabel; /**< Etichetta del titolo del form a comparsa. */
 
+    @FXML private StackPane disponibilitaOverlay; /**< Pannello overlay per la ricerca delle aule disponibili. */
+    @FXML private DatePicker dispDataPicker; /**< Selettore della data (dd/MM/yyyy) per verificare la disponibilità. */
+    @FXML private TextField dispOraInizioField; /**< Campo di testo per l'orario di inizio (formato HH:mm). */
+    @FXML private TextField dispOraFineField; /**< Campo di testo per l'orario di fine (formato HH:mm). */
+    @FXML private Button confermaDisponibilitaButton; /**< Pulsante di conferma ricerca disponibilità. */
+    @FXML private Button annullaDisponibilitaButton; /**< Pulsante di chiusura overlay disponibilità. */
+
     private AulaService aulaService; /**< Riferimento al service per la gestione delle aule. */
     private PrenotazioneService prenotazioneService; /**< Riferimento al service per la gestione delle prenotazioni collegate. */
     private ObservableList<Aula> aule; /**< Lista osservabile delle aule mostrate nella tabella. */
     private MainController mainController; /**< Riferimento al controller principale per la navigazione tra viste. */
     private boolean modalitaModifica; /**< Indica se il form aperto è in modalità modifica (true) o nuova creazione (false). */
+
+    private LocalDate filtroDataAttivo; /**< Data attualmente impostata nel filtro disponibilità (null se inattivo). */
+    private LocalTime filtroOraInizioAttiva; /**< Ora inizio impostata nel filtro disponibilità. */
+    private LocalTime filtroOraFineAttiva; /**< Ora fine impostata nel filtro disponibilità. */
+
+    private static final DateTimeFormatter FORMATO_DATA_IT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
 
     /**
      * @brief Imposta il controller principale per la gestione della navigazione.
@@ -103,10 +129,12 @@ public class AulaController {
         edificioCln.setCellValueFactory(new PropertyValueFactory<>("edificio"));
         pianoCln.setCellValueFactory(new PropertyValueFactory<>("piano"));
         capienzaCln.setCellValueFactory(new PropertyValueFactory<>("capienza"));
-        
+
         forzaMaiuscolo(nomeField);
         forzaMaiuscolo(edificioField);
         forzaMaiuscolo(cercaField);
+
+        cercaField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaTabella());
 
         auleTable.setRowFactory(tv -> {
             TableRow<Aula> row = new TableRow<>();
@@ -138,7 +166,7 @@ public class AulaController {
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        auleTable.getSelectionModel().getSelectedItems().addListener((javafx.collections.ListChangeListener<Aula>) change -> {
+        auleTable.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Aula>) change -> {
             int count = auleTable.getSelectionModel().getSelectedItems().size();
             modificaButton.setDisable(count != 1);
             rimuoviButton.setDisable(count == 0);
@@ -159,17 +187,187 @@ public class AulaController {
                 rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
             }
         });
+
+        configuraControlliDisponibilita();
     }
 
     /**
-     * @brief Aggiorna gli elementi visualizzati nella tabella con l'elenco completo delle aule.
+     * @brief Configura DatePicker (formato dd/MM/yyyy e blocco date passate) e il binding del pulsante di conferma.
      */
-    private void aggiornaTabella() {
-        if (this.aulaService != null && aule != null) {
-            aule.setAll(aulaService.getTutteAule().values());
+    private void configuraControlliDisponibilita() {
+        dispDataPicker.setConverter(new StringConverter<LocalDate>() {
+            @Override
+            public String toString(LocalDate date) {
+                return (date != null) ? FORMATO_DATA_IT.format(date) : "";
+            }
+
+            @Override
+            public LocalDate fromString(String string) {
+                return (string != null && !string.trim().isEmpty())
+                        ? LocalDate.parse(string.trim(), FORMATO_DATA_IT)
+                        : null;
+            }
+        });
+
+        dispDataPicker.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.isBefore(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #eeeeee; -fx-text-fill: #999999;");
+                }
+            }
+        });
+
+        BooleanBinding missingDisp = dispDataPicker.valueProperty().isNull()
+                .or(dispOraInizioField.textProperty().isEmpty())
+                .or(dispOraFineField.textProperty().isEmpty());
+        confermaDisponibilitaButton.disableProperty().bind(missingDisp);
+    }
+
+    /**
+     * @brief Apre l'overlay per selezionare data e fascia oraria di disponibilità.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante disponibilità.
+     */
+    @FXML
+    private void handleApriFiltroDisponibilita(ActionEvent event) {
+        LocalDate dataIniziale = (filtroDataAttivo != null && !filtroDataAttivo.isBefore(LocalDate.now()))
+                ? filtroDataAttivo
+                : LocalDate.now();
+        dispDataPicker.setValue(dataIniziale);
+
+        dispOraInizioField.setText(filtroOraInizioAttiva != null ? FORMATO_ORA.format(filtroOraInizioAttiva) : "");
+        dispOraFineField.setText(filtroOraFineAttiva != null ? FORMATO_ORA.format(filtroOraFineAttiva) : "");
+
+        disponibilitaOverlay.setVisible(true);
+        disponibilitaOverlay.setManaged(true);
+    }
+
+    /**
+     * @brief Chiude l'overlay del filtro disponibilità senza applicare modifiche.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante annulla.
+     */
+    @FXML
+    private void handleChiudiFiltroDisponibilita(ActionEvent event) {
+        disponibilitaOverlay.setVisible(false);
+        disponibilitaOverlay.setManaged(false);
+    }
+
+    /**
+     * @brief Verifica la validità di data e orari inseriti dall'utente e applica il filtro di disponibilità.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di conferma.
+     */
+    @FXML
+    private void handleConfermaDisponibilita(ActionEvent event) {
+        LocalDate data = dispDataPicker.getValue();
+        if (data == null) {
+            mostraErrore("Data mancante", "Seleziona una data valida dal calendario.");
+            return;
+        }
+
+        if (data.isBefore(LocalDate.now())) {
+            mostraErrore("Data non valida", "Non puoi selezionare una data precedente ad oggi.");
+            return;
+        }
+
+        try {
+            LocalTime oraInizio = LocalTime.parse(dispOraInizioField.getText().trim(), FORMATO_ORA);
+            LocalTime oraFine = LocalTime.parse(dispOraFineField.getText().trim(), FORMATO_ORA);
+
+            if (data.isEqual(LocalDate.now()) && !oraInizio.isAfter(LocalTime.now())) {
+                mostraErrore("Orario non valido", "Per la data odierna l'ora di inizio deve essere successiva all'orario attuale ("
+                        + FORMATO_ORA.format(LocalTime.now()) + ").");
+                return;
+            }
+
+            if (!oraFine.isAfter(oraInizio)) {
+                mostraErrore("Intervallo non valido", "L'ora di fine deve essere strettamente successiva all'ora di inizio.");
+                return;
+            }
+
+            filtroDataAttivo = data;
+            filtroOraInizioAttiva = oraInizio;
+            filtroOraFineAttiva = oraFine;
+
+            cercaDisponibilitaButton.setText(FORMATO_DATA_IT.format(data) + " " + FORMATO_ORA.format(oraInizio) + "-" + FORMATO_ORA.format(oraFine));
+            if (!cercaDisponibilitaButton.getStyleClass().contains("btn-filtro-pillola-attivo")) {
+                cercaDisponibilitaButton.getStyleClass().add("btn-filtro-pillola-attivo");
+            }
+            resetFiltroDisponibilitaButton.setVisible(true);
+            resetFiltroDisponibilitaButton.setManaged(true);
+
+            if (statoFiltroLabel != null) {
+                statoFiltroLabel.setText("Aule disponibili il " + FORMATO_DATA_IT.format(data)
+                        + " dalle " + FORMATO_ORA.format(oraInizio) + " alle " + FORMATO_ORA.format(oraFine));
+            }
+
+            disponibilitaOverlay.setVisible(false);
+            disponibilitaOverlay.setManaged(false);
+            aggiornaTabella();
+
+        } catch (DateTimeParseException ex) {
+            mostraErrore("Formato orario non valido", "Inserisci gli orari nel formato HH:mm (es. 09:30, 14:15).");
         }
     }
-    
+
+    /**
+     * @brief Rimuove il filtro di disponibilità e ripristina l'elenco completo delle aule.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di reset filtro.
+     */
+    @FXML
+    private void handleResetDisponibilita(ActionEvent event) {
+        filtroDataAttivo = null;
+        filtroOraInizioAttiva = null;
+        filtroOraFineAttiva = null;
+
+        cercaDisponibilitaButton.setText("Disponibilità");
+        cercaDisponibilitaButton.getStyleClass().remove("btn-filtro-pillola-attivo");
+        resetFiltroDisponibilitaButton.setVisible(false);
+        resetFiltroDisponibilitaButton.setManaged(false);
+
+        if (statoFiltroLabel != null) {
+            statoFiltroLabel.setText("\"Seleziona un'aula dall'elenco per modificarla o eliminarla\"");
+        }
+
+        aggiornaTabella();
+    }
+
+    /**
+     * @brief Aggiorna gli elementi visualizzati nella tabella con l'elenco delle aule filtrate.
+     */
+    private void aggiornaTabella() {
+        if (this.aulaService == null || aule == null) {
+            return;
+        }
+
+        String testo = (cercaField != null && cercaField.getText() != null)
+                ? cercaField.getText().trim()
+                : "";
+
+        List<Aula> base = aulaService.cercaAule(testo, 0);
+
+        if (filtroDataAttivo != null && filtroOraInizioAttiva != null && filtroOraFineAttiva != null && prenotazioneService != null) {
+            List<String> idAuleOccupate = new ArrayList<>();
+            for (Prenotazione p : prenotazioneService.getTuttePrenotazioni().values()) {
+                if (p.getData().equals(filtroDataAttivo)
+                        && filtroOraInizioAttiva.isBefore(p.getOraFine())
+                        && filtroOraFineAttiva.isAfter(p.getOraInizio())
+                        && p.getAula() != null) {
+                    idAuleOccupate.add(p.getAula().getId());
+                }
+            }
+            List<Aula> disponibili = aulaService.cercaAuleDisponibili(filtroDataAttivo, filtroOraInizioAttiva, filtroOraFineAttiva, idAuleOccupate);
+            base.retainAll(disponibili);
+        }
+
+        aule.setAll(base);
+    }
+
     /**
      * @brief Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.
      *
@@ -254,7 +452,7 @@ public class AulaController {
      */
     @FXML
     private void handleEliminaAula(ActionEvent event) {
-        java.util.List<Aula> selezionate = new java.util.ArrayList<>(auleTable.getSelectionModel().getSelectedItems());
+        List<Aula> selezionate = new ArrayList<>(auleTable.getSelectionModel().getSelectedItems());
 
         if (selezionate.isEmpty()) {
             mostraErrore("Nessuna selezione", "Seleziona almeno un'aula dalla tabella da eliminare.");
@@ -290,17 +488,13 @@ public class AulaController {
      */
     @FXML
     private void handleCercaAula(ActionEvent event) {
-        String testo = (cercaField != null && cercaField.getText() != null)
-                ? cercaField.getText().trim()
-                : "";
-
-        aule.setAll(aulaService.cercaAule(testo, 0));
+        aggiornaTabella();
     }
-    
+
     /**
-     * @brief Seleziona tutti gli elementi presenti nella tabella
-     * 
-     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi
+     * @brief Seleziona tutti gli elementi presenti nella tabella.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi.
      */
     @FXML
     private void handleSelezionaTutti(ActionEvent event) {
@@ -335,7 +529,7 @@ public class AulaController {
         capienzaField.setText(String.valueOf(a.getCapienza()));
         apriForm("Modifica Aula");
     }
-    
+
     /**
      * @brief Conferma e salva i dati inseriti nel form, creando una nuova aula o aggiornando quella selezionata.
      *
@@ -413,4 +607,3 @@ public class AulaController {
         alert.showAndWait();
     }
 }
-

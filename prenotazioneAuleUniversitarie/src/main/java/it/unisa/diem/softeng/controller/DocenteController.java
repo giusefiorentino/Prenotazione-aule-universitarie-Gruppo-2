@@ -8,7 +8,6 @@
  */
 package it.unisa.diem.softeng.controller;
 
-import it.unisa.diem.softeng.exception.DatoDuplicatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.service.DocenteService;
@@ -255,7 +254,7 @@ public class DocenteController {
             aggiornaTabella();
             chiudiForm();
 
-        } catch (ValidazioneException | DatoDuplicatoException ex) {
+        } catch (ValidazioneException ex) {
             mostraErrore("Errore:", ex.getMessage());
         }
     }

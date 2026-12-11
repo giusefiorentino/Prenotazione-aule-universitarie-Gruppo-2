@@ -20,6 +20,7 @@ import it.unisa.diem.softeng.model.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -465,6 +466,22 @@ public class PrenotazioneService {
             }
         }
         return risultato;
+    }
+    
+    /**
+     * @brief Ritorna una lista di prenotazioni ordinata per data e poi ora.
+     *
+     * @post Restituisce una nuova lista non nulla contenente tutte le prenotazioni ordinate numericamente per data e ora,
+     *       senza modificare l'ordine della mappa interna.
+     *
+     * @return Lista ordinata per data e ora delle prenotazioni.
+     */
+    public List<Prenotazione> getPrenotazioniOrdinatePerDataEOra() {
+        List<Prenotazione> prenotazioniOrdinate = new ArrayList<>(prenotazioni.values());
+
+        prenotazioniOrdinate.sort(Comparator.comparing(Prenotazione::getData).thenComparing(Prenotazione::getOraInizio));
+        
+        return prenotazioniOrdinate;
     }
 
     /**

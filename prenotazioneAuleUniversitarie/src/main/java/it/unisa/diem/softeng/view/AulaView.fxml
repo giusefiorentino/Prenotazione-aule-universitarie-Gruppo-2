@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -33,14 +34,20 @@
 
                         <VBox alignment="TOP_CENTER" spacing="8.0" HBox.hgrow="ALWAYS">
                             <children>
-                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-ricerca-pillola">
+                                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="barra-ricerca-pillola">
                                     <children>
                                         <Label style="-fx-font-size: 18px;" text="🔍" />
                                         <TextField fx:id="cercaField" onAction="#handleCercaAula" promptText="Cerca per nome o edificio..." styleClass="campo-ricerca-trasparente" HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="cercaDisponibilitaButton" onAction="#handleApriFiltroDisponibilita" styleClass="btn-filtro-pillola" text="Disponibilità" />
+                                        <Button fx:id="resetFiltroDisponibilitaButton" managed="false" onAction="#handleResetDisponibilita" styleClass="btn-reset-filtro" text="✕" visible="false">
+                                            <tooltip>
+                                                <Tooltip text="Rimuovi filtro disponibilità" />
+                                            </tooltip>
+                                        </Button>
                                     </children>
                                 </HBox>
 
-                                <Label style="-fx-font-size: 13px; -fx-text-fill: #222222;" text="&quot;Seleziona un'aula dall'elenco per modificarla o eliminarla&quot;" />
+                                <Label fx:id="statoFiltroLabel" style="-fx-font-size: 13px; -fx-text-fill: #222222;" text="&quot;Seleziona un'aula dall'elenco per modificarla o eliminarla&quot;" />
 
                                 <TableView fx:id="auleTable" VBox.vgrow="ALWAYS">
                                     <columns>
@@ -83,6 +90,7 @@
                     </children>
                 </HBox>
 
+                <!-- FORM AGGIUNGI / MODIFICA AULA -->
                 <StackPane fx:id="formOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
                     <children>
                         <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="540.0" spacing="22.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 28px 34px;">
@@ -134,6 +142,57 @@
                                             </tooltip>
                                         </Button>
                                         <Button fx:id="annullaButton" onAction="#handleAnnullaForm" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
+                                            <tooltip>
+                                                <Tooltip text="Annulla" />
+                                            </tooltip>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+
+                <!-- FORM RICERCA AULE DISPONIBILI PER DATA E FASCIA ORARIA -->
+                <StackPane fx:id="disponibilitaOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
+                    <children>
+                        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="520.0" spacing="22.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 28px 34px;">
+                            <children>
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Cerca Aule Disponibili" />
+
+                                <VBox spacing="14.0">
+                                    <children>
+                                        <HBox styleClass="form-riga">
+                                            <children>
+                                                <Label styleClass="form-etichetta" text="DATA (GG/MM/AAAA)" />
+                                                <DatePicker fx:id="dispDataPicker" editable="false" maxWidth="Infinity" promptText="dd/MM/yyyy" styleClass="form-campo" HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox styleClass="form-riga">
+                                            <children>
+                                                <Label styleClass="form-etichetta" text="ORA INIZIO" />
+                                                <TextField fx:id="dispOraInizioField" promptText="HH:mm" styleClass="form-campo" HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox styleClass="form-riga">
+                                            <children>
+                                                <Label styleClass="form-etichetta" text="ORA FINE" />
+                                                <TextField fx:id="dispOraFineField" promptText="HH:mm" styleClass="form-campo" HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <HBox alignment="CENTER" spacing="36.0">
+                                    <children>
+                                        <Button fx:id="confermaDisponibilitaButton" onAction="#handleConfermaDisponibilita" styleClass="btn-cerchio-grande, btn-conferma-attivo" text="✓">
+                                            <tooltip>
+                                                <Tooltip text="Cerca disponibili" />
+                                            </tooltip>
+                                        </Button>
+                                        <Button fx:id="annullaDisponibilitaButton" onAction="#handleChiudiFiltroDisponibilita" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
                                             <tooltip>
                                                 <Tooltip text="Annulla" />
                                             </tooltip>

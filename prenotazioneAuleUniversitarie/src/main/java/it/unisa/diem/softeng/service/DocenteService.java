@@ -11,7 +11,6 @@
 package it.unisa.diem.softeng.service;
 
 import it.unisa.diem.softeng.dao.DocenteDAOInterface;
-import it.unisa.diem.softeng.exception.DatoDuplicatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
 import java.util.ArrayList;
@@ -22,7 +21,7 @@ import java.util.Map;
 /**
  * @brief Classe di servizio per la gestione dei docenti del dipartimento.
  *
- * Si occupa di verificare che i dati dei docenti siano corretti (es. assenza di duplicati),
+ * Si occupa di verificare che i dati dei docenti siano corretti,
  * mantiene aggiornata la mappa dei docenti in memoria e comunica con il DAO
  * per salvare o recuperare i dati dal meccanismo per la persistenza.
  *
@@ -95,50 +94,18 @@ public class DocenteService {
     }
 
     /**
-     * @brief Verifica se esiste già un docente con gli stessi dati anagrafici nella mappa.
-     *
-     * @param[in] nome Nome del docente da verificare.
-     * @param[in] cognome Cognome del docente da verificare.
-     * @param[in] emailDaIgnorare Email del docente da escludere dal controllo (null in fase di aggiunta).
-     * @return true se esiste un duplicato, false altrimenti.
-     */
-    private boolean esisteDuplicato(String nome, String cognome, String emailDaIgnorare) {
-        String nomePulito = nome.trim();
-        String cognomePulito = cognome.trim();
-
-        for (Docente d : docenti.values()) {
-            if (emailDaIgnorare != null && emailDaIgnorare.equalsIgnoreCase(d.getEmail())) {
-                ;
-            } else {
-                boolean stessoNome = d.getNome().trim().equalsIgnoreCase(nomePulito);
-                boolean stessoCognome = d.getCognome().trim().equalsIgnoreCase(cognomePulito);
-
-                if (stessoNome && stessoCognome) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /**
      * @brief Crea e aggiunge un nuovo docente alla mappa in memoria e al meccanismo per la persistenza.
      *
-     * @post Se i dati sono validi e non duplicati, viene generata una nuova email univoca, il docente viene aggiunto
+     * @post Se i dati sono validi, viene generata una nuova email univoca, il docente viene aggiunto
      *       alla mappa docenti e salvato tramite docenteDAO; in caso di eccezione, lo stato rimane invariato.
      *
      * @param[in] nome Nome del docente.
      * @param[in] cognome Cognome del docente.
-     * @throws DatoDuplicatoException Se esiste già un docente con lo stesso nome e cognome.
      * @throws ValidazioneException Se i dati inseriti non sono validi.
      */
-    public void aggiungiDocente(String nome, String cognome) throws DatoDuplicatoException, ValidazioneException {
+    public void aggiungiDocente(String nome, String cognome) throws ValidazioneException {
         if (!controlloAttributi(nome, cognome)) {
             throw new ValidazioneException("Dati inseriti non validi: verificare nome e cognome.");
-        }
-
-        if (esisteDuplicato(nome, cognome, null)) {
-            throw new DatoDuplicatoException("Docente già esistente in elenco.");
         }
 
         String email = generaEmail(nome, cognome);
@@ -152,7 +119,7 @@ public class DocenteService {
      * @brief Aggiorna i dati anagrafici e rigenera l'email istituzionale di un docente esistente.
      *
      * @pre docente != null
-     * @post Se i dati sono validi e non creano duplicati con altri docenti, il docente viene aggiornato
+     * @post Se i dati sono validi, il docente viene aggiornato
      *       in memoria (sostituendo la vecchia chiave nella mappa) e persistito tramite docenteDAO;
      *       in caso di eccezione, lo stato rimane invariato.
      *
@@ -161,19 +128,14 @@ public class DocenteService {
      * @param[in] docente Oggetto Docente selezionato da modificare.
      * @return Il nuovo oggetto Docente aggiornato (con la nuova email istituzionale).
      * @throws ValidazioneException Se il docente non esiste o se i nuovi dati inseriti non sono validi.
-     * @throws DatoDuplicatoException Se esiste già un altro docente con lo stesso nome e cognome.
      */
-    public Docente modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException, DatoDuplicatoException {
+    public Docente modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException {
         if (docente == null || !docenti.containsKey(docente.getEmail())) {
             throw new ValidazioneException("Docente da modificare non trovato.");
         }
 
         if (!controlloAttributi(nome, cognome)) {
             throw new ValidazioneException("Dati inseriti non validi: verificare nome e cognome.");
-        }
-
-        if (esisteDuplicato(nome, cognome, docente.getEmail())) {
-            throw new DatoDuplicatoException("Docente già esistente.");
         }
 
         String vecchiaEmail = docente.getEmail();

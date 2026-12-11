@@ -137,7 +137,7 @@ public class PrenotazioneController {
                 () -> (dataPicker.getValue() != null) ? dataPicker.getValue() : LocalDate.now());
 
 
-        aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula() != null ? cellData.getValue().getAula().getNome() : ""));
+        aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula() != null ? cellData.getValue().getAula().toString().toUpperCase() : ""));
         docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente() != null ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome(): ""));
         tipoCln.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         denominazioneCorsoCln.setCellValueFactory(new PropertyValueFactory<>("denominazioneCorso"));
@@ -367,7 +367,7 @@ public class PrenotazioneController {
      */
     private void aggiornaTabella() {
         if (prenotazioneService != null && prenotazioni != null) {
-            prenotazioni.setAll(prenotazioneService.getTuttePrenotazioni().values());
+            prenotazioni.setAll(prenotazioneService.getPrenotazioniOrdinatePerDataEOra());
         }
     }
     
@@ -624,7 +624,7 @@ public class PrenotazioneController {
 
         List<Prenotazione> filtrate = new ArrayList<>();
         for (Prenotazione p : prenotazioneService.getTuttePrenotazioni().values()) {
-            boolean matchAula = p.getAula() != null && p.getAula().getNome().toLowerCase().contains(testo);
+            boolean matchAula = p.getAula() != null && p.getAula().toString().toLowerCase().contains(testo);
             boolean matchDocente = p.getDocente() != null
                     && (p.getDocente().getNome().toLowerCase().contains(testo)
                     || p.getDocente().getCognome().toLowerCase().contains(testo));
