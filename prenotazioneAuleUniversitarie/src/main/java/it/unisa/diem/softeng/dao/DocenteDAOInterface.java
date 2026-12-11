@@ -37,6 +37,18 @@ public interface DocenteDAOInterface {
     void aggiorna(Docente docente);
 
     /**
+     * @brief Aggiorna i dati e l'email istituzionale di un'istanza di Docente già presente nel sistema di persistenza.
+     *
+     * @pre vecchiaEmail != null && !vecchiaEmail.trim().isEmpty()
+     * @pre docenteAggiornato != null
+     * @post I dati e l'email del docente corrispondente a vecchiaEmail sono stati aggiornati nel sistema di persistenza.
+     *
+     * @param[in] vecchiaEmail Email precedente del docente da aggiornare.
+     * @param[in] docenteAggiornato Oggetto Docente contenente la nuova email e i nuovi dati anagrafici.
+     */
+    void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato);
+    
+    /**
      * @brief Elimina un'istanza di Docente dal sistema di persistenza individuandola tramite la sua email.
      *
      * @pre email != null && !email.trim().isEmpty()

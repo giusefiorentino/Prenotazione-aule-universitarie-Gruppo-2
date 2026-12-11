@@ -20,7 +20,7 @@ import java.util.Objects;
  * @invariant cognome != null && !cognome.trim().isEmpty()
  */
 public class Docente{
-    private final String email; /**< Email univoca del docente */
+    private String email; /**< Email univoca del docente */
     private String nome; /**< Nome del docente */
     private String cognome; /**< Cognome del docente */
     
@@ -68,7 +68,19 @@ public class Docente{
     public String getCognome() {
         return cognome;
     }
-
+    
+    /**
+   * @brief Imposta la email del docente
+   * 
+   * @pre email != null && !email.trim().isEmpty()
+   * @post L'attributo email è aggiornato al nuovo valore fornito.
+   * 
+   * @param[in] email La nuova email da assegnare al docente
+   */
+    public void setEmail(String email) {
+        this.email = email;
+    }
+    
     /**
    * @brief Imposta il nome del docente
    * 

@@ -125,6 +125,10 @@ public class PrenotazioneService {
                 || data == null || oraInizio == null || oraFine == null) {
             return false;
         }
+        
+        if(data.isBefore(LocalDate.now()) || oraInizio.isBefore(LocalTime.now()) && LocalDate.now().equals(data)){
+            return false;
+        }
 
         if (!oraFine.isAfter(oraInizio)) {
             return false;
@@ -193,7 +197,7 @@ public class PrenotazioneService {
             boolean ricorrente, LocalDate dataTermineRicorrenza) throws ConflittoPrenotazioneException, ValidazioneException {
 
         if (!controlloAttributi(aula, docente, tipo, denominazioneCorso, data, oraInizio, oraFine, ricorrente, dataTermineRicorrenza)) {
-            throw new ValidazioneException("Dati inseriti non validi: verificare tutti i campi, gli orari e l'eventuale data di fine ricorrenza.");
+            throw new ValidazioneException("Dati inseriti non validi: verificare tutti i campi.");
         }
 
         if (!ricorrente) {
@@ -277,6 +281,53 @@ public class PrenotazioneService {
 
         prenotazioneDAO.aggiorna(prenotazioneAggiornata);
         prenotazioni.put(prenotazione.getId(), prenotazioneAggiornata);
+    }
+    
+    /**
+     * @brief Aggiorna il riferimento all'aula in tutte le prenotazioni a essa associate.
+     *
+     * @pre nuovaAula != null
+     * @post Tutte le prenotazioni riferite all'ID di nuovaAula sono aggiornate in memoria con nuovaAula.
+     *
+     * @param[in] nuovaAula Oggetto Aula aggiornato.
+     * @throws ValidazioneException Se l'aula passata è nulla.
+     */
+    public void aggiornaAulaNellePrenotazioni(Aula nuovaAula) throws ValidazioneException {
+        if (nuovaAula == null) {
+            throw new ValidazioneException("Aula non valida per l'aggiornamento delle prenotazioni.");
+        }
+
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.getAula() != null && nuovaAula.getId().equalsIgnoreCase(p.getAula().getId())) {
+                p.setAula(nuovaAula);
+            }
+        }
+    }
+    
+    /**
+     * @brief Aggiorna il riferimento al docente (e la relativa email) in tutte le prenotazioni a lui associate.
+     *
+     * @pre vecchiaEmail != null && !vecchiaEmail.trim().isEmpty()
+     * @pre nuovoDocente != null
+     * @post Tutte le prenotazioni associabili a vecchiaEmail sono aggiornate con nuovoDocente in memoria e nel DAO.
+     *
+     * @param[in] vecchiaEmail Precedente indirizzo email istituzionale del docente.
+     * @param[in] nuovoDocente Nuovo oggetto Docente aggiornato.
+     * @throws ValidazioneException Se i parametri passati non sono validi.
+     */
+    public void aggiornaDocenteNellePrenotazioni(String vecchiaEmail, Docente nuovoDocente) throws ValidazioneException {
+        if (vecchiaEmail == null || vecchiaEmail.trim().isEmpty() || nuovoDocente == null) {
+            throw new ValidazioneException("Dati non validi per l'aggiornamento delle prenotazioni del docente.");
+        }
+
+        String emailPulita = vecchiaEmail.trim();
+
+        for (Prenotazione p : prenotazioni.values()) {
+            if (p.getDocente() != null && emailPulita.equalsIgnoreCase(p.getDocente().getEmail())) {
+                p.setDocente(nuovoDocente);
+                prenotazioneDAO.aggiorna(p);
+            }
+        }
     }
 
     /**

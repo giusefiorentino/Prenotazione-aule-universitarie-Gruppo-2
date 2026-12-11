@@ -33,6 +33,7 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.collections.ListChangeListener;
 
 /**
  * @brief Controller della vista dedicata alla gestione dei docenti.
@@ -49,7 +50,8 @@ public class DocenteController {
     @FXML private TextField nomeField; /**< Campo di testo per l'inserimento del nome del docente. */
     @FXML private TextField cognomeField; /**< Campo di testo per l'inserimento del cognome del docente. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio dei docenti. */
-    @FXML private Button rimuoviButton; /**< Pulsante per eliminare il docente selezionato. */
+    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutti i docenti presenti nella tabella*/
+    @FXML private Button rimuoviButton; /**< Pulsante per eliminare i docenti selezionati. */
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica del docente selezionato. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di un nuovo docente. */
     @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
@@ -92,20 +94,12 @@ public class DocenteController {
     public void initialize() {
         docenti = FXCollections.observableArrayList();
         docentiTable.setItems(docenti);
-        docentiTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+        docentiTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
         emailCln.setCellValueFactory(new PropertyValueFactory<>("email"));
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
         cognomeCln.setCellValueFactory(new PropertyValueFactory<>("cognome"));
 
-        Tooltip.install(indietroButton, new Tooltip("Indietro"));
-        Tooltip.install(modificaButton, new Tooltip("Modifica"));
-        Tooltip.install(rimuoviButton, new Tooltip("Elimina"));
-        Tooltip.install(aggiungiButton, new Tooltip("Aggiungi"));
-        Tooltip.install(salvaButton, new Tooltip("Conferma"));
-        Tooltip.install(svuotaButton, new Tooltip("Svuota"));
-        Tooltip.install(annullaButton, new Tooltip("Annulla"));
-        
         forzaMaiuscolo(nomeField);
         forzaMaiuscolo(cognomeField);
         forzaMaiuscolo(cercaField);
@@ -117,10 +111,12 @@ public class DocenteController {
                     return;
                 }
                 if (event.getClickCount() == 2) {
-                    docentiTable.getSelectionModel().select(row.getIndex());
+                    docentiTable.getSelectionModel().clearAndSelect(row.getIndex());
                     handleModificaDocente(null);
                     event.consume();
-                } else if (event.getClickCount() == 1 && row.isSelected()) {
+                } else if (event.getClickCount() == 1 && row.isSelected()
+                        && !event.isControlDown() && !event.isShiftDown()
+                        && docentiTable.getSelectionModel().getSelectedItems().size() == 1) {
                     docentiTable.getSelectionModel().clearSelection();
                     event.consume();
                 }
@@ -136,20 +132,24 @@ public class DocenteController {
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        docentiTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
-            boolean selezionato = (nuovaSelezione != null);
-            modificaButton.setDisable(!selezionato);
-            rimuoviButton.setDisable(!selezionato);
+        docentiTable.getSelectionModel().getSelectedItems().addListener((javafx.collections.ListChangeListener<Docente>) change -> {
+            int count = docentiTable.getSelectionModel().getSelectedItems().size();
+            modificaButton.setDisable(count != 1);
+            rimuoviButton.setDisable(count == 0);
 
-            if (selezionato) {
+            if (count == 1) {
                 if (!modificaButton.getStyleClass().contains("btn-modifica-attivo")) {
                     modificaButton.getStyleClass().add("btn-modifica-attivo");
                 }
+            } else {
+                modificaButton.getStyleClass().remove("btn-modifica-attivo");
+            }
+
+            if (count >= 1) {
                 if (!rimuoviButton.getStyleClass().contains("btn-elimina-attivo")) {
                     rimuoviButton.getStyleClass().add("btn-elimina-attivo");
                 }
             } else {
-                modificaButton.getStyleClass().remove("btn-modifica-attivo");
                 rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
             }
         });
@@ -243,7 +243,11 @@ public class DocenteController {
                     mostraErrore("Nessuna selezione", "Seleziona un docente dalla tabella prima di salvare le modifiche.");
                     return;
                 }
-                docenteService.modificaDocente(nome, cognome, d);
+                String vecchiaEmail = d.getEmail();
+                Docente docenteAggiornato = docenteService.modificaDocente(nome, cognome, d);
+                if (prenotazioneService != null) {
+                    prenotazioneService.aggiornaDocenteNellePrenotazioni(vecchiaEmail, docenteAggiornato);
+                }
             } else {
                 docenteService.aggiungiDocente(nome, cognome);
             }
@@ -263,21 +267,27 @@ public class DocenteController {
      */
     @FXML
     private void handleEliminaDocente(ActionEvent event) {
-        Docente d = docentiTable.getSelectionModel().getSelectedItem();
+        java.util.List<Docente> selezionati = new java.util.ArrayList<>(docentiTable.getSelectionModel().getSelectedItems());
 
-        if (d == null) {
-            mostraErrore("Nessuna selezione", "Seleziona un docente dalla tabella da eliminare.");
+        if (selezionati.isEmpty()) {
+            mostraErrore("Nessuna selezione", "Seleziona almeno un docente dalla tabella da eliminare.");
             return;
         }
 
-        if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare il docente " + d.getCognome() + " " + d.getNome()
-                + " (" + d.getEmail() + ") e le relative prenotazioni?")) {
+        String messaggio = (selezionati.size() == 1)
+                ? "Vuoi davvero eliminare il docente " + selezionati.get(0).getCognome() + " " + selezionati.get(0).getNome()
+                  + " (" + selezionati.get(0).getEmail() + ") e le relative prenotazioni?"
+                : "Vuoi davvero eliminare i " + selezionati.size() + " docenti selezionati e tutte le relative prenotazioni?";
+
+        if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
             return;
         }
 
         try {
-            prenotazioneService.cancellaPrenotazioniPerDocente(d.getEmail());
-            docenteService.eliminaDocente(d);
+            for (Docente d : selezionati) {
+                prenotazioneService.cancellaPrenotazioniPerDocente(d.getEmail());
+                docenteService.eliminaDocente(d);
+            }
 
             aggiornaTabella();
             clearFields();
@@ -299,6 +309,23 @@ public class DocenteController {
                 : "";
 
         docenti.setAll(docenteService.cercaDocenti(testo));
+    }
+    
+    /**
+     * @brief Seleziona tutti gli elementi presenti nella tabella
+     * 
+     * @param[in] event event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi
+     */
+    @FXML
+    private void handleSelezionaTutti(ActionEvent event) {
+        if (docenti.isEmpty()) {
+            return;
+        }
+        if (docentiTable.getSelectionModel().getSelectedItems().size() == docenti.size()) {
+            docentiTable.getSelectionModel().clearSelection();
+        } else {
+            docentiTable.getSelectionModel().selectAll();
+        }
     }
 
     /**

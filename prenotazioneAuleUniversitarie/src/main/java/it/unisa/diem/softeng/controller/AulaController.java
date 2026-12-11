@@ -33,6 +33,7 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.collections.ListChangeListener;
 
 /**
  * @brief Controller della vista dedicata alla gestione delle aule.
@@ -52,7 +53,8 @@ public class AulaController {
     @FXML private TextField pianoField; /**< Campo di testo per l'inserimento del piano. */
     @FXML private TextField capienzaField; /**< Campo di testo per l'inserimento della capienza. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle aule. */
-    @FXML private Button rimuoviButton; /**< Pulsante per eliminare l'aula selezionata. */
+    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le aule presenti nella tabella*/
+    @FXML private Button rimuoviButton; /**< Pulsante per eliminare le aula selezionate. */
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica dell'aula selezionata. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova aula. */
     @FXML private Button salvaButton; /**< Pulsante per confermare il salvataggio dei dati inseriti nel form. */
@@ -95,20 +97,12 @@ public class AulaController {
     public void initialize() {
         aule = FXCollections.observableArrayList();
         auleTable.setItems(aule);
-        auleTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+        auleTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
         edificioCln.setCellValueFactory(new PropertyValueFactory<>("edificio"));
         pianoCln.setCellValueFactory(new PropertyValueFactory<>("piano"));
         capienzaCln.setCellValueFactory(new PropertyValueFactory<>("capienza"));
-
-        Tooltip.install(indietroButton, new Tooltip("Indietro"));
-        Tooltip.install(modificaButton, new Tooltip("Modifica"));
-        Tooltip.install(rimuoviButton, new Tooltip("Elimina"));
-        Tooltip.install(aggiungiButton, new Tooltip("Aggiungi"));
-        Tooltip.install(salvaButton, new Tooltip("Conferma"));
-        Tooltip.install(svuotaButton, new Tooltip("Svuota"));
-        Tooltip.install(annullaButton, new Tooltip("Annulla"));
         
         forzaMaiuscolo(nomeField);
         forzaMaiuscolo(edificioField);
@@ -121,10 +115,12 @@ public class AulaController {
                     return;
                 }
                 if (event.getClickCount() == 2) {
-                    auleTable.getSelectionModel().select(row.getIndex());
+                    auleTable.getSelectionModel().clearAndSelect(row.getIndex());
                     handleModificaAula(null);
                     event.consume();
-                } else if (event.getClickCount() == 1 && row.isSelected()) {
+                } else if (event.getClickCount() == 1 && row.isSelected()
+                        && !event.isControlDown() && !event.isShiftDown()
+                        && auleTable.getSelectionModel().getSelectedItems().size() == 1) {
                     auleTable.getSelectionModel().clearSelection();
                     event.consume();
                 }
@@ -142,20 +138,24 @@ public class AulaController {
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        auleTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
-            boolean selezionato = (nuovaSelezione != null);
-            modificaButton.setDisable(!selezionato);
-            rimuoviButton.setDisable(!selezionato);
+        auleTable.getSelectionModel().getSelectedItems().addListener((javafx.collections.ListChangeListener<Aula>) change -> {
+            int count = auleTable.getSelectionModel().getSelectedItems().size();
+            modificaButton.setDisable(count != 1);
+            rimuoviButton.setDisable(count == 0);
 
-            if (selezionato) {
+            if (count == 1) {
                 if (!modificaButton.getStyleClass().contains("btn-modifica-attivo")) {
                     modificaButton.getStyleClass().add("btn-modifica-attivo");
                 }
+            } else {
+                modificaButton.getStyleClass().remove("btn-modifica-attivo");
+            }
+
+            if (count >= 1) {
                 if (!rimuoviButton.getStyleClass().contains("btn-elimina-attivo")) {
                     rimuoviButton.getStyleClass().add("btn-elimina-attivo");
                 }
             } else {
-                modificaButton.getStyleClass().remove("btn-modifica-attivo");
                 rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
             }
         });
@@ -248,27 +248,32 @@ public class AulaController {
     }
 
     /**
-     * @brief Gestisce l'eliminazione dell'aula selezionata nella TableView e delle relative prenotazioni, previa conferma.
+     * @brief Gestisce l'eliminazione delle aule selezionate nella TableView e delle relative prenotazioni, previa conferma.
      *
      * @param[in] event Evento generato dalla pressione del pulsante di rimozione.
      */
     @FXML
     private void handleEliminaAula(ActionEvent event) {
-        Aula a = auleTable.getSelectionModel().getSelectedItem();
+        java.util.List<Aula> selezionate = new java.util.ArrayList<>(auleTable.getSelectionModel().getSelectedItems());
 
-        if (a == null) {
-            mostraErrore("Nessuna selezione", "Seleziona un'aula della tabella da eliminare.");
+        if (selezionate.isEmpty()) {
+            mostraErrore("Nessuna selezione", "Seleziona almeno un'aula dalla tabella da eliminare.");
             return;
         }
 
-        if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare l'aula " + a.getNome()
-                + " e le relative prenotazioni?")) {
+        String messaggio = (selezionate.size() == 1)
+                ? "Vuoi davvero eliminare l'aula " + selezionate.get(0).getNome() + " e le relative prenotazioni?"
+                : "Vuoi davvero eliminare le " + selezionate.size() + " aule selezionate e tutte le relative prenotazioni?";
+
+        if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
             return;
         }
 
         try {
-            prenotazioneService.cancellaPrenotazioniPerAula(a.getId());
-            aulaService.eliminaAula(a);
+            for (Aula a : selezionate) {
+                prenotazioneService.cancellaPrenotazioniPerAula(a.getId());
+                aulaService.eliminaAula(a);
+            }
 
             aggiornaTabella();
             clearFields();
@@ -290,6 +295,23 @@ public class AulaController {
                 : "";
 
         aule.setAll(aulaService.cercaAule(testo, 0));
+    }
+    
+    /**
+     * @brief Seleziona tutti gli elementi presenti nella tabella
+     * 
+     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi
+     */
+    @FXML
+    private void handleSelezionaTutti(ActionEvent event) {
+        if (aule.isEmpty()) {
+            return;
+        }
+        if (auleTable.getSelectionModel().getSelectedItems().size() == aule.size()) {
+            auleTable.getSelectionModel().clearSelection();
+        } else {
+            auleTable.getSelectionModel().selectAll();
+        }
     }
 
     /**
@@ -313,7 +335,7 @@ public class AulaController {
         capienzaField.setText(String.valueOf(a.getCapienza()));
         apriForm("Modifica Aula");
     }
-
+    
     /**
      * @brief Conferma e salva i dati inseriti nel form, creando una nuova aula o aggiornando quella selezionata.
      *
@@ -333,7 +355,10 @@ public class AulaController {
                     mostraErrore("Nessuna selezione", "Seleziona un'aula dalla tabella prima di salvare le modifiche.");
                     return;
                 }
-                aulaService.modificaAula(nome, edificio, piano, capienza, a);
+                Aula aulaAggiornata = aulaService.modificaAula(nome, edificio, piano, capienza, a);
+                if (prenotazioneService != null) {
+                    prenotazioneService.aggiornaAulaNellePrenotazioni(aulaAggiornata);
+                }
             } else {
                 aulaService.aggiungiAula(nome, edificio, piano, capienza);
             }

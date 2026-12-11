@@ -137,6 +137,39 @@ public class DocenteDAO implements DocenteDAOInterface{
             throw new RuntimeException("Errore durante l'aggiornamento del docente sul database: " + e.getMessage(), e);
         }
     }
+    
+    /**
+     * @brief Aggiorna i dati e l'email istituzionale di un'istanza di Docente già presente nel sistema di persistenza.
+     * 
+     * @pre vecchiaEmail != null && !vecchiaEmail.trim().isEmpty()
+     * @pre docenteAggiornato != null
+     * @post I dati e l'email del docente corrispondente a vecchiaEmail sono stati aggiornati nel database SQLite.
+     * 
+     * @param[in] vecchiaEmail Email precedente del docente da aggiornare.
+     * @param[in] docenteAggiornato Oggetto Docente contenente la nuova email e i nuovi dati anagrafici.
+     * @throws IllegalArgumentException Se vecchiaEmail è nulla/vuota o docenteAggiornato è null.
+     */
+    @Override
+    public void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato) {
+        if (vecchiaEmail == null || vecchiaEmail.trim().isEmpty() || docenteAggiornato == null) {
+            throw new IllegalArgumentException("Parametri non validi per l'aggiornamento del docente");
+        }
+
+        String sql = "UPDATE docenti SET email = ?, nome = ?, cognome = ? WHERE email = ?";
+
+        try (Connection conn = DriverManager.getConnection(dbPath);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, docenteAggiornato.getEmail());
+            pstmt.setString(2, docenteAggiornato.getNome().toUpperCase());
+            pstmt.setString(3, docenteAggiornato.getCognome().toUpperCase());
+            pstmt.setString(4, vecchiaEmail);
+
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'aggiornamento del docente sul database: " + e.getMessage(), e);
+        }
+    }
 
     /**
      * @brief Elimina un'istanza di Docente dal sistema di persistenza individuandola tramite la sua email.
