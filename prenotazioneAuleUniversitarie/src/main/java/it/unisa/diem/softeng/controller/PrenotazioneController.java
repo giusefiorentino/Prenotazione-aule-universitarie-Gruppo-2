@@ -26,6 +26,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -41,6 +44,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.SelectionMode;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -52,7 +56,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.util.StringConverter;
-import java.util.function.Supplier;
 
 /**
  * @brief Controller della vista dedicata alla gestione delle prenotazioni.
@@ -76,13 +79,14 @@ public class PrenotazioneController {
     @FXML private TextField oraFineField; /**< Campo di testo per l'inserimento dell'orario di fine (formato HH:mm). */
     @FXML private CheckBox ricorrenteCheckBox; /**< Casella per attivare la ripetizione settimanale della prenotazione. */
     @FXML private DatePicker dataFineRicorrenzaPicker; /**< Selettore della data di termine per le prenotazioni ricorrenti. */
+    @FXML private ComboBox<String> edificioBox; /**< Menu a tendina per la selezione dell'edificio. */
     @FXML private ComboBox<Aula> aulaBox; /**< Menu a tendina per la selezione dell'aula. */
     @FXML private ComboBox<Docente> docenteBox; /**< Menu a tendina per la selezione del docente. */
     @FXML private ComboBox<TipoAttivita> tipoBox; /**< Menu a tendina per la selezione del tipo di attività. */
     @FXML private TextField denominazioneField; /**< Campo di testo per l'inserimento della denominazione del corso o attività. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle prenotazioni. */
 
-    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le prenotazioni presenti nella tabella*/
+    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le prenotazioni presenti nella tabella. */
     @FXML private Button rimuoviButton; /**< Pulsante per eliminare la prenotazione selezionata (singola o serie). */
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica della prenotazione selezionata. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova prenotazione. */
@@ -99,6 +103,8 @@ public class PrenotazioneController {
     private ObservableList<Prenotazione> prenotazioni; /**< Lista osservabile delle prenotazioni mostrate nella tabella. */
     private MainController mainController; /**< Riferimento al controller principale per la navigazione tra viste. */
     private boolean modalitaModifica; /**< Indica se il form aperto è in modalità modifica (true) o nuova creazione (false). */
+    private List<Aula> auleDisponibiliCorrenti = new ArrayList<>(); /**< Elenco delle aule libere nell'intervallo corrente. */
+    private boolean intervalloValido = false; /**< Indica se data e fascia oraria inserite sono valide per il calcolo disponibilità. */
 
     /**
      * @brief Imposta il controller principale per la gestione della navigazione.
@@ -136,9 +142,8 @@ public class PrenotazioneController {
         configuraFormatoData(dataFineRicorrenzaPicker, dateFormatter,
                 () -> (dataPicker.getValue() != null) ? dataPicker.getValue() : LocalDate.now());
 
-
         aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula() != null ? cellData.getValue().getAula().toString().toUpperCase() : ""));
-        docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente() != null ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome(): ""));
+        docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente() != null ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome() : ""));
         tipoCln.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         denominazioneCorsoCln.setCellValueFactory(new PropertyValueFactory<>("denominazioneCorso"));
         dataCln.setCellValueFactory(new PropertyValueFactory<>("data"));
@@ -156,6 +161,13 @@ public class PrenotazioneController {
 
         forzaMaiuscolo(denominazioneField);
         forzaMaiuscolo(cercaField);
+
+        configuraCampoOrario(oraInizioField);
+        configuraCampoOrario(oraFineField);
+        
+        configuraSelettoreEdificio();
+
+        edificioBox.valueProperty().addListener((obs, oldEdificio, newEdificio) -> aggiornaAulePerEdificio(newEdificio));
 
         dataPicker.valueProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null && dataFineRicorrenzaPicker.getValue() != null
@@ -188,16 +200,16 @@ public class PrenotazioneController {
         });
 
         BooleanBinding missingField = dataPicker.valueProperty().isNull()
-            .or(oraInizioField.textProperty().isEmpty())
-            .or(oraFineField.textProperty().isEmpty())
-            .or(aulaBox.valueProperty().isNull())
-            .or(docenteBox.valueProperty().isNull())
-            .or(tipoBox.valueProperty().isNull())
-            .or(denominazioneField.textProperty().isEmpty())
-            .or(ricorrenteCheckBox.selectedProperty().and(dataFineRicorrenzaPicker.valueProperty().isNull()));
+                .or(oraInizioField.textProperty().isEmpty())
+                .or(oraFineField.textProperty().isEmpty())
+                .or(edificioBox.valueProperty().isNull())
+                .or(aulaBox.valueProperty().isNull())
+                .or(docenteBox.valueProperty().isNull())
+                .or(tipoBox.valueProperty().isNull())
+                .or(denominazioneField.textProperty().isEmpty())
+                .or(ricorrenteCheckBox.selectedProperty().and(dataFineRicorrenzaPicker.valueProperty().isNull()));
         salvaButton.disableProperty().bind(missingField);
 
-    
         aggiungiButton.setDisable(false);
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
@@ -224,12 +236,49 @@ public class PrenotazioneController {
             }
         });
     }
+    
+    /**
+     * @brief Configura la visualizzazione delle celle di edificioBox mostrando anche il conteggio delle aule libere.
+     */
+    private void configuraSelettoreEdificio() {
+        javafx.util.Callback<javafx.scene.control.ListView<String>, ListCell<String>> cellFactory = lv -> new ListCell<String>() {
+            @Override
+            protected void updateItem(String edificio, boolean empty) {
+                super.updateItem(edificio, empty);
+                if (empty || edificio == null) {
+                    setText(null);
+                } else if (!intervalloValido) {
+                    setText(edificio);
+                } else {
+                    long libere = auleDisponibiliCorrenti.stream()
+                            .filter(a -> edificio.equalsIgnoreCase(a.getEdificio()))
+                            .count();
+                    setText(libere > 0
+                            ? edificio + " (" + libere + (libere == 1 ? " libera)" : " libere)")
+                            : edificio + " (nessuna libera)");
+                }
+            }
+        };
+
+        edificioBox.setCellFactory(cellFactory);
+        edificioBox.showingProperty().addListener((obs, wasShowing, isShowing) -> {
+            if (isShowing) {
+                edificioBox.setCellFactory(null);
+                edificioBox.setCellFactory(cellFactory);
+            }
+        });
+
+        edificioBox.setButtonCell(new ListCell<String>() {
+            @Override
+            protected void updateItem(String edificio, boolean empty) {
+                super.updateItem(edificio, empty);
+                setText((empty || edificio == null) ? null : edificio);
+            }
+        });
+    }
 
     /**
      * @brief Configura il formato (dd/MM/yyyy) e la data minima selezionabile per un DatePicker.
-     *
-     * Imposta il testo segnaposto, un convertitore personalizzato per la formattazione
-     * e il parsing sicuro delle date, e disabilita i giorni precedenti alla data minima fornita.
      *
      * @param[in] picker Il componente DatePicker da configurare.
      * @param[in] formatter Il formattatore DateTimeFormatter da applicare.
@@ -273,13 +322,73 @@ public class PrenotazioneController {
             }
         });
     }
-    
+
     /**
-     * @brief Carica tutte le aule e tutti i docenti disponibili nei rispettivi menu a tendina.
+     * @brief Restituisce l'elenco ordinato degli edifici distinti presenti nel sistema.
+     *
+     * @return Lista ordinata dei nomi degli edifici.
+     */
+    private List<String> getEdificiDistinti() {
+        Set<String> edifici = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        if (aulaService != null) {
+            for (Aula a : aulaService.getTutteAule().values()) {
+                if (a.getEdificio() != null && !a.getEdificio().trim().isEmpty()) {
+                    edifici.add(a.getEdificio().trim().toUpperCase());
+                }
+            }
+        }
+        return new ArrayList<>(edifici);
+    }
+
+    /**
+     * @brief Aggiorna il menu a tendina delle aule filtrando in base all'edificio selezionato.
+     *
+     * @param[in] edificioSelezionato Nome dell'edificio scelto dall'utente.
+     */
+    private void aggiornaAulePerEdificio(String edificioSelezionato) {
+        Aula aulaCorrente = aulaBox.getValue();
+        aulaBox.getItems().clear();
+
+        if (edificioSelezionato == null || edificioSelezionato.trim().isEmpty()) {
+            aulaBox.setDisable(true);
+            aulaBox.setPromptText("Seleziona prima l'edificio");
+            aulaBox.setValue(null);
+            return;
+        }
+
+        List<Aula> auleEdificio = auleDisponibiliCorrenti.stream()
+                .filter(a -> edificioSelezionato.equalsIgnoreCase(a.getEdificio()))
+                .collect(Collectors.toList());
+
+        aulaBox.setItems(FXCollections.observableArrayList(auleEdificio));
+        if (auleEdificio.isEmpty()) {
+            aulaBox.setDisable(true);
+            aulaBox.setPromptText("Nessuna aula disponibile in " + edificioSelezionato);
+            aulaBox.setValue(null);
+        } else {
+            aulaBox.setDisable(false);
+            aulaBox.setPromptText("Seleziona aula");
+            if (aulaCorrente != null && auleEdificio.stream().anyMatch(a -> a.getId().equals(aulaCorrente.getId()))) {
+                aulaBox.setValue(aulaCorrente);
+            } else {
+                aulaBox.setValue(null);
+            }
+        }
+    }
+
+    /**
+     * @brief Carica edifici, aule e docenti nei rispettivi menu a tendina.
      */
     private void popolaComboBox() {
+        intervalloValido = false;
         if (aulaService != null) {
-            aulaBox.setItems(FXCollections.observableArrayList(aulaService.getTutteAule().values()));
+            auleDisponibiliCorrenti = new ArrayList<>(aulaService.getTutteAule().values());
+            String edificioCorrente = edificioBox.getValue();
+            edificioBox.setItems(FXCollections.observableArrayList(getEdificiDistinti()));
+            if (edificioCorrente != null && edificioBox.getItems().contains(edificioCorrente)) {
+                edificioBox.setValue(edificioCorrente);
+            }
+            aggiornaAulePerEdificio(edificioBox.getValue());
         }
         if (docenteService != null) {
             docenteBox.setItems(FXCollections.observableArrayList(docenteService.getDocentiOrdinatiPerCognome()));
@@ -287,7 +396,7 @@ public class PrenotazioneController {
     }
 
     /**
-     * @brief Filtra automaticamente i menu a tendina di aule e docenti mostrando solo quelli liberi nella data e fascia oraria selezionate.
+     * @brief Filtra automaticamente edifici, aule e docenti mostrando solo quelli liberi nella data e fascia oraria selezionate.
      */
     private void aggiornaDisponibilita() {
         if (aulaService == null || docenteService == null || prenotazioneService == null) {
@@ -299,10 +408,17 @@ public class PrenotazioneController {
         String fineText = oraFineField.getText() != null ? oraFineField.getText().trim() : "";
 
         if (data == null || inizioText.isEmpty() || fineText.isEmpty()) {
+            String edificioSelezionato = edificioBox.getValue();
             Aula aulaSelezionata = aulaBox.getValue();
             Docente docenteSelezionato = docenteBox.getValue();
             popolaComboBox();
-            aulaBox.setValue(aulaSelezionata);
+            if (edificioSelezionato != null && edificioBox.getItems().contains(edificioSelezionato)) {
+                edificioBox.setValue(edificioSelezionato);
+                aggiornaAulePerEdificio(edificioSelezionato);
+                if (aulaSelezionata != null && aulaBox.getItems().stream().anyMatch(a -> a.getId().equals(aulaSelezionata.getId()))) {
+                    aulaBox.setValue(aulaSelezionata);
+                }
+            }
             docenteBox.setValue(docenteSelezionato);
             return;
         }
@@ -333,7 +449,9 @@ public class PrenotazioneController {
                 }
             }
 
-            List<Aula> auleLibere = aulaService.cercaAuleDisponibili(data, oraInizio, oraFine, idAuleOccupate);
+            auleDisponibiliCorrenti = aulaService.cercaAuleDisponibili(data, oraInizio, oraFine, idAuleOccupate);
+            intervalloValido = true;
+
             List<Docente> docentiLiberi = new ArrayList<>();
             for (Docente d : docenteService.getDocentiOrdinatiPerCognome()) {
                 if (!emailDocentiOccupati.contains(d.getEmail())) {
@@ -341,18 +459,18 @@ public class PrenotazioneController {
                 }
             }
 
-            Aula aulaCorrente = aulaBox.getValue();
+            String edificioCorrente = edificioBox.getValue();
             Docente docenteCorrente = docenteBox.getValue();
 
-            aulaBox.setItems(FXCollections.observableArrayList(auleLibere));
-            docenteBox.setItems(FXCollections.observableArrayList(docentiLiberi));
-
-            if (aulaCorrente != null && auleLibere.stream().anyMatch(a -> a.getId().equals(aulaCorrente.getId()))) {
-                aulaBox.setValue(aulaCorrente);
+            edificioBox.setItems(FXCollections.observableArrayList(getEdificiDistinti()));
+            if (edificioCorrente != null && edificioBox.getItems().contains(edificioCorrente)) {
+                edificioBox.setValue(edificioCorrente);
             } else {
-                aulaBox.setValue(null);
+                edificioBox.setValue(null);
             }
+            aggiornaAulePerEdificio(edificioBox.getValue());
 
+            docenteBox.setItems(FXCollections.observableArrayList(docentiLiberi));
             if (docenteCorrente != null && docentiLiberi.stream().anyMatch(d -> d.getEmail().equals(docenteCorrente.getEmail()))) {
                 docenteBox.setValue(docenteCorrente);
             } else {
@@ -370,7 +488,7 @@ public class PrenotazioneController {
             prenotazioni.setAll(prenotazioneService.getPrenotazioniOrdinatePerDataEOra());
         }
     }
-    
+
     /**
      * @brief Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.
      *
@@ -396,6 +514,7 @@ public class PrenotazioneController {
             dataFineRicorrenzaPicker.setValue(null);
             dataFineRicorrenzaPicker.setDisable(true);
         }
+        edificioBox.setValue(null);
         aulaBox.setValue(null);
         docenteBox.setValue(null);
         tipoBox.setValue(null);
@@ -497,6 +616,10 @@ public class PrenotazioneController {
         dataFineRicorrenzaPicker.setValue(p.getDataTerminePrenotazioneRicorrente());
         dataFineRicorrenzaPicker.setDisable(true);
         aggiornaDisponibilita();
+        if (p.getAula() != null && p.getAula().getEdificio() != null) {
+            edificioBox.setValue(p.getAula().getEdificio().trim().toUpperCase());
+            aggiornaAulePerEdificio(edificioBox.getValue());
+        }
         aulaBox.setValue(p.getAula());
         docenteBox.setValue(p.getDocente());
         tipoBox.setValue(p.getTipo());
@@ -637,11 +760,11 @@ public class PrenotazioneController {
         }
         prenotazioni.setAll(filtrate);
     }
-    
+
     /**
-     * @brief Seleziona tutti gli elementi presenti nella tabella
-     * 
-     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi
+     * @brief Seleziona tutti gli elementi presenti nella tabella.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi.
      */
     @FXML
     private void handleSelezionaTutti(ActionEvent event) {
@@ -665,6 +788,47 @@ public class PrenotazioneController {
         if (mainController != null) {
             mainController.mostraHome();
         }
+    }
+    
+    /**
+     * @brief Configura un campo di testo affinché formatti automaticamente l'orario in HH:mm inserendo i due punti dopo le prime 2 cifre.
+     *
+     * @param[in] field Campo di testo dell'orario da formattare.
+     */
+    private void configuraCampoOrario(TextField field) {
+        field.setTextFormatter(new TextFormatter<>(change -> {
+            if (!change.isContentChange()) {
+                return change;
+            }
+
+            String oldText = change.getControlText();
+            String newText = change.getControlNewText();
+
+            // Se l'utente preme Backspace cancellando solo ':', rimuove anche la cifra precedente
+            if (oldText.length() == 3 && oldText.endsWith(":") && newText.length() == 2 && !newText.contains(":")) {
+                newText = newText.substring(0, 1);
+            }
+
+            // Estrae solo le cifre e limita a massimo 4 numeri (HHmm)
+            String digits = newText.replaceAll("[^0-9]", "");
+            if (digits.length() > 4) {
+                digits = digits.substring(0, 4);
+            }
+
+            // Ricostruisce la stringa con ':' automatico a partire dalle 2 cifre
+            String formatted;
+            if (digits.length() >= 2) {
+                formatted = digits.substring(0, 2) + ":" + digits.substring(2);
+            } else {
+                formatted = digits;
+            }
+
+            change.setRange(0, oldText.length());
+            change.setText(formatted);
+            change.setCaretPosition(formatted.length());
+            change.setAnchor(formatted.length());
+            return change;
+        }));
     }
 
     /**

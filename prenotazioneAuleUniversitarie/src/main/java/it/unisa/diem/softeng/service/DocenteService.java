@@ -87,7 +87,7 @@ public class DocenteService {
         if (nome == null || nome.trim().isEmpty() || cognome == null || cognome.trim().isEmpty()) {
             return false;
         }
-        if(!nome.matches("[\\p{L} ]+") || !cognome.matches("[\\p{L} ]+")){
+        if(!nome.matches("[\\p{L} ']+") || !cognome.matches("[\\p{L} ']+")){
             return false;
         }
         return true;
