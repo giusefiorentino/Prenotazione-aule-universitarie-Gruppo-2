@@ -19,6 +19,7 @@ import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -37,18 +38,21 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.SelectionMode;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.util.StringConverter;
+import java.util.function.Supplier;
 
 /**
  * @brief Controller della vista dedicata alla gestione delle prenotazioni.
@@ -127,12 +131,24 @@ public class PrenotazioneController {
         prenotazioni = FXCollections.observableArrayList();
         prenotazioniTable.setItems(prenotazioni);
         prenotazioniTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        configuraFormatoData(dataPicker, dateFormatter, LocalDate::now);
+        configuraFormatoData(dataFineRicorrenzaPicker, dateFormatter,
+                () -> (dataPicker.getValue() != null) ? dataPicker.getValue() : LocalDate.now());
+
 
         aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula() != null ? cellData.getValue().getAula().getNome() : ""));
         docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente() != null ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome(): ""));
         tipoCln.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         denominazioneCorsoCln.setCellValueFactory(new PropertyValueFactory<>("denominazioneCorso"));
         dataCln.setCellValueFactory(new PropertyValueFactory<>("data"));
+        dataCln.setCellFactory(column -> new TableCell<Prenotazione, LocalDate>() {
+            @Override
+            protected void updateItem(LocalDate item, boolean empty) {
+                super.updateItem(item, empty);
+                setText((empty || item == null) ? null : dateFormatter.format(item));
+            }
+        });
         oraInizioCln.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
         oraFineCln.setCellValueFactory(new PropertyValueFactory<>("oraFine"));
         tipoBox.setItems(FXCollections.observableArrayList(TipoAttivita.values()));
@@ -141,7 +157,13 @@ public class PrenotazioneController {
         forzaMaiuscolo(denominazioneField);
         forzaMaiuscolo(cercaField);
 
-        dataPicker.valueProperty().addListener((obs, oldVal, newVal) -> aggiornaDisponibilita());
+        dataPicker.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null && dataFineRicorrenzaPicker.getValue() != null
+                    && dataFineRicorrenzaPicker.getValue().isBefore(newVal)) {
+                dataFineRicorrenzaPicker.setValue(null);
+            }
+            aggiornaDisponibilita();
+        });
         oraInizioField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaDisponibilita());
         oraFineField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaDisponibilita());
 
@@ -166,14 +188,16 @@ public class PrenotazioneController {
         });
 
         BooleanBinding missingField = dataPicker.valueProperty().isNull()
-                .or(oraInizioField.textProperty().isEmpty())
-                .or(oraFineField.textProperty().isEmpty())
-                .or(aulaBox.valueProperty().isNull())
-                .or(docenteBox.valueProperty().isNull())
-                .or(tipoBox.valueProperty().isNull())
-                .or(denominazioneField.textProperty().isEmpty());
+            .or(oraInizioField.textProperty().isEmpty())
+            .or(oraFineField.textProperty().isEmpty())
+            .or(aulaBox.valueProperty().isNull())
+            .or(docenteBox.valueProperty().isNull())
+            .or(tipoBox.valueProperty().isNull())
+            .or(denominazioneField.textProperty().isEmpty())
+            .or(ricorrenteCheckBox.selectedProperty().and(dataFineRicorrenzaPicker.valueProperty().isNull()));
         salvaButton.disableProperty().bind(missingField);
 
+    
         aggiungiButton.setDisable(false);
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
@@ -201,6 +225,55 @@ public class PrenotazioneController {
         });
     }
 
+    /**
+     * @brief Configura il formato (dd/MM/yyyy) e la data minima selezionabile per un DatePicker.
+     *
+     * Imposta il testo segnaposto, un convertitore personalizzato per la formattazione
+     * e il parsing sicuro delle date, e disabilita i giorni precedenti alla data minima fornita.
+     *
+     * @param[in] picker Il componente DatePicker da configurare.
+     * @param[in] formatter Il formattatore DateTimeFormatter da applicare.
+     * @param[in] minDateSupplier Fornitore della data minima selezionabile.
+     */
+    private void configuraFormatoData(DatePicker picker, DateTimeFormatter formatter, Supplier<LocalDate> minDateSupplier) {
+        picker.setPromptText("gg/mm/aaaa");
+
+        picker.setDayCellFactory(dp -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate item, boolean empty) {
+                super.updateItem(item, empty);
+                LocalDate minDate = minDateSupplier.get();
+                if (item != null && item.isBefore(minDate)) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #eeeeee; -fx-text-fill: #999999;");
+                }
+            }
+        });
+
+        picker.setConverter(new StringConverter<LocalDate>() {
+            @Override
+            public String toString(LocalDate date) {
+                return (date != null) ? formatter.format(date) : "";
+            }
+
+            @Override
+            public LocalDate fromString(String string) {
+                if (string != null && !string.trim().isEmpty()) {
+                    try {
+                        LocalDate parsed = LocalDate.parse(string.trim(), formatter);
+                        if (parsed.isBefore(minDateSupplier.get())) {
+                            return null;
+                        }
+                        return parsed;
+                    } catch (DateTimeParseException e) {
+                        return null;
+                    }
+                }
+                return null;
+            }
+        });
+    }
+    
     /**
      * @brief Carica tutte le aule e tutti i docenti disponibili nei rispettivi menu a tendina.
      */
@@ -286,7 +359,6 @@ public class PrenotazioneController {
                 docenteBox.setValue(null);
             }
         } catch (DateTimeParseException ex) {
-            // Attende il completamento della digitazione dell'orario nel formato HH:mm
         }
     }
 
