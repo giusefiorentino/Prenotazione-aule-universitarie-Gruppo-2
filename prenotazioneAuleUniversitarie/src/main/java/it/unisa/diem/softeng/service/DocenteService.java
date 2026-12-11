@@ -88,6 +88,9 @@ public class DocenteService {
         if (nome == null || nome.trim().isEmpty() || cognome == null || cognome.trim().isEmpty()) {
             return false;
         }
+        if(!nome.matches("[\\p{L} ]+") || !cognome.matches("[\\p{L} ]+")){
+            return false;
+        }
         return true;
     }
 
@@ -146,19 +149,21 @@ public class DocenteService {
     }
 
     /**
-     * @brief Aggiorna i dati di un docente già esistente mantenendo invariata la sua email.
+     * @brief Aggiorna i dati anagrafici e rigenera l'email istituzionale di un docente esistente.
      *
      * @pre docente != null
      * @post Se i dati sono validi e non creano duplicati con altri docenti, il docente viene aggiornato
-     *       in memoria e persistito tramite docenteDAO; in caso di eccezione, lo stato rimane invariato.
+     *       in memoria (sostituendo la vecchia chiave nella mappa) e persistito tramite docenteDAO;
+     *       in caso di eccezione, lo stato rimane invariato.
      *
      * @param[in] nome Nuovo nome da assegnare al docente.
      * @param[in] cognome Nuovo cognome da assegnare al docente.
      * @param[in] docente Oggetto Docente selezionato da modificare.
+     * @return Il nuovo oggetto Docente aggiornato (con la nuova email istituzionale).
      * @throws ValidazioneException Se il docente non esiste o se i nuovi dati inseriti non sono validi.
      * @throws DatoDuplicatoException Se esiste già un altro docente con lo stesso nome e cognome.
      */
-    public void modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException, DatoDuplicatoException {
+    public Docente modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException, DatoDuplicatoException {
         if (docente == null || !docenti.containsKey(docente.getEmail())) {
             throw new ValidazioneException("Docente da modificare non trovato.");
         }
@@ -171,9 +176,15 @@ public class DocenteService {
             throw new DatoDuplicatoException("Docente già esistente.");
         }
 
-        Docente docenteAggiornato = new Docente(docente.getEmail(), nome.trim().toUpperCase(), cognome.trim().toUpperCase());
-        docenteDAO.aggiorna(docenteAggiornato);
-        docenti.put(docente.getEmail(), docenteAggiornato);
+        String vecchiaEmail = docente.getEmail();
+        String nuovaEmail = generaEmail(nome, cognome);
+        Docente docenteAggiornato = new Docente(nuovaEmail, nome.trim().toUpperCase(), cognome.trim().toUpperCase());
+
+        docenteDAO.aggiornaConEmail(vecchiaEmail, docenteAggiornato);
+        docenti.remove(vecchiaEmail);
+        docenti.put(nuovaEmail, docenteAggiornato);
+
+        return docenteAggiornato;
     }
 
     /**

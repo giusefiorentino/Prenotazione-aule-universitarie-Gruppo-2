@@ -57,6 +57,11 @@
 
                         <VBox alignment="TOP_CENTER" spacing="14.0">
                             <children>
+                                <Button fx:id="selezionaTuttiButton" onAction="#handleSelezionaTutti" styleClass="btn-cerchio-grande" text="☑">
+                                    <tooltip>
+                                        <Tooltip text="Seleziona tutti" />
+                                    </tooltip>
+                                </Button>
                                 <Button fx:id="modificaButton" onAction="#handleModificaDocente" styleClass="btn-cerchio-grande" text="✎">
                                     <tooltip>
                                         <Tooltip text="Modifica" />

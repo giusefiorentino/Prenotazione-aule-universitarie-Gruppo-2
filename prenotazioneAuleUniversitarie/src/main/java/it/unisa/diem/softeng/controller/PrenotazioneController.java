@@ -78,6 +78,7 @@ public class PrenotazioneController {
     @FXML private TextField denominazioneField; /**< Campo di testo per l'inserimento della denominazione del corso o attività. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle prenotazioni. */
 
+    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le prenotazioni presenti nella tabella*/
     @FXML private Button rimuoviButton; /**< Pulsante per eliminare la prenotazione selezionata (singola o serie). */
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica della prenotazione selezionata. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di una nuova prenotazione. */
@@ -125,31 +126,18 @@ public class PrenotazioneController {
     public void initialize() {
         prenotazioni = FXCollections.observableArrayList();
         prenotazioniTable.setItems(prenotazioni);
-        prenotazioniTable.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+        prenotazioniTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
-        aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(
-                cellData.getValue().getAula() != null ? cellData.getValue().getAula().getNome() : ""));
-        docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(
-                cellData.getValue().getDocente() != null
-                        ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome()
-                        : ""));
+        aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula() != null ? cellData.getValue().getAula().getNome() : ""));
+        docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente() != null ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome(): ""));
         tipoCln.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         denominazioneCorsoCln.setCellValueFactory(new PropertyValueFactory<>("denominazioneCorso"));
         dataCln.setCellValueFactory(new PropertyValueFactory<>("data"));
         oraInizioCln.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
         oraFineCln.setCellValueFactory(new PropertyValueFactory<>("oraFine"));
-
         tipoBox.setItems(FXCollections.observableArrayList(TipoAttivita.values()));
         dataFineRicorrenzaPicker.setDisable(true);
 
-        Tooltip.install(indietroButton, new Tooltip("Indietro"));
-        Tooltip.install(modificaButton, new Tooltip("Modifica"));
-        Tooltip.install(rimuoviButton, new Tooltip("Elimina"));
-        Tooltip.install(aggiungiButton, new Tooltip("Aggiungi"));
-        Tooltip.install(salvaButton, new Tooltip("Conferma"));
-        Tooltip.install(svuotaButton, new Tooltip("Svuota"));
-        Tooltip.install(annullaButton, new Tooltip("Annulla"));
-        
         forzaMaiuscolo(denominazioneField);
         forzaMaiuscolo(cercaField);
 
@@ -164,10 +152,12 @@ public class PrenotazioneController {
                     return;
                 }
                 if (event.getClickCount() == 2) {
-                    prenotazioniTable.getSelectionModel().select(row.getIndex());
+                    prenotazioniTable.getSelectionModel().clearAndSelect(row.getIndex());
                     handleModificaPrenotazione(null);
                     event.consume();
-                } else if (event.getClickCount() == 1 && row.isSelected()) {
+                } else if (event.getClickCount() == 1 && row.isSelected()
+                        && !event.isControlDown() && !event.isShiftDown()
+                        && prenotazioniTable.getSelectionModel().getSelectedItems().size() == 1) {
                     prenotazioniTable.getSelectionModel().clearSelection();
                     event.consume();
                 }
@@ -188,20 +178,24 @@ public class PrenotazioneController {
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        prenotazioniTable.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaSelezione, nuovaSelezione) -> {
-            boolean selezionato = (nuovaSelezione != null);
-            modificaButton.setDisable(!selezionato);
-            rimuoviButton.setDisable(!selezionato);
+        prenotazioniTable.getSelectionModel().getSelectedItems().addListener((javafx.collections.ListChangeListener<Prenotazione>) change -> {
+            int count = prenotazioniTable.getSelectionModel().getSelectedItems().size();
+            modificaButton.setDisable(count != 1);
+            rimuoviButton.setDisable(count == 0);
 
-            if (selezionato) {
+            if (count == 1) {
                 if (!modificaButton.getStyleClass().contains("btn-modifica-attivo")) {
                     modificaButton.getStyleClass().add("btn-modifica-attivo");
                 }
+            } else {
+                modificaButton.getStyleClass().remove("btn-modifica-attivo");
+            }
+
+            if (count >= 1) {
                 if (!rimuoviButton.getStyleClass().contains("btn-elimina-attivo")) {
                     rimuoviButton.getStyleClass().add("btn-elimina-attivo");
                 }
             } else {
-                modificaButton.getStyleClass().remove("btn-modifica-attivo");
                 rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
             }
         });
@@ -478,47 +472,58 @@ public class PrenotazioneController {
     }
 
     /**
-     * @brief Gestisce l'eliminazione della prenotazione selezionata, chiedendo se rimuovere la singola occorrenza o l'intera serie se ricorrente.
+     * @brief Gestisce l'eliminazione delle prenotazioni selezionate. In caso di selezione di singola prenotazione chiede se rimuovere la singola occorrenza o l'intera serie se ricorrente.
      *
      * @param[in] event Evento generato dalla pressione del pulsante di rimozione.
      */
     @FXML
     private void handleEliminaPrenotazione(ActionEvent event) {
-        Prenotazione p = prenotazioniTable.getSelectionModel().getSelectedItem();
+        List<Prenotazione> selezionate = new ArrayList<>(prenotazioniTable.getSelectionModel().getSelectedItems());
 
-        if (p == null) {
-            mostraErrore("Nessuna selezione", "Seleziona una prenotazione dalla tabella da eliminare.");
+        if (selezionate.isEmpty()) {
+            mostraErrore("Nessuna selezione", "Seleziona almeno una prenotazione dalla tabella da eliminare.");
             return;
         }
 
         try {
-            if (p.isRicorrente() && p.getIdPrenotazioneRicorrente() != null) {
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Conferma eliminazione prenotazione ricorrente");
-                alert.setHeaderText(null);
-                alert.setContentText("La prenotazione fa parte di una serie ricorrente. Vuoi eliminare solo questa occorrenza o l'intera serie?");
+            if (selezionate.size() == 1) {
+                Prenotazione p = selezionate.get(0);
+                if (p.isRicorrente() && p.getIdPrenotazioneRicorrente() != null) {
+                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                    alert.setTitle("Conferma eliminazione prenotazione ricorrente");
+                    alert.setHeaderText(null);
+                    alert.setContentText("La prenotazione fa parte di una serie ricorrente. Vuoi eliminare solo questa occorrenza o l'intera serie?");
 
-                ButtonType btnSingola = new ButtonType("Solo questa");
-                ButtonType btnSerie = new ButtonType("Intera serie");
-                ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
-                alert.getButtonTypes().setAll(btnSingola, btnSerie, btnAnnulla);
+                    ButtonType btnSingola = new ButtonType("Solo questa");
+                    ButtonType btnSerie = new ButtonType("Intera serie");
+                    ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
+                    alert.getButtonTypes().setAll(btnSingola, btnSerie, btnAnnulla);
 
-                Optional<ButtonType> scelta = alert.showAndWait();
-                if (!scelta.isPresent() || scelta.get() == btnAnnulla) {
-                    return;
-                }
+                    Optional<ButtonType> scelta = alert.showAndWait();
+                    if (!scelta.isPresent() || scelta.get() == btnAnnulla) {
+                        return;
+                    }
 
-                if (scelta.get() == btnSerie) {
-                    prenotazioneService.eliminaPrenotazioniRicorrenti(p.getIdPrenotazioneRicorrente());
+                    if (scelta.get() == btnSerie) {
+                        prenotazioneService.eliminaPrenotazioniRicorrenti(p.getIdPrenotazioneRicorrente());
+                    } else {
+                        prenotazioneService.eliminaPrenotazione(p);
+                    }
                 } else {
+                    if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare la prenotazione "
+                            + p.getDenominazioneCorso() + "?")) {
+                        return;
+                    }
                     prenotazioneService.eliminaPrenotazione(p);
                 }
             } else {
-                if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare la prenotazione "
-                        + p.getDenominazioneCorso() + "?")) {
+                if (!confermaEliminazione("Conferma eliminazione multipla",
+                        "Vuoi davvero eliminare le " + selezionate.size() + " prenotazioni selezionate?")) {
                     return;
                 }
-                prenotazioneService.eliminaPrenotazione(p);
+                for (Prenotazione p : selezionate) {
+                    prenotazioneService.eliminaPrenotazione(p);
+                }
             }
 
             aggiornaTabella();
@@ -559,6 +564,23 @@ public class PrenotazioneController {
             }
         }
         prenotazioni.setAll(filtrate);
+    }
+    
+    /**
+     * @brief Seleziona tutti gli elementi presenti nella tabella
+     * 
+     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi
+     */
+    @FXML
+    private void handleSelezionaTutti(ActionEvent event) {
+        if (prenotazioni.isEmpty()) {
+            return;
+        }
+        if (prenotazioniTable.getSelectionModel().getSelectedItems().size() == prenotazioni.size()) {
+            prenotazioniTable.getSelectionModel().clearSelection();
+        } else {
+            prenotazioniTable.getSelectionModel().selectAll();
+        }
     }
 
     /**

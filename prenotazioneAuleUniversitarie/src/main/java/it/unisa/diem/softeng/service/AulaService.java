@@ -153,32 +153,28 @@ public class AulaService {
      * @param[in] piano Nuovo piano dell'aula.
      * @param[in] capienza Nuova capienza dell'aula.
      * @param[in] aula Oggetto Aula selezionato da modificare.
+     * @return Il nuovo oggetto Aula aggiornato.
      * @throws DatoDuplicatoException Se i nuovi dati coincidono con un'altra aula già presente.
      * @throws ValidazioneException Se i dati inseriti non sono validi o l'aula non esiste.
      */
-    public void modificaAula(String nome, String edificio, int piano, int capienza, Aula aula) throws DatoDuplicatoException, ValidazioneException {
-        
+    public Aula modificaAula(String nome, String edificio, int piano, int capienza, Aula aula) throws DatoDuplicatoException, ValidazioneException {
         if (aula == null || !aule.containsKey(aula.getId())) {
-        
             throw new ValidazioneException("Aula da modificare non trovata.");
-        
         }
-        
+
         if (!controlloAttributi(nome, edificio, capienza)) {
-        
             throw new ValidazioneException("Dati inseriti non validi: verificare nome, edificio e capienza.");
-        
         }
-        
+
         if (esisteDuplicato(nome, edificio, piano, aula.getId())) {
-        
             throw new DatoDuplicatoException("Aula già esistente nello stesso edificio e piano.");
-        
         }
 
         Aula aulaAggiornata = new Aula(aula.getId(), nome.trim().toUpperCase(), edificio.trim().toUpperCase(), piano, capienza);
         aulaDAO.aggiorna(aulaAggiornata);
         aule.put(aula.getId(), aulaAggiornata);
+
+        return aulaAggiornata;
     }
 
     /**
@@ -216,10 +212,7 @@ public class AulaService {
 
     for (Aula a : aule.values()) {
         if (a.getCapienza() >= capienzaMinima) {
-            boolean matchTesto = filtro.isEmpty()
-                    || a.getId().toLowerCase().contains(filtro)
-                    || a.getNome().toLowerCase().contains(filtro)
-                    || a.getEdificio().toLowerCase().contains(filtro);
+            boolean matchTesto = filtro.isEmpty() || a.getNome().toLowerCase().contains(filtro) || a.getEdificio().toLowerCase().contains(filtro);
 
             if (matchTesto) {
                 risultati.add(a);
