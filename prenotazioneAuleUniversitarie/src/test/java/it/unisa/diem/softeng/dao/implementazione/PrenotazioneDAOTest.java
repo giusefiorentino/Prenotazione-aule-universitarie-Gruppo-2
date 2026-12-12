@@ -31,8 +31,8 @@ public class PrenotazioneDAOTest {
         dbManager.inizializzaArchiviazione();
 
         AulaDAO aulaDAO = new AulaDAO(dbManager);
-        DocenteDAO docenteDAO = new DocenteDAO(path);
-        prenotazioneDAO = new PrenotazioneDAO(path);
+        DocenteDAO docenteDAO = new DocenteDAO(dbManager);
+        prenotazioneDAO = new PrenotazioneDAO(dbManager);
 
         aula1 = new Aula("AULA-0001", "AULA P1", "EDIFICIO F", 1, 100);
         aula2 = new Aula("AULA-0002", "AULA P2", "EDIFICIO F", 1, 80);
@@ -53,7 +53,6 @@ public class PrenotazioneDAOTest {
     @Test
     public void testCostruttoreNonValido() {
         assertThrows(IllegalArgumentException.class, () -> new PrenotazioneDAO(null));
-        assertThrows(IllegalArgumentException.class, () -> new PrenotazioneDAO("  "));
     }
 
     @Test

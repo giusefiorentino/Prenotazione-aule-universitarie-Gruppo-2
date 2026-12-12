@@ -10,6 +10,7 @@
 */
 package it.unisa.diem.softeng.dao.implementazione;
 
+import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.dao.PrenotazioneDAOInterface;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
@@ -34,22 +35,22 @@ import java.util.Map;
  * @see PrenotazioneDAOInterface
 */
 public class PrenotazioneDAO implements PrenotazioneDAOInterface {
-    private final String dbPath; /**< Percorso in cui viene salvato il file. */
+    private final DatabaseManager dbManager; /**< Gestore della connessione al database SQLite. */
 
     /**
-     * @brief Costruttore della classe PrenotazioneDAO, serve ad istanziare un nuovo oggetto della classe PrenotazioneDAO.
-     * 
-     * @pre url != null && !url.trim().isEmpty()
-     * @post Viene creata una nuova istanza valida di PrenotazioneDAO con dbPath impostato all'URL JDBC SQLite normalizzato.
-     * 
-     * @param[in] url Percorso del file o URL JDBC del database SQLite (non può essere nullo o vuoto).
-     * @throws IllegalArgumentException Se il percorso del database è nullo o vuoto.
+     * @brief Costruttore della classe PrenotazioneDAO.
+     *
+     * @pre dbManager != null
+     * @post Viene creata una nuova istanza valida di PrenotazioneDAO collegata al DatabaseManager passato come parametro.
+     *
+     * @param[in] dbManager Oggetto responsabile della gestione della connessione al database SQLite.
+     * @throws IllegalArgumentException Se dbManager è nullo.
      */
-    public PrenotazioneDAO(String url) {
-        if (url == null || url.trim().isEmpty())
-            throw new IllegalArgumentException("Il percorso del database non può essere nullo o vuoto");
-        
-        this.dbPath = url.startsWith("jdbc:sqlite:") ? url : "jdbc:sqlite:" + url;
+    public PrenotazioneDAO(DatabaseManager dbManager) {
+        if (dbManager == null) {
+            throw new IllegalArgumentException("Il DatabaseManager non può essere null");
+        }
+        this.dbManager = dbManager;
     }
 
     /**
@@ -70,8 +71,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                      "data, ora_inizio, ora_fine, ricorrente, id_prenotazione_ricorrente, data_termine_ricorrente) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(dbPath);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, prenotazione.getId());
             pstmt.setString(2, prenotazione.getAula().getId());
@@ -112,9 +112,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                      "JOIN aule a ON p.id_aula = a.id_aula " +
                      "JOIN docenti d ON p.email_docente = d.email";
 
-        try (Connection conn = DriverManager.getConnection(dbPath);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = dbManager.getConnection();Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 String id = rs.getString("id");
@@ -176,8 +174,8 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                      "ricorrente = ?, id_prenotazione_ricorrente = ?, data_termine_ricorrente = ? "+
                 "WHERE id = ?";
         
-        try (Connection conn = DriverManager.getConnection(dbPath);
-            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            
             pstmt.setString(1, prenotazione.getAula().getId());
             pstmt.setString(2, prenotazione.getDocente().getEmail());
             pstmt.setString(3, prenotazione.getTipo().name());
@@ -187,12 +185,10 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
             pstmt.setString(7, prenotazione.getOraFine().toString());
             pstmt.setInt(8, prenotazione.isRicorrente() ? 1 : 0);
             pstmt.setString(9, prenotazione.getIdPrenotazioneRicorrente());
-            pstmt.setString(10, prenotazione.getDataTerminePrenotazioneRicorrente() != null
-            ? prenotazione.getDataTerminePrenotazioneRicorrente().toString()
-            : null);
+            pstmt.setString(10, prenotazione.getDataTerminePrenotazioneRicorrente() != null? prenotazione.getDataTerminePrenotazioneRicorrente().toString(): null);
             
-                pstmt.setString(11, prenotazione.getId());
-                pstmt.executeUpdate();
+            pstmt.setString(11, prenotazione.getId());
+            pstmt.executeUpdate();
                 
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'aggiornamento della prenotazione sul database: " + e.getMessage(), e);
@@ -215,8 +211,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
         }
         String sql = "DELETE FROM prenotazioni WHERE id = ?";
         
-        try (Connection conn = DriverManager.getConnection(dbPath);
-        PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setString(1, id);
             pstmt.executeUpdate();
@@ -235,8 +230,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     public void eliminaTutti() {
         String sql = "DELETE FROM prenotazioni";
         
-        try (Connection conn = DriverManager.getConnection(dbPath);
-        Statement stmt = conn.createStatement()) {
+        try (Connection conn = dbManager.getConnection(); Statement stmt = conn.createStatement()) {
             
             stmt.executeUpdate(sql);
             

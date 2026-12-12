@@ -61,8 +61,7 @@ public class AulaDAO implements AulaDAOInterface {
 
         String sql = "INSERT INTO aule (id_aula, nome, edificio, piano, capienza) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, aula.getId());
             pstmt.setString(2, aula.getNome().toUpperCase());
@@ -92,8 +91,7 @@ public class AulaDAO implements AulaDAOInterface {
 
         String sql = "UPDATE aule SET nome = ?, edificio = ?, piano = ?, capienza = ? WHERE id_aula = ?";
 
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, aula.getNome().toUpperCase());
             pstmt.setString(2, aula.getEdificio().toUpperCase());
@@ -164,9 +162,7 @@ public class AulaDAO implements AulaDAOInterface {
         Map<String, Aula> auleMap = new HashMap<>();
         String sql = "SELECT id_aula, nome, edificio, piano, capienza FROM aule";
 
-        try (Connection conn = dbManager.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = dbManager.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 String id = rs.getString("id_aula");

@@ -36,8 +36,8 @@ public class PrenotazioneServiceTest {
         dbManager.inizializzaArchiviazione();
 
         AulaDAO aulaDAO = new AulaDAO(dbManager);
-        DocenteDAO docenteDAO = new DocenteDAO(path);
-        PrenotazioneDAO prenotazioneDAO = new PrenotazioneDAO(path);
+        DocenteDAO docenteDAO = new DocenteDAO(dbManager);
+        PrenotazioneDAO prenotazioneDAO = new PrenotazioneDAO(dbManager);
 
         aula1 = new Aula("AULA-0001", "AULA P1", "EDIFICIO F", 1, 100);
         aula2 = new Aula("AULA-0002", "AULA P2", "EDIFICIO F", 1, 80);

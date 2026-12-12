@@ -207,8 +207,8 @@ public class MainController {
             dbManager.inizializzaArchiviazione();
 
             AulaService nuovoAulaService = new AulaService(new AulaDAO(dbManager));
-            DocenteService nuovoDocenteService = new DocenteService(new DocenteDAO(dbPath));
-            PrenotazioneService nuovoPrenotazioneService = new PrenotazioneService(new PrenotazioneDAO(dbPath));
+            DocenteService nuovoDocenteService = new DocenteService(new DocenteDAO(dbManager));
+            PrenotazioneService nuovoPrenotazioneService = new PrenotazioneService(new PrenotazioneDAO(dbManager));
 
             setServices(nuovoAulaService, nuovoDocenteService, nuovoPrenotazioneService);
             this.percorsoDbCorrente = dbPath;

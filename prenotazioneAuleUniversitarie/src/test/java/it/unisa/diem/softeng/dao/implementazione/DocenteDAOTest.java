@@ -19,9 +19,9 @@ public class DocenteDAOTest {
     public void setUp() throws IOException {
         tempDbFile = File.createTempFile("test_docente_dao_", ".db");
         String path = tempDbFile.getAbsolutePath();
-        DatabaseManager dbManager = new DatabaseManager(path);
+        DatabaseManager dbManager = new DatabaseManager(tempDbFile.getAbsolutePath());
         dbManager.inizializzaArchiviazione();
-        docenteDAO = new DocenteDAO(path);
+        docenteDAO = new DocenteDAO(dbManager);
     }
 
     @AfterEach
@@ -34,7 +34,6 @@ public class DocenteDAOTest {
     @Test
     public void testCostruttoreNonValido() {
         assertThrows(IllegalArgumentException.class, () -> new DocenteDAO(null));
-        assertThrows(IllegalArgumentException.class, () -> new DocenteDAO("   "));
     }
 
     @Test

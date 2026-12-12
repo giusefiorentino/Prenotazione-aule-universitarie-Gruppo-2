@@ -22,15 +22,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PrestazioniSistemaTest {
 
-    // Metti true solo se vuoi lasciare prenotazioni.db pieno con 150.000 record per avviare l'app grafica;
-    // lascia false per i normali test JUnit automatici (che usano un DB temporaneo pulito).
-    private static final boolean POPOLA_DB_APP = Boolean.getBoolean("popolaAppDb");
+    private static final boolean POPOLA_DB_APP = Boolean.getBoolean("popolaAppDb"); 
 
-    private File tempDbFile;
-    private String path;
-    private AulaDAO aulaDAO;
-    private DocenteDAO docenteDAO;
+    private File tempDbFile; 
+    private String path; 
+    private DatabaseManager dbManager; 
+    private AulaDAO aulaDAO; 
+    private DocenteDAO docenteDAO; 
 
+    /**
+     * @brief Prepara l'ambiente di test inizializzando il database e i DAO necessari.
+     *
+     * @throws IOException Se si verifica un errore nella creazione del file temporaneo.
+     */
     @BeforeEach
     public void setUp() throws IOException {
         if (POPOLA_DB_APP) {
@@ -40,10 +44,9 @@ public class PrestazioniSistemaTest {
             path = tempDbFile.getAbsolutePath();
         }
 
-        DatabaseManager dbManager = new DatabaseManager(path);
+        dbManager = new DatabaseManager(path);
         dbManager.inizializzaArchiviazione();
 
-        // Pulisce eventuali dati precedenti se si sta rigenerando prenotazioni.db
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + path);
              Statement stmt = conn.createStatement()) {
             stmt.executeUpdate("DELETE FROM prenotazioni");
@@ -54,7 +57,7 @@ public class PrestazioniSistemaTest {
         }
 
         aulaDAO = new AulaDAO(dbManager);
-        docenteDAO = new DocenteDAO(path);
+        docenteDAO = new DocenteDAO(dbManager);
     }
 
     @AfterEach
@@ -109,7 +112,7 @@ public class PrestazioniSistemaTest {
         }
 
         long t0 = System.nanoTime();
-        PrenotazioneService prenService = new PrenotazioneService(new PrenotazioneDAO(path));
+        PrenotazioneService prenService = new PrenotazioneService(new PrenotazioneDAO(dbManager));
         long tCaricamentoMs = (System.nanoTime() - t0) / 1_000_000L;
 
         int caricate = prenService.getTuttePrenotazioni().size();

@@ -23,7 +23,7 @@ public class DocenteServiceTest {
         String path = tempDbFile.getAbsolutePath();
         DatabaseManager dbManager = new DatabaseManager(path);
         dbManager.inizializzaArchiviazione();
-        DocenteDAO docenteDAO = new DocenteDAO(path);
+        DocenteDAO docenteDAO = new DocenteDAO(dbManager);
         docenteService = new DocenteService(docenteDAO);
     }
 

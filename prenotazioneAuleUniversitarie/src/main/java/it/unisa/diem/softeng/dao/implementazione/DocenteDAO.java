@@ -10,6 +10,7 @@
 */
 package it.unisa.diem.softeng.dao.implementazione;
 
+import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.dao.DocenteDAOInterface;
 import it.unisa.diem.softeng.model.Docente;
 import java.sql.Connection;
@@ -29,22 +30,22 @@ import java.util.Map;
  * @see DocenteDAOInterface
 */
 public class DocenteDAO implements DocenteDAOInterface{
-    private final String dbPath; /**< Percorso in cui viene salvato il file. */
+    private final DatabaseManager dbManager; /**< Gestore della connessione al database SQLite. */
 
     /**
-     * @brief Costruttore della classe DocenteDAO, serve ad istanziare un nuovo oggetto della classe DocenteDAO.
-     * 
-     * @pre url != null && !url.trim().isEmpty()
-     * @post Viene creata una nuova istanza valida di DocenteDAO con dbPath impostato all'URL JDBC SQLite normalizzato.
-     * 
-     * @param[in] url Percorso del file o URL JDBC del database SQLite (non può essere nullo o vuoto).
-     * @throws IllegalArgumentException Se il percorso del database è nullo o vuoto.
+     * @brief Costruttore della classe DocenteDAO.
+     *
+     * @pre dbManager != null
+     * @post Viene creata una nuova istanza valida di DocenteDAO collegata al DatabaseManager passato come parametro.
+     *
+     * @param[in] dbManager Oggetto responsabile della gestione della connessione al database SQLite.
+     * @throws IllegalArgumentException Se dbManager è nullo.
      */
-    public DocenteDAO(String url) {
-        if (url == null || url.trim().isEmpty())
-            throw new IllegalArgumentException("Il percorso del database non può essere nullo o vuoto");
-        
-        this.dbPath = url.startsWith("jdbc:sqlite:") ? url : "jdbc:sqlite:" + url;
+    public DocenteDAO(DatabaseManager dbManager) {
+        if (dbManager == null) {
+            throw new IllegalArgumentException("Il DatabaseManager non può essere null");
+        }
+        this.dbManager = dbManager;
     }
 
     /**
@@ -64,8 +65,7 @@ public class DocenteDAO implements DocenteDAOInterface{
         
         String sql="INSERT INTO docenti (email,nome,cognome) VALUES (?, ?, ?)";
         
-        try(Connection conn=DriverManager.getConnection(dbPath);
-                PreparedStatement pstmt=conn.prepareStatement(sql)){
+        try(Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)){
             
             pstmt.setString(1, docente.getEmail());
             pstmt.setString(2, docente.getNome().toUpperCase());
@@ -90,9 +90,7 @@ public class DocenteDAO implements DocenteDAOInterface{
         Map<String,Docente> docentiMap=new HashMap<>();
         String sql="SELECT email, nome, cognome FROM docenti";
         
-        try(Connection conn=DriverManager.getConnection(dbPath);
-            Statement stmt=conn.createStatement();
-            ResultSet rs=stmt.executeQuery(sql)){
+        try(Connection conn = dbManager.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)){
         
             while(rs.next()){
                 String email=rs.getString("email");
@@ -125,8 +123,7 @@ public class DocenteDAO implements DocenteDAOInterface{
         
         String sql="UPDATE docenti SET nome = ?, cognome = ? WHERE email = ?";
     
-        try(Connection conn=DriverManager.getConnection(dbPath);
-                PreparedStatement pstmt=conn.prepareStatement(sql)){
+        try(Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)){
             
             pstmt.setString(1, docente.getNome().toUpperCase());
             pstmt.setString(2, docente.getCognome().toUpperCase());
@@ -157,7 +154,7 @@ public class DocenteDAO implements DocenteDAOInterface{
 
         String sql = "UPDATE docenti SET email = ?, nome = ?, cognome = ? WHERE email = ?";
 
-        try (Connection conn = DriverManager.getConnection(dbPath);
+        try (Connection conn = dbManager.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, docenteAggiornato.getEmail());
@@ -188,7 +185,7 @@ public class DocenteDAO implements DocenteDAOInterface{
 
         String sql = "DELETE FROM docenti WHERE email = ?";
 
-        try (Connection conn = DriverManager.getConnection(dbPath);
+        try (Connection conn = dbManager.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, email);
@@ -207,7 +204,7 @@ public class DocenteDAO implements DocenteDAOInterface{
     public void eliminaTutti() {
         String sql="DELETE FROM docenti";
         
-        try(Connection conn=DriverManager.getConnection(dbPath);
+        try(Connection conn=dbManager.getConnection();
                 Statement stmt=conn.createStatement()){
             
             stmt.executeUpdate(sql);

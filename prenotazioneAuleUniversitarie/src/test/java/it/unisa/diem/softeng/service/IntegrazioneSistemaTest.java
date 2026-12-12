@@ -40,8 +40,8 @@ public class IntegrazioneSistemaTest {
     public void testFlussoEndToEndEPersistenzaRiavvio() throws Exception {
         DatabaseManager db1 = new DatabaseManager(dbPath);
         AulaService aulaService1 = new AulaService(new AulaDAO(db1));
-        DocenteService docenteService1 = new DocenteService(new DocenteDAO(dbPath));
-        PrenotazioneService prenService1 = new PrenotazioneService(new PrenotazioneDAO(dbPath));
+        DocenteService docenteService1 = new DocenteService(new DocenteDAO(db1));
+        PrenotazioneService prenService1 = new PrenotazioneService(new PrenotazioneDAO(db1));
 
         aulaService1.aggiungiAula("Aula P1", "Edificio F", 1, 120);
         docenteService1.aggiungiDocente("Mario", "Rossi");
@@ -57,8 +57,8 @@ public class IntegrazioneSistemaTest {
         // Simula chiusura e riapertura dell'applicazione ricaricando i Service dal file SQLite
         DatabaseManager db2 = new DatabaseManager(dbPath);
         AulaService aulaService2 = new AulaService(new AulaDAO(db2));
-        DocenteService docenteService2 = new DocenteService(new DocenteDAO(dbPath));
-        PrenotazioneService prenService2 = new PrenotazioneService(new PrenotazioneDAO(dbPath));
+        DocenteService docenteService2 = new DocenteService(new DocenteDAO(db2));
+        PrenotazioneService prenService2 = new PrenotazioneService(new PrenotazioneDAO(db2));
 
         assertEquals(1, aulaService2.getTutteAule().size());
         assertEquals(1, docenteService2.getTuttiDocenti().size());
@@ -70,7 +70,7 @@ public class IntegrazioneSistemaTest {
         prenService2.cancellaPrenotazioniPerAula(aula.getId());
         aulaService2.eliminaAula(aula);
 
-        PrenotazioneService prenService3 = new PrenotazioneService(new PrenotazioneDAO(dbPath));
+        PrenotazioneService prenService3 = new PrenotazioneService(new PrenotazioneDAO(db2));
         assertTrue(prenService3.getTuttePrenotazioni().isEmpty());
     }
 }
