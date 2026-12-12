@@ -1,0 +1,26 @@
+/**
+ * @file Launcher.java
+ * @brief Definizione della classe Launcher.
+ *
+ * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
+ *
+ * @author Gruppo2
+ */
+package it.unisa.diem.softeng.main;
+
+/**
+ * @brief Classe launcher che permette, quando chiamata, permette l'avvio dell'applicazione.
+ *
+ * Chiama la classe MainApp.
+ */
+public class Launcher {
+    
+    /**
+     * @brief Effettua la chiamata al metodo statico main di MainApp
+     * 
+     * @param[in] args Argomenti passati come parametri.
+     */
+    public static void main(String[] args) {
+        MainApp.main(args);
+    }
+}
