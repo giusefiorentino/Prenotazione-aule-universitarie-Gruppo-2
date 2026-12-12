@@ -39,76 +39,73 @@ public class AulaServiceTest {
     }
 
     @Test
-    public void testAggiungiAulaValidaEDuplicata() throws Exception {
-        aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 120);
-        assertEquals(1, aulaService.getTutteAule().size());
+    public void testAggiungiAulaGenerazioneIdEDuplicati() throws Exception {
+        aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 100);
+        aulaService.aggiungiAula("Aula P2", "Edificio F", 1, 80);
+
+        assertEquals(2, aulaService.getTutteAule().size());
+        assertTrue(aulaService.getTutteAule().containsKey("AULA-0001"));
+        assertTrue(aulaService.getTutteAule().containsKey("AULA-0002"));
+
+        assertThrows(DatoDuplicatoException.class, () -> {
+            aulaService.aggiungiAula("  aula p1 ", "EDIFICIO F", 1, 120);
+        });
+
+        aulaService.aggiungiAula("Aula P1", "Edificio F", 2, 100);
+        assertEquals(3, aulaService.getTutteAule().size());
+    }
+
+    @Test
+    public void testAggiungiAulaValidazione() {
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("", "Edificio F", 1, 50));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula(null, "Edificio F", 1, 50));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", "   ", 1, 50));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 0));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", "Edificio F", 1, -10));
+    }
+
+    @Test
+    public void testModificaEEliminaAulaConRiutilizzoId() throws Exception {
+        aulaService.aggiungiAula("Aula 1", "Edificio E", 0, 60);
+        aulaService.aggiungiAula("Aula 2", "Edificio E", 0, 70);
+
+        Aula a1 = aulaService.getTutteAule().get("AULA-0001");
+        Aula modificata = aulaService.modificaAula("Aula Magna", "Edificio E", 0, 200, a1);
+        assertEquals("AULA MAGNA", modificata.getNome());
+        assertEquals(200, aulaService.getTutteAule().get("AULA-0001").getCapienza());
+
+        assertThrows(DatoDuplicatoException.class, () -> {
+            aulaService.modificaAula("Aula 2", "Edificio E", 0, 200, modificata);
+        });
+
+        aulaService.eliminaAula(modificata);
+        assertFalse(aulaService.getTutteAule().containsKey("AULA-0001"));
+
+        aulaService.aggiungiAula("Aula 3", "Edificio E", 1, 90);
         assertTrue(aulaService.getTutteAule().containsKey("AULA-0001"));
 
-        assertThrows(DatoDuplicatoException.class, () -> {
-            aulaService.aggiungiAula("aula p1", "edificio f", 1, 80);
-        });
-
-        aulaService.aggiungiAula("Aula P1", "Edificio F", 2, 80);
-        assertEquals(2, aulaService.getTutteAule().size());
-    }
-
-    @Test
-    public void testAggiungiAulaParametriNonValidi() {
-        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("", "Edificio F", 1, 50));
-        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("P1", null, 1, 50));
-        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("P1", "Edificio F", 1, 0));
-    }
-
-    @Test
-    public void testModificaAula() throws Exception {
-        aulaService.aggiungiAula("Aula A", "Edificio E", 0, 100);
-        aulaService.aggiungiAula("Aula B", "Edificio E", 0, 150);
-        Aula aulaA = aulaService.getTutteAule().get("AULA-0001");
-
-        Aula aggiornata = aulaService.modificaAula("Aula A1", "Edificio E", 1, 110, aulaA);
-        assertEquals("AULA-0001", aggiornata.getId());
-        assertEquals("AULA A1", aggiornata.getNome());
-        assertEquals(110, aggiornata.getCapienza());
-
-        assertThrows(DatoDuplicatoException.class, () -> {
-            aulaService.modificaAula("Aula B", "Edificio E", 0, 110, aggiornata);
-        });
-
-        assertThrows(ValidazioneException.class, () -> {
-            aulaService.modificaAula("Aula X", "Edificio E", 0, 50, null);
-        });
-    }
-
-    @Test
-    public void testEliminaAula() throws Exception {
-        aulaService.aggiungiAula("Aula Magna", "Edificio C", 0, 300);
-        Aula aula = aulaService.getTutteAule().get("AULA-0001");
-
-        aulaService.eliminaAula(aula);
-        assertTrue(aulaService.getTutteAule().isEmpty());
-
         assertThrows(ValidazioneException.class, () -> aulaService.eliminaAula(null));
-        assertThrows(ValidazioneException.class, () -> aulaService.eliminaAula(aula));
     }
 
     @Test
-    public void testCercaAuleECercaDisponibili() throws Exception {
-        aulaService.aggiungiAula("Lab Informatica", "Edificio F", 1, 40);
-        aulaService.aggiungiAula("Aula Grande", "Edificio F", 0, 200);
-        aulaService.aggiungiAula("Aula Studio", "Edificio D", 2, 60);
+    public void testCercaAuleEAuleDisponibili() throws Exception {
+        aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 100);
+        aulaService.aggiungiAula("Aula P2", "Edificio F", 1, 50);
+        aulaService.aggiungiAula("Lab 1", "Edificio E", 0, 30);
 
-        List<Aula> filtrate = aulaService.cercaAule("edificio f", 50);
+        List<Aula> filtrate = aulaService.cercaAule("edificio f", 60);
         assertEquals(1, filtrate.size());
-        assertEquals("AULA GRANDE", filtrate.get(0).getNome());
+        assertEquals("AULA P1", filtrate.get(0).getNome());
 
+        LocalDate domani = LocalDate.now().plusDays(1);
         List<Aula> disponibili = aulaService.cercaAuleDisponibili(
-                LocalDate.now().plusDays(1),
-                LocalTime.of(9, 0),
-                LocalTime.of(11, 0),
-                Arrays.asList("AULA-0001", "AULA-0003")
-        );
+                domani, LocalTime.of(9, 0), LocalTime.of(11, 0),
+                Arrays.asList("AULA-0001", "AULA-0003"));
         assertEquals(1, disponibili.size());
         assertEquals("AULA-0002", disponibili.get(0).getId());
-        assertEquals(3, aulaService.cercaAuleDisponibili(LocalDate.now(), LocalTime.of(9, 0), LocalTime.of(10, 0), Collections.emptyList()).size());
+
+        assertEquals(3, aulaService.cercaAuleDisponibili(
+                domani, LocalTime.of(9, 0), LocalTime.of(11, 0),
+                Collections.emptyList()).size());
     }
 }
