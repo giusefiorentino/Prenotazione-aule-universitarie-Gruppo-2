@@ -30,10 +30,10 @@
     </dependencies>
 
     <build>
-        <!-- Copia i file .fxml dal package src/main/java/it/unisa/diem/softeng/view -->
+        <!-- Copia le risorse grafiche da src/main/resources/it/unisa/diem/softeng/view -->
         <resources>
             <resource>
-                <directory>src/main/java</directory>
+                <directory>src/main/resources</directory>
                 <includes>
                     <include>**/*.fxml</include>
                     <include>**/*.css</include>
