@@ -1,139 +1,114 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.softeng.service;
 
+import it.unisa.diem.softeng.dao.DatabaseManager;
+import it.unisa.diem.softeng.dao.implementazione.AulaDAO;
+import it.unisa.diem.softeng.exception.DatoDuplicatoException;
+import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- *
- * @author adri
- */
 public class AulaServiceTest {
-    
-    public AulaServiceTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
+
+    private File tempDbFile;
+    private AulaService aulaService;
+
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
+        tempDbFile = File.createTempFile("test_aula_service_", ".db");
+        DatabaseManager dbManager = new DatabaseManager(tempDbFile.getAbsolutePath());
+        dbManager.inizializzaArchiviazione();
+        AulaDAO aulaDAO = new AulaDAO(dbManager);
+        aulaService = new AulaService(aulaDAO);
     }
-    
+
     @AfterEach
     public void tearDown() {
+        if (tempDbFile != null && tempDbFile.exists()) {
+            tempDbFile.delete();
+        }
     }
 
-    /**
-     * Test of aggiungiAula method, of class AulaService.
-     */
     @Test
-    public void testAggiungiAula() throws Exception {
-        System.out.println("aggiungiAula");
-        String nome = "";
-        String edificio = "";
-        int piano = 0;
-        int capienza = 0;
-        AulaService instance = null;
-        instance.aggiungiAula(nome, edificio, piano, capienza);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testAggiungiAulaValidaEDuplicata() throws Exception {
+        aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 120);
+        assertEquals(1, aulaService.getTutteAule().size());
+        assertTrue(aulaService.getTutteAule().containsKey("AULA-0001"));
+
+        assertThrows(DatoDuplicatoException.class, () -> {
+            aulaService.aggiungiAula("aula p1", "edificio f", 1, 80);
+        });
+
+        aulaService.aggiungiAula("Aula P1", "Edificio F", 2, 80);
+        assertEquals(2, aulaService.getTutteAule().size());
     }
 
-    /**
-     * Test of modificaAula method, of class AulaService.
-     */
+    @Test
+    public void testAggiungiAulaParametriNonValidi() {
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("", "Edificio F", 1, 50));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("P1", null, 1, 50));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("P1", "Edificio F", 1, 0));
+    }
+
     @Test
     public void testModificaAula() throws Exception {
-        System.out.println("modificaAula");
-        String nome = "";
-        String edificio = "";
-        int piano = 0;
-        int capienza = 0;
-        Aula aula = null;
-        AulaService instance = null;
-        instance.modificaAula(nome, edificio, piano, capienza, aula);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        aulaService.aggiungiAula("Aula A", "Edificio E", 0, 100);
+        aulaService.aggiungiAula("Aula B", "Edificio E", 0, 150);
+        Aula aulaA = aulaService.getTutteAule().get("AULA-0001");
+
+        Aula aggiornata = aulaService.modificaAula("Aula A1", "Edificio E", 1, 110, aulaA);
+        assertEquals("AULA-0001", aggiornata.getId());
+        assertEquals("AULA A1", aggiornata.getNome());
+        assertEquals(110, aggiornata.getCapienza());
+
+        assertThrows(DatoDuplicatoException.class, () -> {
+            aulaService.modificaAula("Aula B", "Edificio E", 0, 110, aggiornata);
+        });
+
+        assertThrows(ValidazioneException.class, () -> {
+            aulaService.modificaAula("Aula X", "Edificio E", 0, 50, null);
+        });
     }
 
-    /**
-     * Test of eliminaAula method, of class AulaService.
-     */
     @Test
     public void testEliminaAula() throws Exception {
-        System.out.println("eliminaAula");
-        Aula aula = null;
-        AulaService instance = null;
-        instance.eliminaAula(aula);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        aulaService.aggiungiAula("Aula Magna", "Edificio C", 0, 300);
+        Aula aula = aulaService.getTutteAule().get("AULA-0001");
+
+        aulaService.eliminaAula(aula);
+        assertTrue(aulaService.getTutteAule().isEmpty());
+
+        assertThrows(ValidazioneException.class, () -> aulaService.eliminaAula(null));
+        assertThrows(ValidazioneException.class, () -> aulaService.eliminaAula(aula));
     }
 
-    /**
-     * Test of cercaAule method, of class AulaService.
-     */
     @Test
-    public void testCercaAule() {
-        System.out.println("cercaAule");
-        String filtroTesto = "";
-        int capienzaMinima = 0;
-        AulaService instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.cercaAule(filtroTesto, capienzaMinima);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
+    public void testCercaAuleECercaDisponibili() throws Exception {
+        aulaService.aggiungiAula("Lab Informatica", "Edificio F", 1, 40);
+        aulaService.aggiungiAula("Aula Grande", "Edificio F", 0, 200);
+        aulaService.aggiungiAula("Aula Studio", "Edificio D", 2, 60);
 
-    /**
-     * Test of cercaAuleDisponibili method, of class AulaService.
-     */
-    @Test
-    public void testCercaAuleDisponibili() {
-        System.out.println("cercaAuleDisponibili");
-        LocalDate data = null;
-        LocalTime oraInizio = null;
-        LocalTime oraFine = null;
-        List<String> idAuleOccupate = null;
-        AulaService instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.cercaAuleDisponibili(data, oraInizio, oraFine, idAuleOccupate);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
+        List<Aula> filtrate = aulaService.cercaAule("edificio f", 50);
+        assertEquals(1, filtrate.size());
+        assertEquals("AULA GRANDE", filtrate.get(0).getNome());
 
-    /**
-     * Test of getTutteAule method, of class AulaService.
-     */
-    @Test
-    public void testGetTutteAule() {
-        System.out.println("getTutteAule");
-        AulaService instance = null;
-        Map<String, Aula> expResult = null;
-        Map<String, Aula> result = instance.getTutteAule();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        List<Aula> disponibili = aulaService.cercaAuleDisponibili(
+                LocalDate.now().plusDays(1),
+                LocalTime.of(9, 0),
+                LocalTime.of(11, 0),
+                Arrays.asList("AULA-0001", "AULA-0003")
+        );
+        assertEquals(1, disponibili.size());
+        assertEquals("AULA-0002", disponibili.get(0).getId());
+        assertEquals(3, aulaService.cercaAuleDisponibili(LocalDate.now(), LocalTime.of(9, 0), LocalTime.of(10, 0), Collections.emptyList()).size());
     }
-    
 }
