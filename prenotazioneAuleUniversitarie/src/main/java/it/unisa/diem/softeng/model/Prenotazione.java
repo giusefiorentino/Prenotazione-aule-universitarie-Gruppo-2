@@ -1,6 +1,6 @@
 /**
  * @file Prenotazione.java
- * @brief   Definizione della classe Prenotazione
+ * @brief   Definizione della classe Prenotazione.
  *          
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
  * 
@@ -15,7 +15,7 @@ import java.time.LocalTime;
 import java.util.Objects;
 
 /**
- * @brief Rappresenta una prenotazione da parte di un docente di un'aula di un dipartimento universitario
+ * @brief Rappresenta una prenotazione da parte di un docente di un'aula di un dipartimento universitario.
  * 
  * @invariant id != null && !id.trim().isEmpty()
  * @invariant aula != null
@@ -43,7 +43,7 @@ public class Prenotazione {
     private LocalDate dataTerminePrenotazioneRicorrente; /**< Data limite della prenotazione ricorrente (valida se ricorrente == true) */
 
     /**
-     * @brief Costruttore della classe Prenotazione, serve ad istanziare un nuovo oggetto della classe Prenotazione
+     * @brief Costruttore della classe Prenotazione, serve ad istanziare un nuovo oggetto della classe Prenotazione.
      * 
      * @pre id != null && !id.trim().isEmpty()
      * @pre aula != null && docente != null && tipo != null
@@ -52,17 +52,17 @@ public class Prenotazione {
      * @pre !ricorrente || (idPrenotazioneRicorrente != null && !idPrenotazioneRicorrente.trim().isEmpty() && dataTerminePrenotazioneRicorrente != null && !dataTerminePrenotazioneRicorrente.isBefore(data))
      * @post Viene creata una nuova istanza valida di Prenotazione con gli attributi inizializzati ai valori passati come parametri.
      * 
-     * @param[in] id Codice identificativo univoco
-     * @param[in] aula Aula prenotata 
-     * @param[in] docente Docente responsabile della prenotazione
-     * @param[in] tipo Tipo di attività da svolgere nell'aula prenotata
-     * @param[in] denominazioneCorso Nome attività
-     * @param[in] data Data della prenotazione
-     * @param[in] oraInizio Ora inizio prenotazione
-     * @param[in] oraFine Ora fine prenotazione
-     * @param[in] ricorrente Specifica se fa parte di una prenotazione ricorrente
-     * @param[in] idPrenotazioneRicorrente Codice identificativo condiviso da tutte le prenotazioni della stessa prenotazione ricorrente
-     * @param[in] dataTerminePrenotazioneRicorrente Data limite della prenotazione ricorrente (valida se ricorrente == true)
+     * @param[in] id Codice identificativo univoco.
+     * @param[in] aula Aula prenotata.
+     * @param[in] docente Docente responsabile della prenotazione.
+     * @param[in] tipo Tipo di attività da svolgere nell'aula prenotata.
+     * @param[in] denominazioneCorso Nome attività.
+     * @param[in] data Data della prenotazione.
+     * @param[in] oraInizio Ora inizio prenotazione.
+     * @param[in] oraFine Ora fine prenotazione.
+     * @param[in] ricorrente Specifica se fa parte di una prenotazione ricorrente.
+     * @param[in] idPrenotazioneRicorrente Codice identificativo condiviso da tutte le prenotazioni della stessa prenotazione ricorrente.
+     * @param[in] dataTerminePrenotazioneRicorrente Data limite della prenotazione ricorrente (valida se ricorrente == true).
      */
     public Prenotazione(String id, Aula aula, Docente docente, TipoAttivita tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, String idPrenotazioneRicorrente, LocalDate dataTerminePrenotazioneRicorrente) {
         this.id = id;
@@ -79,54 +79,54 @@ public class Prenotazione {
     }
     
     /**
-     * @brief Restituisce l'id della prenotazione
+     * @brief Restituisce l'id della prenotazione.
      * 
-     * @return Id Attributo del chiamante
+     * @return id Attributo del chiamante.
      */
     public String getId() {
         return id;
     }
 
     /**
-     * @brief Restituisce l'aula della prenotazione
+     * @brief Restituisce l'aula della prenotazione.
      * 
-     * @return aula Attributo del chiamante
+     * @return aula Attributo del chiamante.
      */
     public Aula getAula() {
         return aula;
     }
 
     /**
-     * @brief Restituisce il docente della prenotazione
+     * @brief Restituisce il docente della prenotazione.
      * 
-     * @return docente Attributo del chiamante
+     * @return docente Attributo del chiamante.
      */
     public Docente getDocente() {
         return docente;
     }
 
     /**
-     * @brief Restituisce il tipo di attività della prenotazione
+     * @brief Restituisce il tipo di attività della prenotazione.
      * 
-     * @return tipo Attributo del chiamante
+     * @return tipo Attributo del chiamante.
      */
     public TipoAttivita getTipo() {
         return tipo;
     }
 
     /**
-     * @brief Restituisce la denominazione del corso della prenotazione
+     * @brief Restituisce la denominazione del corso della prenotazione.
      * 
-     * @return denominazioneCorso Attributo del chiamante
+     * @return denominazioneCorso Attributo del chiamante.
      */
     public String getDenominazioneCorso() {
         return denominazioneCorso;
     }
 
     /**
-     * @brief Restituisce la data della prenotazione
+     * @brief Restituisce la data della prenotazione.
      * 
-     * @return data Attributo del chiamante
+     * @return data Attributo del chiamante.
      */
     public LocalDate getData() {
         return data;
