@@ -9,6 +9,9 @@ import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.model.TipoAttivita;
 import java.io.File;
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.junit.jupiter.api.AfterEach;
@@ -19,20 +22,19 @@ import static org.junit.jupiter.api.Assertions.*;
 public class PrestazioniSistemaTest {
 
     private File tempDbFile;
-    private AulaService aulaService;
-    private DocenteService docenteService;
-    private PrenotazioneService prenotazioneService;
+    private String path;
+    private AulaDAO aulaDAO;
+    private DocenteDAO docenteDAO;
 
     @BeforeEach
     public void setUp() throws IOException {
-        tempDbFile = File.createTempFile("test_prestazioni_sistema_", ".db");
-        String path = tempDbFile.getAbsolutePath();
+        tempDbFile = File.createTempFile("test_carico_150k_", ".db");
+        path = tempDbFile.getAbsolutePath();
         DatabaseManager dbManager = new DatabaseManager(path);
         dbManager.inizializzaArchiviazione();
 
-        aulaService = new AulaService(new AulaDAO(dbManager));
-        docenteService = new DocenteService(new DocenteDAO(path));
-        prenotazioneService = new PrenotazioneService(new PrenotazioneDAO(path));
+        aulaDAO = new AulaDAO(dbManager);
+        docenteDAO = new DocenteDAO(path);
     }
 
     @AfterEach
@@ -43,27 +45,66 @@ public class PrestazioniSistemaTest {
     }
 
     @Test
-    public void testCaricoOperazioniERicerca() throws Exception {
-        for (int i = 1; i <= 30; i++) {
-            aulaService.aggiungiAula("Aula " + i, "Edificio F", i % 4, 50 + i);
-            docenteService.aggiungiDocente("Nome", "Cognome");
-        }
+    public void testCarico150000Prenotazioni() throws Exception {
+        final int TOTALE_PRENOTAZIONI = 150_000;
+
+        Aula aulaBase = new Aula("AULA-0001", "AULA F1", "EDIFICIO F", 0, 150);
+        aulaDAO.salva(aulaBase);
+
+        Docente docenteBase = new Docente("m.rossi@docenti.unisa.it", "MARIO", "ROSSI");
+        docenteDAO.salva(docenteBase);
 
         LocalDate dataBase = LocalDate.now().plusDays(1);
-        for (int i = 1; i <= 30; i++) {
-            Aula a = aulaService.getTutteAule().get(String.format("AULA-%04d", i));
-            Docente d = docenteService.getTuttiDocenti().get("n.cognome" + i + "@docenti.unisa.it");
-            prenotazioneService.aggiungiPrenotazione(
-                    a, d, TipoAttivita.LEZIONE, "Corso " + i,
-                    dataBase.plusDays(i % 10), LocalTime.of(9, 0), LocalTime.of(11, 0), false, null);
+        String sql = "INSERT INTO prenotazioni (id, id_aula, email_docente, tipo_attivita, denominazione_corso, "
+                   + "data, ora_inizio, ora_fine, ricorrente, id_prenotazione_ricorrente, data_termine_ricorrente) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + path);
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            conn.setAutoCommit(false);
+            for (int i = 1; i <= TOTALE_PRENOTAZIONI; i++) {
+                String id = String.format("PREN-%06d", i);
+                LocalDate data = dataBase.plusDays(i / 10);
+                int ora = 8 + (i % 10);
+
+                ps.setString(1, id);
+                ps.setString(2, aulaBase.getId());
+                ps.setString(3, docenteBase.getEmail());
+                ps.setString(4, TipoAttivita.LEZIONE.name());
+                ps.setString(5, "CORSO " + i);
+                ps.setString(6, data.toString());
+                ps.setString(7, LocalTime.of(ora, 0).toString());
+                ps.setString(8, LocalTime.of(ora + 1, 0).toString());
+                ps.setInt(9, 0);
+                ps.setNull(10, java.sql.Types.VARCHAR);
+                ps.setNull(11, java.sql.Types.VARCHAR);
+                ps.addBatch();
+
+                if (i % 10_000 == 0) {
+                    ps.executeBatch();
+                }
+            }
+            ps.executeBatch();
+            conn.commit();
         }
 
-        long inizio = System.nanoTime();
-        assertEquals(30, prenotazioneService.getPrenotazioniOrdinatePerDataEOra().size());
-        assertEquals(30, docenteService.getDocentiOrdinatiPerCognome().size());
-        assertFalse(aulaService.cercaAule("EDIFICIO F", 60).isEmpty());
-        long durataMs = (System.nanoTime() - inizio) / 1_000_000L;
+        long t0 = System.nanoTime();
+        PrenotazioneService prenService = new PrenotazioneService(new PrenotazioneDAO(path));
+        long tCaricamentoMs = (System.nanoTime() - t0) / 1_000_000L;
 
-        assertTrue(durataMs < 2000, "Tempo di risposta troppo elevato: " + durataMs + " ms");
+        int caricate = prenService.getTuttePrenotazioni().size();
+        assertEquals(TOTALE_PRENOTAZIONI, caricate);
+
+        long t1 = System.nanoTime();
+        assertEquals(TOTALE_PRENOTAZIONI, prenService.getPrenotazioniOrdinatePerDataEOra().size());
+        long tOrdinamentoMs = (System.nanoTime() - t1) / 1_000_000L;
+
+        System.out.println("=== TEST CARICO 150.000 PRENOTAZIONI ===");
+        System.out.println("Prenotazioni verificate in memoria: " + caricate);
+        System.out.println("Tempo caricamento 150.000 prenotazioni da SQLite: " + tCaricamentoMs + " ms");
+        System.out.println("Tempo ordinamento 150.000 prenotazioni: " + tOrdinamentoMs + " ms");
+
+        assertTrue(tCaricamentoMs < 15_000, "Caricamento troppo lento: " + tCaricamentoMs + " ms");
+        assertTrue(tOrdinamentoMs < 5_000, "Ordinamento troppo lento: " + tOrdinamentoMs + " ms");
     }
 }
