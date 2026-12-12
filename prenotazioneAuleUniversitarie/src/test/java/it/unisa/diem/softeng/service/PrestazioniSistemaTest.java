@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.junit.jupiter.api.AfterEach;
@@ -21,6 +22,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PrestazioniSistemaTest {
 
+    // Metti true solo se vuoi lasciare prenotazioni.db pieno con 150.000 record per avviare l'app grafica;
+    // lascia false per i normali test JUnit automatici (che usano un DB temporaneo pulito).
+    private static final boolean POPOLA_DB_APP = Boolean.getBoolean("popolaAppDb");
+
     private File tempDbFile;
     private String path;
     private AulaDAO aulaDAO;
@@ -28,10 +33,25 @@ public class PrestazioniSistemaTest {
 
     @BeforeEach
     public void setUp() throws IOException {
-        tempDbFile = File.createTempFile("test_carico_150k_", ".db");
-        path = tempDbFile.getAbsolutePath();
+        if (POPOLA_DB_APP) {
+            path = "prenotazioni.db";
+        } else {
+            tempDbFile = File.createTempFile("test_carico_150k_", ".db");
+            path = tempDbFile.getAbsolutePath();
+        }
+
         DatabaseManager dbManager = new DatabaseManager(path);
         dbManager.inizializzaArchiviazione();
+
+        // Pulisce eventuali dati precedenti se si sta rigenerando prenotazioni.db
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + path);
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("DELETE FROM prenotazioni");
+            stmt.executeUpdate("DELETE FROM aule");
+            stmt.executeUpdate("DELETE FROM docenti");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
         aulaDAO = new AulaDAO(dbManager);
         docenteDAO = new DocenteDAO(path);
@@ -39,7 +59,7 @@ public class PrestazioniSistemaTest {
 
     @AfterEach
     public void tearDown() {
-        if (tempDbFile != null && tempDbFile.exists()) {
+        if (!POPOLA_DB_APP && tempDbFile != null && tempDbFile.exists()) {
             tempDbFile.delete();
         }
     }
@@ -100,6 +120,7 @@ public class PrestazioniSistemaTest {
         long tOrdinamentoMs = (System.nanoTime() - t1) / 1_000_000L;
 
         System.out.println("=== TEST CARICO 150.000 PRENOTAZIONI ===");
+        System.out.println("Database usato: " + path);
         System.out.println("Prenotazioni verificate in memoria: " + caricate);
         System.out.println("Tempo caricamento 150.000 prenotazioni da SQLite: " + tCaricamentoMs + " ms");
         System.out.println("Tempo ordinamento 150.000 prenotazioni: " + tOrdinamentoMs + " ms");
