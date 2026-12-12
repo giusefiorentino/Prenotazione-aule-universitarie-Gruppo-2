@@ -1,128 +1,84 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.softeng.service;
 
+import it.unisa.diem.softeng.dao.DatabaseManager;
+import it.unisa.diem.softeng.dao.implementazione.DocenteDAO;
+import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- *
- * @author adri
- */
 public class DocenteServiceTest {
-    
-    public DocenteServiceTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
+
+    private File tempDbFile;
+    private DocenteService docenteService;
+
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
+        tempDbFile = File.createTempFile("test_docente_service_", ".db");
+        String path = tempDbFile.getAbsolutePath();
+        DatabaseManager dbManager = new DatabaseManager(path);
+        dbManager.inizializzaArchiviazione();
+        DocenteDAO docenteDAO = new DocenteDAO(path);
+        docenteService = new DocenteService(docenteDAO);
     }
-    
+
     @AfterEach
     public void tearDown() {
+        if (tempDbFile != null && tempDbFile.exists()) {
+            tempDbFile.delete();
+        }
     }
 
-    /**
-     * Test of aggiungiDocente method, of class DocenteService.
-     */
     @Test
-    public void testAggiungiDocente() throws Exception {
-        System.out.println("aggiungiDocente");
-        String nome = "";
-        String cognome = "";
-        DocenteService instance = null;
-        instance.aggiungiDocente(nome, cognome);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testAggiungiDocenteEOmonimia() throws Exception {
+        docenteService.aggiungiDocente("Mario", "Rossi");
+        docenteService.aggiungiDocente("Marco", "Rossi");
+
+        assertEquals(2, docenteService.getTuttiDocenti().size());
+        assertTrue(docenteService.getTuttiDocenti().containsKey("m.rossi1@docenti.unisa.it"));
+        assertTrue(docenteService.getTuttiDocenti().containsKey("m.rossi2@docenti.unisa.it"));
     }
 
-    /**
-     * Test of modificaDocente method, of class DocenteService.
-     */
     @Test
-    public void testModificaDocente() throws Exception {
-        System.out.println("modificaDocente");
-        String nome = "";
-        String cognome = "";
-        Docente docente = null;
-        DocenteService instance = null;
-        instance.modificaDocente(nome, cognome, docente);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testAggiungiDocenteNonValido() {
+        assertThrows(ValidazioneException.class, () -> docenteService.aggiungiDocente("", "Rossi"));
+        assertThrows(ValidazioneException.class, () -> docenteService.aggiungiDocente("Mario", null));
+        assertThrows(ValidazioneException.class, () -> docenteService.aggiungiDocente("Mario123", "Rossi"));
     }
 
-    /**
-     * Test of eliminaDocente method, of class DocenteService.
-     */
     @Test
-    public void testEliminaDocente() throws Exception {
-        System.out.println("eliminaDocente");
-        Docente docente = null;
-        DocenteService instance = null;
-        instance.eliminaDocente(docente);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testModificaEEliminaDocente() throws Exception {
+        docenteService.aggiungiDocente("Luigi", "Bianchi");
+        Docente originale = docenteService.getTuttiDocenti().get("l.bianchi1@docenti.unisa.it");
+
+        Docente aggiornato = docenteService.modificaDocente("Luca", "Verdi", originale);
+        assertEquals("l.verdi1@docenti.unisa.it", aggiornato.getEmail());
+        assertFalse(docenteService.getTuttiDocenti().containsKey("l.bianchi1@docenti.unisa.it"));
+
+        docenteService.eliminaDocente(aggiornato);
+        assertTrue(docenteService.getTuttiDocenti().isEmpty());
+
+        assertThrows(ValidazioneException.class, () -> docenteService.eliminaDocente(null));
     }
 
-    /**
-     * Test of cercaDocenti method, of class DocenteService.
-     */
     @Test
-    public void testCercaDocenti() {
-        System.out.println("cercaDocenti");
-        String filtroTesto = "";
-        DocenteService instance = null;
-        List<Docente> expResult = null;
-        List<Docente> result = instance.cercaDocenti(filtroTesto);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
+    public void testCercaEOrdinamentoDocenti() throws Exception {
+        docenteService.aggiungiDocente("Anna", "Russo");
+        docenteService.aggiungiDocente("Bruno", "Esposito");
+        docenteService.aggiungiDocente("Carlo", "Esposito");
 
-    /**
-     * Test of getDocentiOrdinatiPerCognome method, of class DocenteService.
-     */
-    @Test
-    public void testGetDocentiOrdinatiPerCognome() {
-        System.out.println("getDocentiOrdinatiPerCognome");
-        DocenteService instance = null;
-        List<Docente> expResult = null;
-        List<Docente> result = instance.getDocentiOrdinatiPerCognome();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
+        List<Docente> ordinati = docenteService.getDocentiOrdinatiPerCognome();
+        assertEquals(3, ordinati.size());
+        assertEquals("BRUNO", ordinati.get(0).getNome());
+        assertEquals("CARLO", ordinati.get(1).getNome());
+        assertEquals("ANNA", ordinati.get(2).getNome());
 
-    /**
-     * Test of getTuttiDocenti method, of class DocenteService.
-     */
-    @Test
-    public void testGetTuttiDocenti() {
-        System.out.println("getTuttiDocenti");
-        DocenteService instance = null;
-        Map<String, Docente> expResult = null;
-        Map<String, Docente> result = instance.getTuttiDocenti();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        List<Docente> filtrati = docenteService.cercaDocenti("esposito");
+        assertEquals(2, filtrati.size());
     }
-    
 }
