@@ -12,7 +12,11 @@ import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.service.DocenteService;
 import it.unisa.diem.softeng.service.PrenotazioneService;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -102,6 +106,8 @@ public class DocenteController {
         forzaMaiuscolo(nomeField);
         forzaMaiuscolo(cognomeField);
         forzaMaiuscolo(cercaField);
+        
+        cercaField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaTabella());
 
         docentiTable.setRowFactory(tv -> {
             TableRow<Docente> row = new TableRow<>();
@@ -166,9 +172,15 @@ public class DocenteController {
      * @brief Aggiorna gli elementi visualizzati nella tabella con l'elenco dei docenti ordinati per cognome.
      */
     private void aggiornaTabella() {
-        if (this.docenteService != null && docenti != null) {
-            docenti.setAll(docenteService.getDocentiOrdinatiPerCognome());
+        if (this.docenteService == null || docenti == null) {
+            return;
         }
+
+        String testo = (cercaField != null && cercaField.getText() != null)
+                ? cercaField.getText().trim()
+                : "";
+
+        docenti.setAll(docenteService.cercaDocenti(testo));
     }
     
     /**
@@ -265,36 +277,34 @@ public class DocenteController {
      * @param[in] event Evento generato dalla pressione del pulsante di rimozione.
      */
     @FXML
-    private void handleEliminaDocente(ActionEvent event) {
-        java.util.List<Docente> selezionati = new java.util.ArrayList<>(docentiTable.getSelectionModel().getSelectedItems());
+private void handleEliminaDocente(ActionEvent event) {
+    List<Docente> selezionati = new ArrayList<>(docentiTable.getSelectionModel().getSelectedItems());
 
-        if (selezionati.isEmpty()) {
-            mostraErrore("Nessuna selezione", "Seleziona almeno un docente dalla tabella da eliminare.");
-            return;
-        }
-
-        String messaggio = (selezionati.size() == 1)
-                ? "Vuoi davvero eliminare il docente " + selezionati.get(0).getCognome() + " " + selezionati.get(0).getNome()
-                  + " (" + selezionati.get(0).getEmail() + ") e le relative prenotazioni?"
-                : "Vuoi davvero eliminare i " + selezionati.size() + " docenti selezionati e tutte le relative prenotazioni?";
-
-        if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
-            return;
-        }
-
-        try {
-            for (Docente d : selezionati) {
-                prenotazioneService.cancellaPrenotazioniPerDocente(d.getEmail());
-                docenteService.eliminaDocente(d);
-            }
-
-            aggiornaTabella();
-            clearFields();
-
-        } catch (ValidazioneException ex) {
-            mostraErrore("Errore:", ex.getMessage());
-        }
+    if (selezionati.isEmpty()) {
+        mostraErrore("Nessuna selezione", "Seleziona almeno un docente dalla tabella da eliminare.");
+        return;
     }
+
+    String messaggio = (selezionati.size() == 1)
+            ? "Vuoi davvero eliminare il docente " + selezionati.get(0).getCognome() + " " + selezionati.get(0).getNome()
+              + " (" + selezionati.get(0).getEmail() + ") e le relative prenotazioni?"
+            : "Vuoi davvero eliminare i " + selezionati.size() + " docenti selezionati e tutte le relative prenotazioni?";
+
+    if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
+        return;
+    }
+    
+        docentiTable.getSelectionModel().clearSelection();
+        try {
+            docenteService.eliminaDocenti(selezionati);
+        } catch (ValidazioneException ex) {
+            this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());
+        }
+
+        aggiornaTabella();
+        clearFields();
+
+}
 
     /**
      * @brief Filtra l'elenco dei docenti visualizzati in tabella in base al cognome o al nome inserito.
@@ -303,11 +313,12 @@ public class DocenteController {
      */
     @FXML
     private void handleCercaDocente(ActionEvent event) {
-        String testo = (cercaField != null && cercaField.getText() != null)
+        /*String testo = (cercaField != null && cercaField.getText() != null)
                 ? cercaField.getText().trim()
                 : "";
 
-        docenti.setAll(docenteService.cercaDocenti(testo));
+        docenti.setAll(docenteService.cercaDocenti(testo));*/
+        aggiornaTabella();
     }
     
     /**

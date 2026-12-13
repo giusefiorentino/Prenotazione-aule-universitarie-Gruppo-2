@@ -4,6 +4,8 @@ import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.model.Docente;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,7 +20,6 @@ public class DocenteDAOTest {
     @BeforeEach
     public void setUp() throws IOException {
         tempDbFile = File.createTempFile("test_docente_dao_", ".db");
-        String path = tempDbFile.getAbsolutePath();
         DatabaseManager dbManager = new DatabaseManager(tempDbFile.getAbsolutePath());
         dbManager.inizializzaArchiviazione();
         docenteDAO = new DocenteDAO(dbManager);
@@ -60,10 +61,14 @@ public class DocenteDAOTest {
         assertTrue(dopoCambioMail.containsKey("m.bianchi1@docenti.unisa.it"));
         assertEquals("BIANCHI", dopoCambioMail.get("m.bianchi1@docenti.unisa.it").getCognome());
 
-        docenteDAO.elimina("m.bianchi1@docenti.unisa.it");
-        assertEquals(1, docenteDAO.caricaTutti().size());
+        List<Docente> daEliminare = new ArrayList<>();
+        daEliminare.add(d1NuovaMail);
+        docenteDAO.elimina(daEliminare);
 
-        docenteDAO.eliminaTutti();
+        assertEquals(1, docenteDAO.caricaTutti().size());
+        assertFalse(docenteDAO.caricaTutti().containsKey(d1NuovaMail.getEmail()));
+
+        docenteDAO.elimina(new ArrayList<>(docenteDAO.caricaTutti().values()));
         assertTrue(docenteDAO.caricaTutti().isEmpty());
     }
 
@@ -76,6 +81,9 @@ public class DocenteDAOTest {
         assertThrows(IllegalArgumentException.class, () -> docenteDAO.aggiornaConEmail("", d));
         assertThrows(IllegalArgumentException.class, () -> docenteDAO.aggiornaConEmail("m.rossi1@docenti.unisa.it", null));
         assertThrows(IllegalArgumentException.class, () -> docenteDAO.elimina(null));
-        assertThrows(IllegalArgumentException.class, () -> docenteDAO.elimina("  "));
+
+        List<Docente> listaConNull = new ArrayList<>();
+        listaConNull.add(null);
+        assertThrows(IllegalArgumentException.class, () -> docenteDAO.elimina(listaConNull));
     }
 }

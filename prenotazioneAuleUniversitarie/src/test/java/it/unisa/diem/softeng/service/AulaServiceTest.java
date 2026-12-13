@@ -9,6 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -78,13 +79,15 @@ public class AulaServiceTest {
             aulaService.modificaAula("Aula 2", "Edificio E", 0, 200, modificata);
         });
 
-        aulaService.eliminaAula(modificata);
+        List<Aula> daEliminare = new ArrayList<>();
+        daEliminare.add(modificata);
+        aulaService.eliminaAule(daEliminare);
         assertFalse(aulaService.getTutteAule().containsKey("AULA-0001"));
 
         aulaService.aggiungiAula("Aula 3", "Edificio E", 1, 90);
         assertTrue(aulaService.getTutteAule().containsKey("AULA-0001"));
 
-        assertThrows(ValidazioneException.class, () -> aulaService.eliminaAula(null));
+        assertThrows(ValidazioneException.class, () -> aulaService.eliminaAule(null));
     }
 
     @Test

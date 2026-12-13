@@ -158,13 +158,24 @@ public class DocenteService {
      * @param[in] docente Oggetto Docente da eliminare.
      * @throws ValidazioneException Se il docente passato è nullo o non presente nel sistema.
      */
-    public void eliminaDocente(Docente docente) throws ValidazioneException {
+    /*public void eliminaDocente(Docente docente) throws ValidazioneException {
         if (docente == null || !docenti.containsKey(docente.getEmail())) {
             throw new ValidazioneException("Selezionare un docente valido da eliminare.");
         }
 
         docenteDAO.elimina(docente.getEmail());
         docenti.remove(docente.getEmail());
+    }*/
+    
+    public void eliminaDocenti(List<Docente> docentiDaEliminare) throws ValidazioneException{
+        if (docentiDaEliminare == null || docentiDaEliminare.isEmpty()) {
+            throw new ValidazioneException("Docenti da eliminare non validi.");
+        }
+        
+        docenteDAO.elimina(docentiDaEliminare);
+        for (Docente d : docentiDaEliminare) {
+            docenti.remove(d.getEmail());
+        }
     }
 
     /**
@@ -177,18 +188,21 @@ public class DocenteService {
      * @return Lista dei docenti che corrispondono ai criteri di ricerca (lista vuota se nessun docente soddisfa i requisiti).
      */
     public List<Docente> cercaDocenti(String filtroTesto) {
-        List<Docente> risultati = new ArrayList<>();
+        List<Docente> tuttiOrdinati = getDocentiOrdinatiPerCognome();
+        if (filtroTesto == null || filtroTesto.trim().isEmpty()) {
+            return tuttiOrdinati;
+        }
         String filtro = (filtroTesto == null) ? "" : filtroTesto.trim().toLowerCase();
 
-        for (Docente d : docenti.values()) {
-            boolean matchTesto = filtro.isEmpty()
-                    || d.getNome().toLowerCase().contains(filtro)
-                    || d.getCognome().toLowerCase().contains(filtro)
-                    || d.getEmail().toLowerCase().contains(filtro);
-
-            if (matchTesto) {
-                risultati.add(d);
+        List<Docente> risultati = new ArrayList<>();
+        for (Docente d : tuttiOrdinati) {
+            if(d!= null ){
+                if (d.getCognome().toLowerCase().contains(filtro)
+                    || d.getNome().toLowerCase().contains(filtro)) {
+                    risultati.add(d);
+                }
             }
+            
         }
         return risultati;
     }

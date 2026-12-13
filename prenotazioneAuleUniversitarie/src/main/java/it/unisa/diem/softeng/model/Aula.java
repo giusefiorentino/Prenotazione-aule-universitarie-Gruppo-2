@@ -168,6 +168,9 @@ public class Aula {
     /**
      * @brief Confronta l'oggetto passato come parametro con l'oggetto aula che l'ha chiamato e verifica se sono uguali.
      * 
+     * Viene utilizzato l'id (codice identificativo univoco) per stabilire se due oggetti della classe Aula sono uguali.
+     * 
+     * 
      * @param[in] obj Oggetto da confrontare con l'aula.
      * @return Vero (true) se sono uguali, falso (false) se sono diversi.
      */

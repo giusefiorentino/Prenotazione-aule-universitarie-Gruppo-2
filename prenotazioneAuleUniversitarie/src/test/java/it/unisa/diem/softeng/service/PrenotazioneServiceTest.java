@@ -146,7 +146,8 @@ public class PrenotazioneServiceTest {
 
         assertEquals("AULA-0002", prenotazioneService.getTuttePrenotazioni().get("PREN-0001").getAula().getId());
 
-        assertEquals(1, prenotazioneService.cercaPrenotazioni(aula2, docente1).size());
+        assertEquals(1, prenotazioneService.cercaPrenotazioni(aula2.getNome()).size());
+        assertEquals(1, prenotazioneService.cercaPrenotazioni(docente1.getCognome()).size());
         assertEquals(1, prenotazioneService.getPrenotazioniOrdinatePerDataEOra().size());
 
         Aula aula2Aggiornata = new Aula("AULA-0002", "AULA P2 NEW", "EDIFICIO F", 1, 95);
@@ -157,7 +158,7 @@ public class PrenotazioneServiceTest {
         prenotazioneService.aggiornaDocenteNellePrenotazioni("m.rossi1@docenti.unisa.it", docente1Aggiornato);
         assertEquals("m.rossi99@docenti.unisa.it", prenotazioneService.getTuttePrenotazioni().get("PREN-0001").getDocente().getEmail());
 
-        prenotazioneService.cancellaPrenotazioniPerDocente("m.rossi99@docenti.unisa.it");
+        prenotazioneService.eliminaPrenotazioniPerDocente("m.rossi99@docenti.unisa.it");
         assertTrue(prenotazioneService.getTuttePrenotazioni().isEmpty());
     }
 }

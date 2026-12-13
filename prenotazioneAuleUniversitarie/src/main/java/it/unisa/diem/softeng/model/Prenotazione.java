@@ -133,9 +133,9 @@ public class Prenotazione {
     }
 
     /**
-     * @brief Restituisce l'ora d'inizio della prenotazione
+     * @brief Restituisce l'ora d'inizio della prenotazione.
      * 
-     * @return oraInizio Attributo del chiamante
+     * @return oraInizio Attributo del chiamante.
      */
     public LocalTime getOraInizio() {
         return oraInizio;
@@ -144,154 +144,154 @@ public class Prenotazione {
     /**
      * @brief Restituisce l'ora di fine della prenotazione
      * 
-     * @return oraFine Attributo del chiamante
+     * @return oraFine Attributo del chiamante.
      */
     public LocalTime getOraFine() {
         return oraFine;
     }
 
     /**
-     * @brief Restituisce vero (true) se fa parte di una prenotazione ricorrente, falso (false) se non ne fa parte
+     * @brief Restituisce vero (true) se fa parte di una prenotazione ricorrente, falso (false) se non ne fa parte.
      * 
-     * @return ricorrente Attributo del chiamante
+     * @return ricorrente Attributo del chiamante.
      */
     public boolean isRicorrente() {
         return ricorrente;
     }
 
     /**
-     * @brief Restituisce null se la prenotazione non è ricorrente, altrimenti restituisce l'id della prenotazione ricorrente di cui fa parte
+     * @brief Restituisce null se la prenotazione non è ricorrente, altrimenti restituisce l'id della prenotazione ricorrente di cui fa parte.
      * 
-     * @return idPrenotazioneRicorrente Attributo del chiamante
+     * @return idPrenotazioneRicorrente Attributo del chiamante.
      */
     public String getIdPrenotazioneRicorrente() {
         return idPrenotazioneRicorrente;
     }
 
     /**
-     * @brief Restituisce la data di termine della prenotazione ricorrente
+     * @brief Restituisce la data di termine della prenotazione ricorrente.
      * 
-     * @return dataTerminePrenotazioneRicorrente Attributo del chiamante
+     * @return dataTerminePrenotazioneRicorrente Attributo del chiamante.
      */
     public LocalDate getDataTerminePrenotazioneRicorrente() {
         return dataTerminePrenotazioneRicorrente;
     }
 
     /**
-     * @brief Imposta l'aula della prenotazione
+     * @brief Imposta l'aula della prenotazione.
      * 
      * @pre aula != null
      * @post L'attributo aula è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] aula La nuova aula da assegnare alla prenotazione
+     * @param[in] aula La nuova aula da assegnare alla prenotazione.
      */
     public void setAula(Aula aula) {
         this.aula = aula;
     }
     
     /**
-     * @brief Imposta il docente responsabile della prenotazione
+     * @brief Imposta il docente responsabile della prenotazione.
      * 
      * @pre docente != null
      * @post L'attributo docente è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] docente Il nuovo docente da assegnare alla prenotazione
+     * @param[in] docente Il nuovo docente da assegnare alla prenotazione.
      */
     public void setDocente(Docente docente) {
         this.docente = docente;
     }
 
     /**
-     * @brief Imposta il tipo di attività della prenotazione
+     * @brief Imposta il tipo di attività della prenotazione.
      * 
      * @pre tipo != null
      * @post L'attributo tipo è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] tipo Il nuovo tipo da assegnare alla prenotazione
+     * @param[in] tipo Il nuovo tipo da assegnare alla prenotazione.
      */
     public void setTipo(TipoAttivita tipo) {
         this.tipo = tipo;
     }
 
     /**
-     * @brief Imposta la denominazione del corso della prenotazione
+     * @brief Imposta la denominazione del corso della prenotazione.
      * 
      * @pre denominazioneCorso != null && !denominazioneCorso.trim().isEmpty()
      * @post L'attributo denominazioneCorso è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] denominazioneCorso La nuova denominazione del corso da assegnare alla prenotazione
+     * @param[in] denominazioneCorso La nuova denominazione del corso da assegnare alla prenotazione.
      */
     public void setDenominazioneCorso(String denominazioneCorso) {
         this.denominazioneCorso = denominazioneCorso;
     }
 
     /**
-     * @brief Imposta la data della prenotazione
+     * @brief Imposta la data della prenotazione.
      * 
      * @pre data != null
      * @post L'attributo data è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] data La nuova data da assegnare alla prenotazione
+     * @param[in] data La nuova data da assegnare alla prenotazione.
      */
     public void setData(LocalDate data) {
         this.data = data;
     }
 
     /**
-     * @brief Imposta l'ora di inizio della prenotazione
+     * @brief Imposta l'ora di inizio della prenotazione.
      * 
      * @pre oraInizio != null && (this.oraFine == null || oraInizio.isBefore(this.oraFine))
      * @post L'attributo oraInizio è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] oraInizio La nuova ora d'inizio da assegnare alla prenotazione
+     * @param[in] oraInizio La nuova ora d'inizio da assegnare alla prenotazione.
      */
     public void setOraInizio(LocalTime oraInizio) {
         this.oraInizio = oraInizio;
     }
 
     /**
-     * @brief Imposta l'ora di fine della prenotazione
+     * @brief Imposta l'ora di fine della prenotazione.
      * 
      * @pre oraFine != null && (this.oraInizio == null || this.oraInizio.isBefore(oraFine))
      * @post L'attributo oraFine è aggiornato al nuovo valore fornito.
      * 
-     * @param[in] oraFine La nuova ora di fine da assegnare alla prenotazione
+     * @param[in] oraFine La nuova ora di fine da assegnare alla prenotazione.
      */
     public void setOraFine(LocalTime oraFine) {
         this.oraFine = oraFine;
     }
 
     /**
-     * @brief Imposta la ricorrenza della prenotazione
+     * @brief Imposta la ricorrenza della prenotazione.
      * 
-     * @param[in] ricorrente La nuova ricorrenza da assegnare alla prenotazione
+     * @param[in] ricorrente La nuova ricorrenza da assegnare alla prenotazione.
      */
     public void setRicorrente(boolean ricorrente) {
         this.ricorrente = ricorrente;
     }
 
     /**
-     * @brief Imposta l'id della prenotazione ricorrente della prenotazione
+     * @brief Imposta l'id della prenotazione ricorrente della prenotazione.
      * 
-     * @param[in] idPrenotazioneRicorrente Il nuovo id della prenotazione ricorrete da assegnare alla prenotazione
+     * @param[in] idPrenotazioneRicorrente Il nuovo id della prenotazione ricorrete da assegnare alla prenotazione.
      */
     public void setIdPrenotazioneRicorrente(String idPrenotazioneRicorrente) {
         this.idPrenotazioneRicorrente = idPrenotazioneRicorrente;
     }    
     
     /**
-     * @brief Imposta la data di termine della prenotazione ricorrente della prenotazione
+     * @brief Imposta la data di termine della prenotazione ricorrente della prenotazione.
      * 
-     * @param[in] dataTerminePrenotazioneRicorrente La nuova data di termine della prenotazione ricorrente da assegnare alla prenotazione
+     * @param[in] dataTerminePrenotazioneRicorrente La nuova data di termine della prenotazione ricorrente da assegnare alla prenotazione.
      */
     public void setDataTerminePrenotazioneRicorrente(LocalDate dataTerminePrenotazioneRicorrente) {
         this.dataTerminePrenotazioneRicorrente = dataTerminePrenotazioneRicorrente;
     }
 
     /**
-     * @brief Realizza il codice hash della prenotazione
+     * @brief Realizza il codice hash della prenotazione a partire dal suo id univoco.
      * 
-     * @return Codice hash
+     * @return Intero che rappresenta il codice hash dell'oggetto della classe Prenotazione.
      */
     @Override
     public int hashCode() {
@@ -301,10 +301,12 @@ public class Prenotazione {
     }
 
     /**
-     * @brief Confronta l'oggetto passato come parametro con l'oggetto prenotazione che l'ha chiamato e verifica se sono uguali
+     * @brief Confronta l'oggetto passato come parametro con l'oggetto prenotazione che l'ha chiamato e verifica se sono uguali.
      * 
-     * @param[in] obj Oggetto da confrontare con la prenotazione
-     * @return Vero (true) se sono uguali, falso (false) se sono diversi
+     * Viene utilizzato l'id (codice identificativo univoco) per stabilire se due oggetti della classe Prenotazione sono uguali.
+     * 
+     * @param[in] obj Oggetto da confrontare con la prenotazione.
+     * @return Vero (true) se sono uguali, falso (false) se sono diversi.
      */
     @Override
     public boolean equals(Object obj) {

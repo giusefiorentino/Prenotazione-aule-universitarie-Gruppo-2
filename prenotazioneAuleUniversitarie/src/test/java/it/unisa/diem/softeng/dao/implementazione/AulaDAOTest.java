@@ -4,6 +4,8 @@ import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.model.Aula;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -57,11 +59,14 @@ public class AulaDAOTest {
         assertEquals(0, ricaricata.getPiano());
         assertEquals(250, ricaricata.getCapienza());
 
-        aulaDAO.elimina("AULA-0001");
+        List<Aula> daEliminare = new ArrayList<>();
+        daEliminare.add(a1Mod);
+        aulaDAO.elimina(daEliminare);
+
         assertEquals(1, aulaDAO.caricaTutti().size());
         assertFalse(aulaDAO.caricaTutti().containsKey("AULA-0001"));
 
-        aulaDAO.eliminaTutti();
+        aulaDAO.elimina(new ArrayList<>(aulaDAO.caricaTutti().values()));
         assertTrue(aulaDAO.caricaTutti().isEmpty());
     }
 
@@ -70,6 +75,9 @@ public class AulaDAOTest {
         assertThrows(IllegalArgumentException.class, () -> aulaDAO.salva(null));
         assertThrows(IllegalArgumentException.class, () -> aulaDAO.aggiorna(null));
         assertThrows(IllegalArgumentException.class, () -> aulaDAO.elimina(null));
-        assertThrows(IllegalArgumentException.class, () -> aulaDAO.elimina("  "));
+
+        List<Aula> listaConNull = new ArrayList<>();
+        listaConNull.add(null);
+        assertThrows(IllegalArgumentException.class, () -> aulaDAO.elimina(listaConNull));
     }
 }

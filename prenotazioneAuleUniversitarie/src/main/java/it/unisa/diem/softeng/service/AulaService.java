@@ -186,13 +186,24 @@ public class AulaService {
      * @param[in] aula Oggetto Aula da eliminare.
      * @throws ValidazioneException Se l'aula passata è nulla o non presente nel sistema.
      */
-    public void eliminaAula(Aula aula) throws ValidazioneException {
+    /*public void eliminaAula(Aula aula) throws ValidazioneException {
         if (aula == null || !aule.containsKey(aula.getId())) {
             throw new ValidazioneException("Selezionare un'aula valida da eliminare.");
         }
         
         aulaDAO.elimina(aula.getId());
         aule.remove(aula.getId());
+    }*/
+    
+    public void eliminaAule(List<Aula> auleDaEliminare) throws ValidazioneException{
+        if (auleDaEliminare == null || auleDaEliminare.isEmpty()) {
+            throw new ValidazioneException("Aule da eliminare non valide.");
+        }
+        
+        aulaDAO.elimina(auleDaEliminare);
+        for (Aula a : auleDaEliminare) {
+            aule.remove(a.getId());
+        }
     }
 
     /**

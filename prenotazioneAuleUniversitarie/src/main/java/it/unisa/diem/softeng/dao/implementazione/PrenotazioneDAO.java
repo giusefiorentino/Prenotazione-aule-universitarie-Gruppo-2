@@ -25,6 +25,7 @@ import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -222,20 +223,37 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     }
 
     /**
-    * @brief Elimina tutte le istanze di Prenotazione presenti nel database SQLite.
-    *
-    * @post La tabella prenotazioni nel database SQLite è vuota.
-    */
+     * @brief Elimina tutte le istanze di Prenotazione presenti nella lista passata come parametro.
+     *
+     * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
+     */
     @Override
-    public void eliminaTutti() {
-        String sql = "DELETE FROM prenotazioni";
-        
-        try (Connection conn = dbManager.getConnection(); Statement stmt = conn.createStatement()) {
-            
-            stmt.executeUpdate(sql);
-            
+    public void elimina(List<Prenotazione> prenotazioni) {
+        if (prenotazioni == null || prenotazioni.isEmpty()) {
+            throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
+        }
+        for (Prenotazione p : prenotazioni) {
+            if (p == null || p.getId() == null || p.getId().trim().isEmpty()) {
+                throw new IllegalArgumentException("Elemento prenotazione non valido nella lista da eliminare.");
+            }
+        }
+
+        String sql = "DELETE FROM prenotazioni WHERE id = ?";
+        try (Connection conn = dbManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            conn.setAutoCommit(false);
+
+            for (Prenotazione p : prenotazioni) {
+                ps.setString(1, p.getId());
+                ps.addBatch();
+            }
+
+            ps.executeBatch();
+            conn.commit();
+
         } catch (SQLException e) {
-            throw new RuntimeException("Errore durante lo svuotamento della tabella prenotazioni: " + e.getMessage(), e);
+            throw new RuntimeException("Errore durante l'eliminazione multipla delle prenotazioni", e);
         }
     }
 }

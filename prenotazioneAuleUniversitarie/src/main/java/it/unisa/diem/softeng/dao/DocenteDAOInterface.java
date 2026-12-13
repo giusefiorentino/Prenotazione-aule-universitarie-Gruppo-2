@@ -8,7 +8,9 @@
  */
 package it.unisa.diem.softeng.dao;
 
+import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -56,16 +58,16 @@ public interface DocenteDAOInterface {
      *
      * @param[in] email Indirizzo email istituzionale univoco del docente da eliminare.
      */
-    void elimina(String email);
+    //void elimina(String email);
 
     /**
-     * @brief Elimina tutte le istanze di Docente presenti nel sistema di persistenza.
+     * @brief Elimina tutte le istanze di Docente presenti nella lista passata come parametro.
      *
-     * Utile principalmente per il reset dell'ambiente durante i test automatizzati.
-     *
-     * @post Il sistema di persistenza non contiene alcuna istanza di Docente.
+     * @post Il sistema di persistenza non contiene alcun docente presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioni Lista contentente i docenti da eliminare.
      */
-    void eliminaTutti();
+    void elimina(List<Docente> docenti);
 
     /**
      * @brief Restituisce una mappa composta da tutte le istanze dei docenti presenti sul sistema di persistenza.

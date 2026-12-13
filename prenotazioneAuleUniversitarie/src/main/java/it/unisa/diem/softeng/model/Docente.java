@@ -120,6 +120,9 @@ public class Docente{
     /**
      * @brief Confronta l'oggetto passato come parametro con l'oggetto docente che l'ha chiamato e verifica se sono uguali.
      * 
+     * Viene utilizzata la email (univoca) per stabilire se due oggetti della classe Docente sono uguali.
+     * 
+     * 
      * @param[in] obj Oggetto da confrontare con il docente.
      * @return Vero (true) se sono uguali, falso (false) se sono diversi.
      */

@@ -29,7 +29,7 @@ public class DatabaseManager {
      *
      * @pre storagePath != null && !storagePath.trim().isEmpty()
      * @post Viene creata una nuova istanza valida di DatabaseManager con il percorso di archiviazione
-     *       normalizzato nel formato JDBC SQLite.
+     *       convertito nel formato JDBC SQLite.
      *
      * @param[in] storagePath Contiene il percorso del file utilizzato per l'archiviazione persistente.
      * @throws IllegalArgumentException Se il percorso del database è nullo o vuoto.
@@ -90,8 +90,8 @@ public class DatabaseManager {
                                 + "FOREIGN KEY (email_docente) REFERENCES docenti(email)"
                                 + ");";
 
-        try (Connection conn = getConnection();
-            Statement stmt = conn.createStatement()) {
+        try (Connection conn = getConnection();Statement stmt = conn.createStatement()) 
+        {
             stmt.execute(sqlAule);
             stmt.execute(sqlDocenti);
             stmt.execute(sqlPrenotazioni);

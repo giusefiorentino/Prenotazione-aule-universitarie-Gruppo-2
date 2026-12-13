@@ -161,6 +161,8 @@ public class PrenotazioneController {
 
         forzaMaiuscolo(denominazioneField);
         forzaMaiuscolo(cercaField);
+        
+        cercaField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaTabella());
 
         configuraCampoOrario(oraInizioField);
         configuraCampoOrario(oraFineField);
@@ -484,9 +486,15 @@ public class PrenotazioneController {
      * @brief Aggiorna gli elementi visualizzati nella tabella con l'elenco completo delle prenotazioni.
      */
     private void aggiornaTabella() {
-        if (prenotazioneService != null && prenotazioni != null) {
-            prenotazioni.setAll(prenotazioneService.getPrenotazioniOrdinatePerDataEOra());
+        if (this.prenotazioneService == null || prenotazioni == null) {
+            return;
         }
+
+        String testo = (cercaField != null && cercaField.getText() != null)
+                ? cercaField.getText().trim()
+                : "";
+
+        prenotazioni.setAll(prenotazioneService.cercaPrenotazioni(testo));
     }
 
     /**
@@ -699,26 +707,32 @@ public class PrenotazioneController {
                         return;
                     }
 
+                    prenotazioniTable.getSelectionModel().clearSelection();
                     if (scelta.get() == btnSerie) {
                         prenotazioneService.eliminaPrenotazioniRicorrenti(p.getIdPrenotazioneRicorrente());
                     } else {
-                        prenotazioneService.eliminaPrenotazione(p);
+                        List<Prenotazione> daEliminare = new ArrayList<>();
+                        daEliminare.add(p);  
+                        prenotazioneService.eliminaPrenotazioni(daEliminare);
                     }
                 } else {
                     if (!confermaEliminazione("Conferma eliminazione", "Vuoi davvero eliminare la prenotazione "
                             + p.getDenominazioneCorso() + "?")) {
                         return;
                     }
-                    prenotazioneService.eliminaPrenotazione(p);
+                    prenotazioniTable.getSelectionModel().clearSelection();
+                    List<Prenotazione> daEliminare = new ArrayList<>();
+                    daEliminare.add(p);  
+                    prenotazioneService.eliminaPrenotazioni(daEliminare);
                 }
             } else {
                 if (!confermaEliminazione("Conferma eliminazione multipla",
                         "Vuoi davvero eliminare le " + selezionate.size() + " prenotazioni selezionate?")) {
                     return;
                 }
-                for (Prenotazione p : selezionate) {
-                    prenotazioneService.eliminaPrenotazione(p);
-                }
+
+                prenotazioniTable.getSelectionModel().clearSelection();
+                prenotazioneService.eliminaPrenotazioni(selezionate);
             }
 
             aggiornaTabella();
@@ -736,7 +750,8 @@ public class PrenotazioneController {
      */
     @FXML
     private void handleCercaPrenotazione(ActionEvent event) {
-        String testo = (cercaField != null && cercaField.getText() != null)
+        aggiornaTabella();
+        /*String testo = (cercaField != null && cercaField.getText() != null)
                 ? cercaField.getText().trim().toLowerCase()
                 : "";
 
@@ -758,7 +773,7 @@ public class PrenotazioneController {
                 filtrate.add(p);
             }
         }
-        prenotazioni.setAll(filtrate);
+        prenotazioni.setAll(filtrate);*/
     }
 
     /**

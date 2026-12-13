@@ -9,6 +9,8 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -90,8 +92,9 @@ public class PrenotazioneDAOTest {
 
         prenotazioneDAO.elimina("PREN-0001");
         assertEquals(1, prenotazioneDAO.caricaTutti().size());
+        assertFalse(prenotazioneDAO.caricaTutti().containsKey("PREN-0001"));
 
-        prenotazioneDAO.eliminaTutti();
+        prenotazioneDAO.elimina(new ArrayList<>(prenotazioneDAO.caricaTutti().values()));
         assertTrue(prenotazioneDAO.caricaTutti().isEmpty());
     }
 
@@ -99,7 +102,12 @@ public class PrenotazioneDAOTest {
     public void testParametriNonValidi() {
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.salva(null));
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.aggiorna(null));
-        assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina(null));
+        assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina((String) null));
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina("  "));
+        assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina((List<Prenotazione>) null));
+
+        List<Prenotazione> listaConNull = new ArrayList<>();
+        listaConNull.add(null);
+        assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina(listaConNull));
     }
 }

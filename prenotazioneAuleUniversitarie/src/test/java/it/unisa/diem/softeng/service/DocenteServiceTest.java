@@ -6,6 +6,7 @@ import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -60,10 +61,12 @@ public class DocenteServiceTest {
         assertEquals("l.verdi1@docenti.unisa.it", aggiornato.getEmail());
         assertFalse(docenteService.getTuttiDocenti().containsKey("l.bianchi1@docenti.unisa.it"));
 
-        docenteService.eliminaDocente(aggiornato);
+        List<Docente> daEliminare = new ArrayList<>();
+        daEliminare.add(aggiornato);
+        docenteService.eliminaDocenti(daEliminare);
         assertTrue(docenteService.getTuttiDocenti().isEmpty());
 
-        assertThrows(ValidazioneException.class, () -> docenteService.eliminaDocente(null));
+        assertThrows(ValidazioneException.class, () -> docenteService.eliminaDocenti(null));
     }
 
     @Test

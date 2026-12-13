@@ -9,10 +9,12 @@
 package it.unisa.diem.softeng.dao;
 
 import it.unisa.diem.softeng.model.Aula;
+import java.util.List;
 import java.util.Map;
 
 /**
- * @brief Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Aula.
+ * @brief Interfaccia che dichiara le operazioni CRUD (Create, Read, Update, Delete) 
+ *        di persistenza per gli oggetti di classe Aula.
  */
 public interface AulaDAOInterface {
 
@@ -44,16 +46,16 @@ public interface AulaDAOInterface {
      *
      * @param[in] idAula Codice identificativo univoco dell'aula da eliminare.
      */
-    void elimina(String idAula);
+    //void elimina(String idAula);
 
     /**
-     * @brief Elimina tutte le istanze di Aula presenti nel sistema di persistenza.
+     * @brief Elimina tutte le istanze di Aula presenti nella lista passata come parametro.
      *
-     * Utile principalmente per il reset dell'ambiente durante i test automatizzati.
-     *
-     * @post Il sistema di persistenza non contiene alcuna istanza di Aula.
+     * @post Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioni Lista contentente le aule da eliminare.
      */
-    void eliminaTutti();
+    void elimina(List<Aula> aule);
 
     /**
      * @brief Restituisce una mappa composta da tutte le istanze delle aule presenti sul sistema di persistenza.

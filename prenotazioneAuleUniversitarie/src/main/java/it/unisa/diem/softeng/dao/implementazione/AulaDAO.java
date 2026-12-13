@@ -17,6 +17,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -100,6 +101,7 @@ public class AulaDAO implements AulaDAOInterface {
             pstmt.setString(5, aula.getId());
 
             pstmt.executeUpdate();
+            
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'aggiornamento dell'aula sul database: " + e.getMessage(), e);
         }
@@ -113,7 +115,7 @@ public class AulaDAO implements AulaDAOInterface {
      *
      * @param[in] idAula Codice identificativo univoco dell'aula da eliminare.
      */
-    @Override
+    /*@Override
     public void elimina(String idAula) {
         if (idAula == null || idAula.trim().isEmpty()) {
             throw new IllegalArgumentException("L'ID dell'aula da eliminare non può essere nullo o vuoto");
@@ -121,31 +123,47 @@ public class AulaDAO implements AulaDAOInterface {
 
         String sql = "DELETE FROM aule WHERE id_aula = ?";
 
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, idAula);
             pstmt.executeUpdate();
+            
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'eliminazione dell'aula dal database: " + e.getMessage(), e);
         }
-    }
+    }*/
 
     /**
-     * @brief Elimina tutte le istanze di Aula presenti nel database SQLite.
+     * @brief Elimina tutte le istanze di Aula presenti nella lista passata come parametro.
      *
-     * @post La tabella "aule" nel database è completamente vuota.
+     * @post Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioni Lista contentente le aule da eliminare.
      */
     @Override
-    public void eliminaTutti() {
-        String sql = "DELETE FROM aule";
+    public void elimina(List<Aula> aule) {
+        if (aule == null || aule.isEmpty()) {
+            throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
+        }
+        for (Aula a : aule) {
+            if (a == null || a.getId() == null || a.getId().trim().isEmpty()) {
+                throw new IllegalArgumentException("Elemento aula non valido nella lista da eliminare.");
+            }
+        }
 
-        try (Connection conn = dbManager.getConnection();
-             Statement stmt = conn.createStatement()) {
+        String sql = "DELETE FROM aule WHERE id_aula = ?";
+        try (Connection conn = dbManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            conn.setAutoCommit(false);
 
-            stmt.executeUpdate(sql);
+            for (Aula a : aule) {
+                ps.setString(1, a.getId());
+                ps.addBatch();
+            }
+
+            ps.executeBatch();
+            conn.commit();
         } catch (SQLException e) {
-            throw new RuntimeException("Errore durante lo svuotamento della tabella aule: " + e.getMessage(), e);
+            throw new RuntimeException("Errore durante l'eliminazione multipla delle aule", e);
         }
     }
 

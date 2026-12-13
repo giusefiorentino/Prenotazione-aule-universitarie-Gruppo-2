@@ -20,6 +20,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -177,7 +178,7 @@ public class DocenteDAO implements DocenteDAOInterface{
      * @param[in] email Indirizzo email istituzionale univoco del docente da eliminare.
      * @throws IllegalArgumentException Se l'email passata è nulla o vuota.
      */
-    @Override
+    /*@Override
     public void elimina(String email) {
         if (email == null || email.trim().isEmpty()) {
             throw new IllegalArgumentException("L'email del docente da eliminare non può essere nullo o vuoto");
@@ -193,23 +194,40 @@ public class DocenteDAO implements DocenteDAOInterface{
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'eliminazione del docente dal database: " + e.getMessage(), e);
         }
-    }
+    }*/
 
      /**
-     * @brief Elimina tutte le istanze di Docente presenti nel sistema di persistenza.
+     * @brief Elimina tutte le istanze di Docente presenti nella lista passata come parametro.
+     *
+     * @post Il sistema di persistenza non contiene alcun docente presente nella lista passata come parametro.
      * 
-     * @post La tabella docenti nel database SQLite non contiene alcuna riga.
+     * @param[in] prenotazioni Lista contentente i docenti da eliminare.
      */
     @Override
-    public void eliminaTutti() {
-        String sql="DELETE FROM docenti";
-        
-        try(Connection conn=dbManager.getConnection();
-                Statement stmt=conn.createStatement()){
-            
-            stmt.executeUpdate(sql);
+    public void elimina(List<Docente> docenti) {
+        if (docenti == null || docenti.isEmpty()) {
+            throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
+        }
+        for (Docente d : docenti) {
+            if (d == null || d.getEmail() == null || d.getEmail().trim().isEmpty()) {
+                throw new IllegalArgumentException("Elemento docente non valido nella lista da eliminare.");
+            }
+        }
+
+        String sql = "DELETE FROM docenti WHERE email = ?";
+        try (Connection conn = dbManager.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            conn.setAutoCommit(false);
+
+            for (Docente d : docenti) {
+                ps.setString(1, d.getEmail());
+                ps.addBatch();
+            }
+
+            ps.executeBatch();
+            conn.commit();
+
         } catch (SQLException e) {
-            throw new RuntimeException("Errore durante lo svuotamento della tabella docenti: " + e.getMessage(), e);
+            throw new RuntimeException("Errore durante l'eliminazione multipla dei docenti", e);
         }
     }
 }

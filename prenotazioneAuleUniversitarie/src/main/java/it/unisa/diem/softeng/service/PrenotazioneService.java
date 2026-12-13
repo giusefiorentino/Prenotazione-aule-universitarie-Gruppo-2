@@ -340,13 +340,30 @@ public class PrenotazioneService {
      * @param[in] prenotazione Oggetto Prenotazione da eliminare.
      * @throws ValidazioneException Se la prenotazione passata è nulla o non presente nel sistema.
      */
-    public void eliminaPrenotazione(Prenotazione prenotazione) throws ValidazioneException {
+    /*public void eliminaPrenotazione(Prenotazione prenotazione) throws ValidazioneException {
         if (prenotazione == null || !prenotazioni.containsKey(prenotazione.getId())) {
             throw new ValidazioneException("Selezionare una prenotazione valida da eliminare.");
         }
 
         prenotazioneDAO.elimina(prenotazione.getId());
         prenotazioni.remove(prenotazione.getId());
+    }*/
+    
+    public void eliminaPrenotazioni(List<Prenotazione> prenotazioniDaEliminare) throws ValidazioneException {
+        if (prenotazioniDaEliminare == null || prenotazioniDaEliminare.isEmpty()) {
+            throw new ValidazioneException("Prenotazioni da eliminare non valide.");
+        }
+
+        for (Prenotazione p : prenotazioniDaEliminare) {
+            if (p == null || p.getId() == null || !prenotazioni.containsKey(p.getId())) {
+                throw new ValidazioneException("Una o più prenotazioni selezionate non sono valide.");
+            }
+        }
+
+        prenotazioneDAO.elimina(prenotazioniDaEliminare);
+        for (Prenotazione p : prenotazioniDaEliminare) {
+            prenotazioni.remove(p.getId());
+        }
     }
 
     /**
@@ -364,21 +381,21 @@ public class PrenotazioneService {
         }
 
         String idRicorrentePulito = idPrenotazioneRicorrente.trim();
-        List<String> idDaRimuovere = new ArrayList<>();
+        List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione p : prenotazioni.values()) {
             if (idRicorrentePulito.equals(p.getIdPrenotazioneRicorrente())) {
-                idDaRimuovere.add(p.getId());
+                daRimuovere.add(p);
             }
         }
 
-        if (idDaRimuovere.isEmpty()) {
+        if (daRimuovere.isEmpty()) {
             throw new ValidazioneException("Nessuna prenotazione ricorrente trovata con l'ID specificato.");
         }
 
-        for (String idSingolo : idDaRimuovere) {
-            prenotazioneDAO.elimina(idSingolo);
-            prenotazioni.remove(idSingolo);
+        prenotazioneDAO.elimina(daRimuovere);
+        for (Prenotazione p : daRimuovere) {
+            prenotazioni.remove(p.getId());
         }
     }
 
@@ -391,23 +408,25 @@ public class PrenotazioneService {
      * @param[in] idAula Identificativo univoco dell'aula.
      * @throws ValidazioneException Se idAula è nullo o vuoto.
      */
-    public void cancellaPrenotazioniPerAula(String idAula) throws ValidazioneException {
+    public void eliminaPrenotazioniPerAula(String idAula) throws ValidazioneException {
         if (idAula == null || idAula.trim().isEmpty()) {
             throw new ValidazioneException("Codice aula non valido.");
         }
 
         String idAulaPulito = idAula.trim();
-        List<String> idDaRimuovere = new ArrayList<>();
+        List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione p : prenotazioni.values()) {
             if (p.getAula() != null && idAulaPulito.equalsIgnoreCase(p.getAula().getId())) {
-                idDaRimuovere.add(p.getId());
+                daRimuovere.add(p);
             }
         }
 
-        for (String idSingolo : idDaRimuovere) {
-            prenotazioneDAO.elimina(idSingolo);
-            prenotazioni.remove(idSingolo);
+        if (!daRimuovere.isEmpty()) {
+            prenotazioneDAO.elimina(daRimuovere);
+            for (Prenotazione p : daRimuovere) {
+                prenotazioni.remove(p.getId());
+            }
         }
     }
 
@@ -420,23 +439,25 @@ public class PrenotazioneService {
      * @param[in] emailDocente Indirizzo email istituzionale del docente.
      * @throws ValidazioneException Se emailDocente è nullo o vuoto.
      */
-    public void cancellaPrenotazioniPerDocente(String emailDocente) throws ValidazioneException {
+    public void eliminaPrenotazioniPerDocente(String emailDocente) throws ValidazioneException {
         if (emailDocente == null || emailDocente.trim().isEmpty()) {
             throw new ValidazioneException("Email docente non valida.");
         }
 
         String emailPulita = emailDocente.trim();
-        List<String> idDaRimuovere = new ArrayList<>();
+        List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione p : prenotazioni.values()) {
             if (p.getDocente() != null && emailPulita.equalsIgnoreCase(p.getDocente().getEmail())) {
-                idDaRimuovere.add(p.getId());
+                daRimuovere.add(p);
             }
         }
 
-        for (String idSingolo : idDaRimuovere) {
-            prenotazioneDAO.elimina(idSingolo);
-            prenotazioni.remove(idSingolo);
+        if (!daRimuovere.isEmpty()) {
+            prenotazioneDAO.elimina(daRimuovere);
+            for (Prenotazione p : daRimuovere) {
+                prenotazioni.remove(p.getId());
+            }
         }
     }
 
@@ -450,8 +471,29 @@ public class PrenotazioneService {
      * @param[in] docente Docente per cui filtrare (se null, non filtra per docente).
      * @return Lista delle prenotazioni filtrate.
      */
-    public List<Prenotazione> cercaPrenotazioni(Aula aula, Docente docente) {
-        if (aula == null && docente == null) {
+    public List<Prenotazione> cercaPrenotazioni(String filtroTesto) {
+        
+        List<Prenotazione> tuttiOrdinati = getPrenotazioniOrdinatePerDataEOra();
+        if (filtroTesto == null ||  filtroTesto.trim().isEmpty()) {
+            return tuttiOrdinati;
+        }
+        String filtro = (filtroTesto == null) ? "" : filtroTesto.trim().toLowerCase();
+
+        List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : tuttiOrdinati) {
+            if(p.getAula() != null && p.getDocente() != null && p.getDenominazioneCorso() != null){
+                if (p.getAula().toString().toLowerCase().contains(filtro)
+                        || p.getDocente().toString().toLowerCase().contains(filtro)
+                        || p.getData().toString().toLowerCase().contains(filtro)
+                        || p.getDenominazioneCorso().toLowerCase().contains(filtro)
+                        || p.getTipo().toString().toLowerCase().contains(filtro)) {
+                    risultati.add(p);
+                }
+            }
+        }
+        return risultati;
+        
+        /*if (aula == null && docente == null) {
             return new ArrayList<>(prenotazioni.values());
         }
 
@@ -465,7 +507,7 @@ public class PrenotazioneService {
                 risultato.add(p);
             }
         }
-        return risultato;
+        return risultato;*/
     }
     
     /**

@@ -21,6 +21,8 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -454,33 +456,31 @@ public class AulaController {
      */
     @FXML
     private void handleEliminaAula(ActionEvent event) {
-        List<Aula> selezionate = new ArrayList<>(auleTable.getSelectionModel().getSelectedItems());
+        List<Aula> selezionati = new ArrayList<>(auleTable.getSelectionModel().getSelectedItems());
 
-        if (selezionate.isEmpty()) {
-            mostraErrore("Nessuna selezione", "Seleziona almeno un'aula dalla tabella da eliminare.");
+        if (selezionati.isEmpty()) {
+            mostraErrore("Nessuna selezione", "Seleziona almeno un docente dalla tabella da eliminare.");
             return;
         }
 
-        String messaggio = (selezionate.size() == 1)
-                ? "Vuoi davvero eliminare l'aula " + selezionate.get(0).getNome() + " e le relative prenotazioni?"
-                : "Vuoi davvero eliminare le " + selezionate.size() + " aule selezionate e tutte le relative prenotazioni?";
+        String messaggio = (selezionati.size() == 1)
+                ? "Vuoi davvero eliminare l'aula " + selezionati.get(0).toString() + ") e le relative prenotazioni?"
+                : "Vuoi davvero eliminare le " + selezionati.size() + " aule selezionate e tutte le relative prenotazioni?";
 
         if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
             return;
         }
 
+            auleTable.getSelectionModel().clearSelection();
         try {
-            for (Aula a : selezionate) {
-                prenotazioneService.cancellaPrenotazioniPerAula(a.getId());
-                aulaService.eliminaAula(a);
-            }
+            aulaService.eliminaAule(selezionati);
+        } catch (ValidazioneException ex) {
+            this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());
+        }
 
             aggiornaTabella();
             clearFields();
 
-        } catch (ValidazioneException ex) {
-            mostraErrore("Errore:", ex.getMessage());
-        }
     }
 
     /**

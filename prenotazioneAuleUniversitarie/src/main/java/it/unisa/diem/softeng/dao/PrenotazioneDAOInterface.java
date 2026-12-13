@@ -9,6 +9,7 @@
 package it.unisa.diem.softeng.dao;
 
 import it.unisa.diem.softeng.model.Prenotazione;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -47,13 +48,13 @@ public interface PrenotazioneDAOInterface {
     void elimina(String id);
 
     /**
-     * @brief Elimina tutte le istanze di Prenotazione presenti nel sistema di persistenza.
+     * @brief Elimina tutte le istanze di Prenotazione presenti nella lista passata come parametro.
      *
-     * Utile principalmente per il reset dell'ambiente durante i test automatizzati.
-     *
-     * @post Il sistema di persistenza non contiene alcuna istanza di Prenotazione.
+     * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
      */
-    void eliminaTutti();
+    void elimina(List<Prenotazione> prenotazioni);
 
     /**
      * @brief Restituisce una mappa composta da tutte le istanze delle prenotazioni presenti sul sistema di persistenza.

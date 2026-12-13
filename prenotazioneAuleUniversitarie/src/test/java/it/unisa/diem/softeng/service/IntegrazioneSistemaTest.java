@@ -11,6 +11,8 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -54,7 +56,6 @@ public class IntegrazioneSistemaTest {
                 aula, docente, TipoAttivita.LEZIONE, "Ingegneria del Software",
                 data, LocalTime.of(9, 0), LocalTime.of(11, 0), false, null);
 
-        // Simula chiusura e riapertura dell'applicazione ricaricando i Service dal file SQLite
         DatabaseManager db2 = new DatabaseManager(dbPath);
         AulaService aulaService2 = new AulaService(new AulaDAO(db2));
         DocenteService docenteService2 = new DocenteService(new DocenteDAO(db2));
@@ -66,11 +67,13 @@ public class IntegrazioneSistemaTest {
         assertEquals("INGEGNERIA DEL SOFTWARE",
                 prenService2.getTuttePrenotazioni().get("PREN-0001").getDenominazioneCorso());
 
-        // Verifica coerenza dell'eliminazione in cascata aula -> prenotazioni
-        prenService2.cancellaPrenotazioniPerAula(aula.getId());
-        aulaService2.eliminaAula(aula);
+        prenService2.eliminaPrenotazioniPerAula(aula.getId());
+        List<Aula> daEliminare = new ArrayList<>();
+        daEliminare.add(aula);
+        aulaService2.eliminaAule(daEliminare);
 
         PrenotazioneService prenService3 = new PrenotazioneService(new PrenotazioneDAO(db2));
         assertTrue(prenService3.getTuttePrenotazioni().isEmpty());
+        assertTrue(aulaService2.getTutteAule().isEmpty());
     }
 }
