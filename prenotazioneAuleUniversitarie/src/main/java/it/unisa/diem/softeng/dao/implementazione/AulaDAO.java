@@ -108,32 +108,6 @@ public class AulaDAO implements AulaDAOInterface {
     }
 
     /**
-     * @brief Elimina un'istanza di Aula dal database SQLite individuandola tramite il suo id.
-     *
-     * @pre idAula != null && !idAula.trim().isEmpty()
-     * @post L'aula con identificativo pari a idAula non è più presente nel database.
-     *
-     * @param[in] idAula Codice identificativo univoco dell'aula da eliminare.
-     */
-    /*@Override
-    public void elimina(String idAula) {
-        if (idAula == null || idAula.trim().isEmpty()) {
-            throw new IllegalArgumentException("L'ID dell'aula da eliminare non può essere nullo o vuoto");
-        }
-
-        String sql = "DELETE FROM aule WHERE id_aula = ?";
-
-        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setString(1, idAula);
-            pstmt.executeUpdate();
-            
-        } catch (SQLException e) {
-            throw new RuntimeException("Errore durante l'eliminazione dell'aula dal database: " + e.getMessage(), e);
-        }
-    }*/
-
-    /**
      * @brief Elimina tutte le istanze di Aula presenti nella lista passata come parametro.
      *
      * @post Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.

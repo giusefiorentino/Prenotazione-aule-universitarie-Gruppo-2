@@ -169,33 +169,6 @@ public class DocenteDAO implements DocenteDAOInterface{
         }
     }
 
-    /**
-     * @brief Elimina un'istanza di Docente dal sistema di persistenza individuandola tramite la sua email.
-     * 
-     * @pre email != null && !email.trim().isEmpty()
-     * @post Il docente con email pari al parametro passato non è più presente nel database SQLite.
-     * 
-     * @param[in] email Indirizzo email istituzionale univoco del docente da eliminare.
-     * @throws IllegalArgumentException Se l'email passata è nulla o vuota.
-     */
-    /*@Override
-    public void elimina(String email) {
-        if (email == null || email.trim().isEmpty()) {
-            throw new IllegalArgumentException("L'email del docente da eliminare non può essere nullo o vuoto");
-        }
-
-        String sql = "DELETE FROM docenti WHERE email = ?";
-
-        try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setString(1, email);
-            pstmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Errore durante l'eliminazione del docente dal database: " + e.getMessage(), e);
-        }
-    }*/
-
      /**
      * @brief Elimina tutte le istanze di Docente presenti nella lista passata come parametro.
      *

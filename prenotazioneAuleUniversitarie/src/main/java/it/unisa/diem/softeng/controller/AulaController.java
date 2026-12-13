@@ -609,18 +609,15 @@ public class AulaController {
             String oldText = change.getControlText();
             String newText = change.getControlNewText();
 
-            // Se l'utente preme Backspace cancellando solo ':', rimuove anche la cifra precedente
             if (oldText.length() == 3 && oldText.endsWith(":") && newText.length() == 2 && !newText.contains(":")) {
                 newText = newText.substring(0, 1);
             }
 
-            // Estrae solo le cifre e limita a massimo 4 numeri (HHmm)
             String digits = newText.replaceAll("[^0-9]", "");
             if (digits.length() > 4) {
                 digits = digits.substring(0, 4);
             }
 
-            // Ricostruisce la stringa con ':' automatico a partire dalle 2 cifre
             String formatted;
             if (digits.length() >= 2) {
                 formatted = digits.substring(0, 2) + ":" + digits.substring(2);

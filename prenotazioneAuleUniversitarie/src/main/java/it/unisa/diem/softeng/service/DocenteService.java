@@ -150,23 +150,13 @@ public class DocenteService {
     }
 
     /**
-     * @brief Elimina un docente esistente dalla mappa in memoria e dal meccanismo per la persistenza.
+     * @brief Elimina tutte le istanze di Docente presenti nella lista passata come parametro.
      *
-     * @pre docente != null
-     * @post Il docente con email corrispondente non è più presente in docenti e la modifica è salvata tramite docenteDAO.
-     *
-     * @param[in] docente Oggetto Docente da eliminare.
-     * @throws ValidazioneException Se il docente passato è nullo o non presente nel sistema.
+     * @pre docentiDaEliminare != null && !docentiDaEliminare.isEmpty()
+     * @post Il sistema di persistenza non contiene alcun docente presente nella lista passata come parametro.
+     * 
+     * @param[in] docentiDaEliminare Lista contentente i docenti da eliminare.
      */
-    /*public void eliminaDocente(Docente docente) throws ValidazioneException {
-        if (docente == null || !docenti.containsKey(docente.getEmail())) {
-            throw new ValidazioneException("Selezionare un docente valido da eliminare.");
-        }
-
-        docenteDAO.elimina(docente.getEmail());
-        docenti.remove(docente.getEmail());
-    }*/
-    
     public void eliminaDocenti(List<Docente> docentiDaEliminare) throws ValidazioneException{
         if (docentiDaEliminare == null || docentiDaEliminare.isEmpty()) {
             throw new ValidazioneException("Docenti da eliminare non validi.");

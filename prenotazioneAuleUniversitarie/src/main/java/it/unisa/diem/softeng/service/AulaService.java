@@ -178,23 +178,13 @@ public class AulaService {
     }
 
     /**
-     * @brief Elimina un'aula esistente dalla mappa in memoria e dal meccanismo per la persistenza.
+     * @brief Elimina tutte le istanze di Aula presenti nella lista passata come parametro.
      *
-     * @pre aula != null
-     * @post L'aula con id corrispondente non è più presente in aule e la modifica è salvata tramite aulaDAO.
-     *
-     * @param[in] aula Oggetto Aula da eliminare.
-     * @throws ValidazioneException Se l'aula passata è nulla o non presente nel sistema.
+     * @pre auleDaEliminare!= null && !auleDaEliminare.isEmpty()
+     * @post Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
      */
-    /*public void eliminaAula(Aula aula) throws ValidazioneException {
-        if (aula == null || !aule.containsKey(aula.getId())) {
-            throw new ValidazioneException("Selezionare un'aula valida da eliminare.");
-        }
-        
-        aulaDAO.elimina(aula.getId());
-        aule.remove(aula.getId());
-    }*/
-    
     public void eliminaAule(List<Aula> auleDaEliminare) throws ValidazioneException{
         if (auleDaEliminare == null || auleDaEliminare.isEmpty()) {
             throw new ValidazioneException("Aule da eliminare non valide.");

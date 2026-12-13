@@ -332,23 +332,13 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief Elimina una singola prenotazione esistente dalla mappa in memoria e dal meccanismo per la persistenza.
+     * @brief Elimina tutte le istanze di Prenotazione presenti nella lista passata come parametro.
      *
-     * @pre prenotazione != null
-     * @post La prenotazione con id corrispondente non è più presente in prenotazioni e la rimozione è salvata tramite prenotazioneDAO.
-     *
-     * @param[in] prenotazione Oggetto Prenotazione da eliminare.
-     * @throws ValidazioneException Se la prenotazione passata è nulla o non presente nel sistema.
+     * @pre prenotazioniDaEliminare != null && !prenotazioniDaEliminare.isEmpty()
+     * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
+     * 
+     * @param[in] prenotazioniDaEliminare Lista contentente le prenotazioni da eliminare.
      */
-    /*public void eliminaPrenotazione(Prenotazione prenotazione) throws ValidazioneException {
-        if (prenotazione == null || !prenotazioni.containsKey(prenotazione.getId())) {
-            throw new ValidazioneException("Selezionare una prenotazione valida da eliminare.");
-        }
-
-        prenotazioneDAO.elimina(prenotazione.getId());
-        prenotazioni.remove(prenotazione.getId());
-    }*/
-    
     public void eliminaPrenotazioni(List<Prenotazione> prenotazioniDaEliminare) throws ValidazioneException {
         if (prenotazioniDaEliminare == null || prenotazioniDaEliminare.isEmpty()) {
             throw new ValidazioneException("Prenotazioni da eliminare non valide.");

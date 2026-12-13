@@ -313,11 +313,6 @@ private void handleEliminaDocente(ActionEvent event) {
      */
     @FXML
     private void handleCercaDocente(ActionEvent event) {
-        /*String testo = (cercaField != null && cercaField.getText() != null)
-                ? cercaField.getText().trim()
-                : "";
-
-        docenti.setAll(docenteService.cercaDocenti(testo));*/
         aggiornaTabella();
     }
     

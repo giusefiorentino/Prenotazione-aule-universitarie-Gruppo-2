@@ -225,6 +225,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     /**
      * @brief Elimina tutte le istanze di Prenotazione presenti nella lista passata come parametro.
      *
+     * @pre prenotazioni != null && !prenotazioni.isEmpty()
      * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
      * 
      * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
