@@ -88,6 +88,10 @@ public class MainController {
         contenitoreCentrale.setVisible(false);
         contenitoreCentrale.setManaged(false);
         setHomeVisible(true);
+
+        if (percorsoDbCorrente != null) {
+            verificaDatabaseEsistente();
+        }
     }
 
     /**
@@ -113,13 +117,21 @@ public class MainController {
             }
         });
 
+        String testoInizialeBtn = scegliPercorsoBtn.getText();
+        scegliPercorsoBtn.getProperties().put("testoIniziale", testoInizialeBtn);
+
         Preferences prefs = Preferences.userNodeForPackage(MainController.class);
         String percorsoSalvato = prefs.get(PREF_DB_PATH, null);
         if (percorsoSalvato != null && !percorsoSalvato.trim().isEmpty()) {
             File fileDb = new File(percorsoSalvato);
-            if (fileDb.getParentFile() != null && fileDb.getParentFile().exists()) {
+            if (fileDb.exists() && fileDb.isFile() && fileDb.length() > 0) {
                 inizializzaDatabase(percorsoSalvato);
+            } else {
+                resettaStatoDatabase(false);
+                javafx.application.Platform.runLater(() -> resettaStatoDatabase(true));
             }
+        } else {
+            resettaStatoDatabase(false);
         }
     }
 
@@ -242,6 +254,9 @@ public class MainController {
      */
     @FXML
     private void handleMostraAule() throws IOException {
+        if (!verificaDatabaseEsistente()) {
+            return;
+        }
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/AulaView.fxml"));
         Parent vista = loader.load();
 
@@ -259,6 +274,9 @@ public class MainController {
      */
     @FXML
     private void handleMostraDocenti() throws IOException {
+        if (!verificaDatabaseEsistente()) {
+            return;
+        }
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/DocenteView.fxml"));
         Parent vista = loader.load();
 
@@ -276,6 +294,9 @@ public class MainController {
      */
     @FXML
     private void handleMostraPrenotazioni() throws IOException {
+        if (!verificaDatabaseEsistente()) {
+            return;
+        }
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/softeng/view/PrenotazioneView.fxml"));
         Parent vista = loader.load();
 
@@ -308,5 +329,59 @@ public class MainController {
             homeBox.setVisible(visibile);
             homeBox.setManaged(visibile);
         }
+    }
+    
+    /**
+    * @brief Ripristina lo stato iniziale dell'interfaccia quando non è presente un database valido.
+    *
+    * @param[in] avvisaERiscegli Se true, informa l'utente che il database non è stato trovato e apre il selettore.
+    */
+   private void resettaStatoDatabase(boolean avvisaERiscegli) {
+       Preferences.userNodeForPackage(MainController.class).remove(PREF_DB_PATH);
+       this.percorsoDbCorrente = null;
+       setServices(null, null, null);
+
+       auleBtn.setDisable(true);
+       docentiBtn.setDisable(true);
+       prenotazioniBtn.setDisable(true);
+
+       String testoIniziale = (String) scegliPercorsoBtn.getProperties().getOrDefault("testoIniziale", "Scegli percorso database");
+       scegliPercorsoBtn.setText(testoIniziale);
+       scegliPercorsoBtn.setTooltip(null);
+       scegliPercorsoBtn.getStyleClass().remove("btn-db-attivo");
+
+       mostraHome();
+
+       if (avvisaERiscegli) {
+           Alert alert = new Alert(Alert.AlertType.WARNING);
+           alert.setTitle("Database non trovato");
+           alert.setHeaderText("Il file del database non esiste più nel percorso selezionato");
+           alert.setContentText("Seleziona una nuova cartella per creare o aprire il database delle prenotazioni.");
+           alert.showAndWait();
+
+           handleScegliPercorsoDatabase();
+       }
+   }
+   
+   public void gestisciDatabaseMancante() {
+        resettaStatoDatabase(true);
+    }
+
+    /**
+     * @brief Verifica che il file del database corrente esista ancora fisicamente su disco.
+     *
+     * @return true se il database è presente e accessibile, false altrimenti (ripristinando lo stato iniziale).
+     */
+    private boolean verificaDatabaseEsistente() {
+        if (percorsoDbCorrente == null || percorsoDbCorrente.trim().isEmpty()) {
+            resettaStatoDatabase(false);
+            return false;
+        }
+        File fileDb = new File(percorsoDbCorrente);
+        if (!fileDb.exists() || !fileDb.isFile() || fileDb.length() == 0) {
+            resettaStatoDatabase(true);
+            return false;
+        }
+        return true;
     }
 }

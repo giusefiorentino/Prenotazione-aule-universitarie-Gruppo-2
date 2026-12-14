@@ -8,6 +8,7 @@
  */
 package it.unisa.diem.softeng.dao;
 
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Aula;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +27,7 @@ public interface AulaDAOInterface {
      *
      * @param[in] aula Oggetto della classe Aula da salvare.
      */
-    void salva(Aula aula);
+    void salva(Aula aula)throws DatabaseNonTrovatoException;
 
     /**
      * @brief Aggiorna i dati di un'istanza di Aula già presente nel sistema di persistenza.
@@ -36,17 +37,7 @@ public interface AulaDAOInterface {
      *
      * @param[in] aula Oggetto della classe Aula contenente l'id dell'aula da aggiornare e i nuovi valori.
      */
-    void aggiorna(Aula aula);
-
-    /**
-     * @brief Elimina un'istanza di Aula dal sistema di persistenza individuandola tramite il suo id.
-     *
-     * @pre idAula != null && !idAula.trim().isEmpty()
-     * @post L'aula con identificativo pari a idAula non è più presente nel sistema di persistenza.
-     *
-     * @param[in] idAula Codice identificativo univoco dell'aula da eliminare.
-     */
-    //void elimina(String idAula);
+    void aggiorna(Aula aula)throws DatabaseNonTrovatoException;
 
     /**
      * @brief Elimina tutte le istanze di Aula presenti nella lista passata come parametro.
@@ -55,7 +46,7 @@ public interface AulaDAOInterface {
      * 
      * @param[in] prenotazioni Lista contentente le aule da eliminare.
      */
-    void elimina(List<Aula> aule);
+    void elimina(List<Aula> aule) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Restituisce una mappa composta da tutte le istanze delle aule presenti sul sistema di persistenza.
@@ -65,5 +56,5 @@ public interface AulaDAOInterface {
      *
      * @return Mappa contenente oggetti di tipo Aula associati al proprio identificativo.
      */
-    Map<String, Aula> caricaTutti();
+    Map<String, Aula> caricaTutti()  throws DatabaseNonTrovatoException;
 }

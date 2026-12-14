@@ -9,6 +9,7 @@
 package it.unisa.diem.softeng.controller;
 
 import it.unisa.diem.softeng.exception.ConflittoPrenotazioneException;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
@@ -28,6 +29,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Supplier;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
@@ -671,6 +674,10 @@ public class PrenotazioneController {
             mostraErrore("Errore formato orario:", "Inserisci gli orari nel formato HH:mm (es. 09:30).");
         } catch (ValidazioneException | ConflittoPrenotazioneException ex) {
             mostraErrore("Errore:", ex.getMessage());
+        } catch (DatabaseNonTrovatoException ex) {
+            if (mainController != null) {
+                    mainController.gestisciDatabaseMancante();
+                } 
         }
     }
 
@@ -740,6 +747,10 @@ public class PrenotazioneController {
 
         } catch (ValidazioneException ex) {
             mostraErrore("Errore:", ex.getMessage());
+        } catch (DatabaseNonTrovatoException ex) {
+            if (mainController != null) {
+                    mainController.gestisciDatabaseMancante();
+                } 
         }
     }
 

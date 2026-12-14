@@ -8,6 +8,8 @@
  */
 package it.unisa.diem.softeng.dao;
 
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
+import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -48,8 +50,16 @@ public class DatabaseManager {
      *
      * @return Oggetto Connection verso il database SQLite.
      * @throws SQLException Se si verifica un errore durante l'apertura della connessione.
+     * @throws DatabaseNonTrovatoException Se il file del database non esiste più o è vuoto.
      */
-    public Connection getConnection() throws SQLException {
+    public Connection getConnection() throws SQLException, DatabaseNonTrovatoException {
+        if (storagePath != null && !storagePath.contains(":memory:")) {
+            String percorsoFile = storagePath.substring("jdbc:sqlite:".length());
+            File dbFile = new File(percorsoFile);
+            if (!dbFile.exists() || !dbFile.isFile() || dbFile.length() == 0) {
+                throw new DatabaseNonTrovatoException("Il file del database non esiste più: " + percorsoFile);
+            }
+        }
         return DriverManager.getConnection(storagePath);
     }
 
@@ -90,7 +100,7 @@ public class DatabaseManager {
                                 + "FOREIGN KEY (email_docente) REFERENCES docenti(email)"
                                 + ");";
 
-        try (Connection conn = getConnection();Statement stmt = conn.createStatement()) 
+        try (Connection conn = DriverManager.getConnection(storagePath);Statement stmt = conn.createStatement()) 
         {
             stmt.execute(sqlAule);
             stmt.execute(sqlDocenti);

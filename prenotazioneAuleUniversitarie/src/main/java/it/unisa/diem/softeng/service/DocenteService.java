@@ -11,6 +11,7 @@
 package it.unisa.diem.softeng.service;
 
 import it.unisa.diem.softeng.dao.DocenteDAOInterface;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
 import java.util.ArrayList;
@@ -42,7 +43,7 @@ public class DocenteService {
      *
      * @param[in] docenteDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
-    public DocenteService(DocenteDAOInterface docenteDAO) {
+    public DocenteService(DocenteDAOInterface docenteDAO) throws DatabaseNonTrovatoException {
         this.docenteDAO = docenteDAO;
         this.docenti = docenteDAO.caricaTutti();
     }
@@ -103,7 +104,7 @@ public class DocenteService {
      * @param[in] cognome Cognome del docente.
      * @throws ValidazioneException Se i dati inseriti non sono validi.
      */
-    public void aggiungiDocente(String nome, String cognome) throws ValidazioneException {
+    public void aggiungiDocente(String nome, String cognome) throws ValidazioneException, DatabaseNonTrovatoException {
         if (!controlloAttributi(nome, cognome)) {
             throw new ValidazioneException("Dati inseriti non validi: verificare nome e cognome.");
         }
@@ -129,7 +130,7 @@ public class DocenteService {
      * @return Il nuovo oggetto Docente aggiornato (con la nuova email istituzionale).
      * @throws ValidazioneException Se il docente non esiste o se i nuovi dati inseriti non sono validi.
      */
-    public Docente modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException {
+    public Docente modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (docente == null || !docenti.containsKey(docente.getEmail())) {
             throw new ValidazioneException("Docente da modificare non trovato.");
         }
@@ -157,7 +158,7 @@ public class DocenteService {
      * 
      * @param[in] docentiDaEliminare Lista contentente i docenti da eliminare.
      */
-    public void eliminaDocenti(List<Docente> docentiDaEliminare) throws ValidazioneException{
+    public void eliminaDocenti(List<Docente> docentiDaEliminare) throws ValidazioneException, DatabaseNonTrovatoException{
         if (docentiDaEliminare == null || docentiDaEliminare.isEmpty()) {
             throw new ValidazioneException("Docenti da eliminare non validi.");
         }

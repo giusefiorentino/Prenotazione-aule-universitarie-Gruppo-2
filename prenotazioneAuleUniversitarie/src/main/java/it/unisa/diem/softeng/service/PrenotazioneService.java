@@ -12,6 +12,7 @@ package it.unisa.diem.softeng.service;
 
 import it.unisa.diem.softeng.dao.PrenotazioneDAOInterface;
 import it.unisa.diem.softeng.exception.ConflittoPrenotazioneException;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
@@ -50,7 +51,7 @@ public class PrenotazioneService {
      *
      * @param[in] prenotazioneDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
-    public PrenotazioneService(PrenotazioneDAOInterface prenotazioneDAO) {
+    public PrenotazioneService(PrenotazioneDAOInterface prenotazioneDAO)  throws DatabaseNonTrovatoException{
         this.prenotazioneDAO = prenotazioneDAO;
         this.prenotazioni = prenotazioneDAO.caricaTutti();
     }
@@ -195,7 +196,7 @@ public class PrenotazioneService {
      */
     public void aggiungiPrenotazione(Aula aula, Docente docente, TipoAttivita tipo,
             String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
-            boolean ricorrente, LocalDate dataTermineRicorrenza) throws ConflittoPrenotazioneException, ValidazioneException {
+            boolean ricorrente, LocalDate dataTermineRicorrenza) throws ConflittoPrenotazioneException, ValidazioneException, DatabaseNonTrovatoException {
 
         if (!controlloAttributi(aula, docente, tipo, denominazioneCorso, data, oraInizio, oraFine, ricorrente, dataTermineRicorrenza)) {
             throw new ValidazioneException("Dati inseriti non validi: verificare tutti i campi.");
@@ -259,7 +260,7 @@ public class PrenotazioneService {
      */
     public void modificaPrenotazione(Aula aula, Docente docente, TipoAttivita tipo,
             String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
-            Prenotazione prenotazione) throws ConflittoPrenotazioneException, ValidazioneException {
+            Prenotazione prenotazione) throws ConflittoPrenotazioneException, ValidazioneException, DatabaseNonTrovatoException {
 
         if (prenotazione == null || !prenotazioni.containsKey(prenotazione.getId())) {
             throw new ValidazioneException("Prenotazione da modificare non trovata.");
@@ -316,7 +317,7 @@ public class PrenotazioneService {
      * @param[in] nuovoDocente Nuovo oggetto Docente aggiornato.
      * @throws ValidazioneException Se i parametri passati non sono validi.
      */
-    public void aggiornaDocenteNellePrenotazioni(String vecchiaEmail, Docente nuovoDocente) throws ValidazioneException {
+    public void aggiornaDocenteNellePrenotazioni(String vecchiaEmail, Docente nuovoDocente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (vecchiaEmail == null || vecchiaEmail.trim().isEmpty() || nuovoDocente == null) {
             throw new ValidazioneException("Dati non validi per l'aggiornamento delle prenotazioni del docente.");
         }
@@ -339,7 +340,7 @@ public class PrenotazioneService {
      * 
      * @param[in] prenotazioniDaEliminare Lista contentente le prenotazioni da eliminare.
      */
-    public void eliminaPrenotazioni(List<Prenotazione> prenotazioniDaEliminare) throws ValidazioneException {
+    public void eliminaPrenotazioni(List<Prenotazione> prenotazioniDaEliminare) throws ValidazioneException, DatabaseNonTrovatoException {
         if (prenotazioniDaEliminare == null || prenotazioniDaEliminare.isEmpty()) {
             throw new ValidazioneException("Prenotazioni da eliminare non valide.");
         }
@@ -365,7 +366,7 @@ public class PrenotazioneService {
      * @param[in] idPrenotazioneRicorrente Codice identificativo della serie ricorrente da eliminare.
      * @throws ValidazioneException Se l'identificativo è nullo, vuoto o non corrisponde ad alcuna serie esistente.
      */
-    public void eliminaPrenotazioniRicorrenti(String idPrenotazioneRicorrente) throws ValidazioneException {
+    public void eliminaPrenotazioniRicorrenti(String idPrenotazioneRicorrente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (idPrenotazioneRicorrente == null || idPrenotazioneRicorrente.trim().isEmpty()) {
             throw new ValidazioneException("Selezionare una prenotazione ricorrente valida.");
         }
@@ -398,7 +399,7 @@ public class PrenotazioneService {
      * @param[in] idAula Identificativo univoco dell'aula.
      * @throws ValidazioneException Se idAula è nullo o vuoto.
      */
-    public void eliminaPrenotazioniPerAula(String idAula) throws ValidazioneException {
+    public void eliminaPrenotazioniPerAula(String idAula) throws ValidazioneException, DatabaseNonTrovatoException {
         if (idAula == null || idAula.trim().isEmpty()) {
             throw new ValidazioneException("Codice aula non valido.");
         }
@@ -429,7 +430,7 @@ public class PrenotazioneService {
      * @param[in] emailDocente Indirizzo email istituzionale del docente.
      * @throws ValidazioneException Se emailDocente è nullo o vuoto.
      */
-    public void eliminaPrenotazioniPerDocente(String emailDocente) throws ValidazioneException {
+    public void eliminaPrenotazioniPerDocente(String emailDocente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (emailDocente == null || emailDocente.trim().isEmpty()) {
             throw new ValidazioneException("Email docente non valida.");
         }

@@ -12,6 +12,7 @@ package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.dao.DocenteDAOInterface;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Docente;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -59,7 +60,7 @@ public class DocenteDAO implements DocenteDAOInterface{
      * @throws IllegalArgumentException Se il docente passato è null.
      */
     @Override
-    public void salva(Docente docente) {
+    public void salva(Docente docente)  throws DatabaseNonTrovatoException{
         if(docente==null){
             throw new IllegalArgumentException("Il docente da salvare non può essere null");
         }
@@ -87,7 +88,7 @@ public class DocenteDAO implements DocenteDAOInterface{
      * @return mappa contenente oggetti di tipo Docente
      */
     @Override
-    public Map<String,Docente> caricaTutti() {
+    public Map<String,Docente> caricaTutti()  throws DatabaseNonTrovatoException{
         Map<String,Docente> docentiMap=new HashMap<>();
         String sql="SELECT email, nome, cognome FROM docenti";
         
@@ -117,7 +118,7 @@ public class DocenteDAO implements DocenteDAOInterface{
      * @throws IllegalArgumentException Se il docente passato è nullo.
      */
     @Override
-    public void aggiorna(Docente docente) {
+    public void aggiorna(Docente docente)  throws DatabaseNonTrovatoException{
         if(docente==null){
             throw new IllegalArgumentException("Il docente da aggiornare non può essere null");
         }
@@ -148,7 +149,7 @@ public class DocenteDAO implements DocenteDAOInterface{
      * @throws IllegalArgumentException Se vecchiaEmail è nulla/vuota o docenteAggiornato è null.
      */
     @Override
-    public void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato) {
+    public void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato)  throws DatabaseNonTrovatoException{
         if (vecchiaEmail == null || vecchiaEmail.trim().isEmpty() || docenteAggiornato == null) {
             throw new IllegalArgumentException("Parametri non validi per l'aggiornamento del docente");
         }
@@ -177,7 +178,7 @@ public class DocenteDAO implements DocenteDAOInterface{
      * @param[in] prenotazioni Lista contentente i docenti da eliminare.
      */
     @Override
-    public void elimina(List<Docente> docenti) {
+    public void elimina(List<Docente> docenti)  throws DatabaseNonTrovatoException{
         if (docenti == null || docenti.isEmpty()) {
             throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
         }

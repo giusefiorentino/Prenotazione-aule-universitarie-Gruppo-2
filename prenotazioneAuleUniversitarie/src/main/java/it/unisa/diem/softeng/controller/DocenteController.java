@@ -8,6 +8,7 @@
  */
 package it.unisa.diem.softeng.controller;
 
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.service.DocenteService;
@@ -268,6 +269,10 @@ public class DocenteController {
 
         } catch (ValidazioneException ex) {
             mostraErrore("Errore:", ex.getMessage());
+        } catch (DatabaseNonTrovatoException ex) {
+            if (mainController != null) {
+                    mainController.gestisciDatabaseMancante();
+                } 
         }
     }
 
@@ -302,6 +307,10 @@ private void handleEliminaDocente(ActionEvent event) {
             docenteService.eliminaDocenti(selezionati);
         } catch (ValidazioneException ex) {
             this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());
+        } catch (DatabaseNonTrovatoException ex) {
+            if (mainController != null) {
+                    mainController.gestisciDatabaseMancante();
+                } 
         }
 
         aggiornaTabella();

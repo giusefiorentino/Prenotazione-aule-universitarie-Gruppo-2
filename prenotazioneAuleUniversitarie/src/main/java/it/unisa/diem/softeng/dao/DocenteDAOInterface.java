@@ -8,6 +8,7 @@
  */
 package it.unisa.diem.softeng.dao;
 
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
 import java.util.List;
@@ -26,7 +27,7 @@ public interface DocenteDAOInterface {
      *
      * @param[in] docente Oggetto della classe Docente da salvare.
      */
-    void salva(Docente docente);
+    void salva(Docente docente) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Aggiorna i dati di un'istanza di Docente già presente nel sistema di persistenza.
@@ -36,7 +37,7 @@ public interface DocenteDAOInterface {
      *
      * @param[in] docente Oggetto della classe Docente contenente l'email del docente da aggiornare e i nuovi valori.
      */
-    void aggiorna(Docente docente);
+    void aggiorna(Docente docente) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Aggiorna i dati e l'email istituzionale di un'istanza di Docente già presente nel sistema di persistenza.
@@ -48,7 +49,7 @@ public interface DocenteDAOInterface {
      * @param[in] vecchiaEmail Email precedente del docente da aggiornare.
      * @param[in] docenteAggiornato Oggetto Docente contenente la nuova email e i nuovi dati anagrafici.
      */
-    void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato);
+    void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato) throws DatabaseNonTrovatoException;
     
     /**
      * @brief Elimina un'istanza di Docente dal sistema di persistenza individuandola tramite la sua email.
@@ -67,7 +68,7 @@ public interface DocenteDAOInterface {
      * 
      * @param[in] prenotazioni Lista contentente i docenti da eliminare.
      */
-    void elimina(List<Docente> docenti);
+    void elimina(List<Docente> docenti) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Restituisce una mappa composta da tutte le istanze dei docenti presenti sul sistema di persistenza.
@@ -77,5 +78,5 @@ public interface DocenteDAOInterface {
      *
      * @return Mappa contenente oggetti di tipo Docente associati alla propria email istituzionale.
      */
-    Map<String, Docente> caricaTutti();
+    Map<String, Docente> caricaTutti() throws DatabaseNonTrovatoException;
 }

@@ -8,6 +8,7 @@
  */
 package it.unisa.diem.softeng.dao;
 
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Prenotazione;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +26,7 @@ public interface PrenotazioneDAOInterface {
      *
      * @param[in] prenotazione Oggetto della classe Prenotazione da salvare.
      */
-    void salva(Prenotazione prenotazione);
+    void salva(Prenotazione prenotazione) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Aggiorna i dati di un'istanza di Prenotazione già presente nel sistema di persistenza.
@@ -35,7 +36,7 @@ public interface PrenotazioneDAOInterface {
      *
      * @param[in] prenotazione Oggetto della classe Prenotazione contenente l'id della prenotazione da aggiornare e i nuovi valori.
      */
-    void aggiorna(Prenotazione prenotazione);
+    void aggiorna(Prenotazione prenotazione) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Elimina un'istanza di Prenotazione dal sistema di persistenza individuandola tramite il suo id.
@@ -45,7 +46,7 @@ public interface PrenotazioneDAOInterface {
      *
      * @param[in] id Codice identificativo univoco della prenotazione da eliminare.
      */
-    void elimina(String id);
+    void elimina(String id) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Elimina tutte le istanze di Prenotazione presenti nella lista passata come parametro.
@@ -54,7 +55,7 @@ public interface PrenotazioneDAOInterface {
      * 
      * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
      */
-    void elimina(List<Prenotazione> prenotazioni);
+    void elimina(List<Prenotazione> prenotazioni) throws DatabaseNonTrovatoException;
 
     /**
      * @brief Restituisce una mappa composta da tutte le istanze delle prenotazioni presenti sul sistema di persistenza.
@@ -64,5 +65,5 @@ public interface PrenotazioneDAOInterface {
      *
      * @return Mappa contenente oggetti di tipo Prenotazione associati al proprio identificativo.
      */
-    Map<String, Prenotazione> caricaTutti();
+    Map<String, Prenotazione> caricaTutti() throws DatabaseNonTrovatoException;
 }

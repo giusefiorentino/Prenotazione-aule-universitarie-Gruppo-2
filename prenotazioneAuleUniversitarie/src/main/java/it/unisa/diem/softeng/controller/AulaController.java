@@ -8,6 +8,7 @@
  */
 package it.unisa.diem.softeng.controller;
 
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.DatoDuplicatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
@@ -480,6 +481,10 @@ public class AulaController {
             aulaService.eliminaAule(selezionati);
         } catch (ValidazioneException ex) {
             this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());
+        } catch (DatabaseNonTrovatoException ex) {
+            if (mainController != null) {
+                    mainController.gestisciDatabaseMancante();
+                }        
         }
 
             aggiornaTabella();
@@ -568,6 +573,10 @@ public class AulaController {
 
         } catch (NumberFormatException | ValidazioneException | DatoDuplicatoException ex) {
             mostraErrore("Errore:", ex.getMessage());
+        } catch (DatabaseNonTrovatoException ex) {
+            if (mainController != null) {
+                    mainController.gestisciDatabaseMancante();
+                }         
         }
     }
 

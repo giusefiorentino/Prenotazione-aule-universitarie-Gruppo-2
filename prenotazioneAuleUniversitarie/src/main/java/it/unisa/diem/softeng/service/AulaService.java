@@ -11,6 +11,7 @@
 package it.unisa.diem.softeng.service;
 
 import it.unisa.diem.softeng.dao.AulaDAOInterface;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.DatoDuplicatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
@@ -43,7 +44,7 @@ public class AulaService {
      * 
      * @param[in] aulaDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
      */
-    public AulaService(AulaDAOInterface aulaDAO) {
+    public AulaService(AulaDAOInterface aulaDAO) throws DatabaseNonTrovatoException {
         this.aulaDAO = aulaDAO;
         this.aule = aulaDAO.caricaTutti();
     }
@@ -123,7 +124,7 @@ public class AulaService {
      * @throws DatoDuplicatoException Se esiste già un'aula con lo stesso nome, edificio e piano.
      * @throws ValidazioneException Se i dati inseriti non sono validi.
      */
-    public void aggiungiAula(String nome, String edificio, int piano, int capienza) throws DatoDuplicatoException, ValidazioneException {
+    public void aggiungiAula(String nome, String edificio, int piano, int capienza) throws DatoDuplicatoException, ValidazioneException, DatabaseNonTrovatoException {
         
         if (!controlloAttributi(nome, edificio, capienza)) {
             throw new ValidazioneException("Dati inseriti non validi: verificare nome, edificio e capienza.");
@@ -157,7 +158,7 @@ public class AulaService {
      * @throws DatoDuplicatoException Se i nuovi dati coincidono con un'altra aula già presente.
      * @throws ValidazioneException Se i dati inseriti non sono validi o l'aula non esiste.
      */
-    public Aula modificaAula(String nome, String edificio, int piano, int capienza, Aula aula) throws DatoDuplicatoException, ValidazioneException {
+    public Aula modificaAula(String nome, String edificio, int piano, int capienza, Aula aula) throws DatoDuplicatoException, ValidazioneException, DatabaseNonTrovatoException {
         if (aula == null || !aule.containsKey(aula.getId())) {
             throw new ValidazioneException("Aula da modificare non trovata.");
         }
@@ -185,7 +186,7 @@ public class AulaService {
      * 
      * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
      */
-    public void eliminaAule(List<Aula> auleDaEliminare) throws ValidazioneException{
+    public void eliminaAule(List<Aula> auleDaEliminare) throws ValidazioneException, DatabaseNonTrovatoException{
         if (auleDaEliminare == null || auleDaEliminare.isEmpty()) {
             throw new ValidazioneException("Aule da eliminare non valide.");
         }

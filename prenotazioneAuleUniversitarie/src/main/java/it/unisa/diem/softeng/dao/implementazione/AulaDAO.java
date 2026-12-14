@@ -10,6 +10,7 @@ package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.AulaDAOInterface;
 import it.unisa.diem.softeng.dao.DatabaseManager;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Aula;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -55,7 +56,7 @@ public class AulaDAO implements AulaDAOInterface {
      * @param[in] aula Oggetto della classe Aula da salvare.
      */
     @Override
-    public void salva(Aula aula) {
+    public void salva(Aula aula) throws DatabaseNonTrovatoException{
         if (aula == null) {
             throw new IllegalArgumentException("L'aula da salvare non può essere null");
         }
@@ -85,7 +86,7 @@ public class AulaDAO implements AulaDAOInterface {
      * @param[in] aula Oggetto della classe Aula contenente l'id dell'aula da aggiornare e i nuovi valori.
      */
     @Override
-    public void aggiorna(Aula aula) {
+    public void aggiorna(Aula aula) throws DatabaseNonTrovatoException{
         if (aula == null) {
             throw new IllegalArgumentException("L'aula da aggiornare non può essere null");
         }
@@ -115,7 +116,7 @@ public class AulaDAO implements AulaDAOInterface {
      * @param[in] prenotazioni Lista contentente le aule da eliminare.
      */
     @Override
-    public void elimina(List<Aula> aule) {
+    public void elimina(List<Aula> aule) throws DatabaseNonTrovatoException{
         if (aule == null || aule.isEmpty()) {
             throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
         }
@@ -150,7 +151,7 @@ public class AulaDAO implements AulaDAOInterface {
      * @return Mappa contenente oggetti di tipo Aula associati al proprio identificativo.
      */
     @Override
-    public Map<String, Aula> caricaTutti() {
+    public Map<String, Aula> caricaTutti() throws DatabaseNonTrovatoException{
         Map<String, Aula> auleMap = new HashMap<>();
         String sql = "SELECT id_aula, nome, edificio, piano, capienza FROM aule";
 

@@ -12,6 +12,7 @@ package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.dao.PrenotazioneDAOInterface;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.model.Prenotazione;
@@ -63,7 +64,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
      * @param[in] prenotazioni Lista di oggetti della classe Prenotazione
      */
     @Override
-    public void salva(Prenotazione prenotazione) {
+    public void salva(Prenotazione prenotazione) throws DatabaseNonTrovatoException{
         if (prenotazione == null) {
             throw new IllegalArgumentException("La prenotazione da salvare non può essere null");
         }
@@ -103,7 +104,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
      * @return Lista contenente oggetti di tipo Prenotazione
      */
     @Override
-    public Map<String,Prenotazione> caricaTutti() {
+    public Map<String,Prenotazione> caricaTutti() throws DatabaseNonTrovatoException {
         Map<String, Prenotazione> prenotazioniMap = new HashMap<>();
         String sql = "SELECT p.id, p.tipo_attivita, p.denominazione_corso, p.data, p.ora_inizio, p.ora_fine, " +
                      "p.ricorrente, p.id_prenotazione_ricorrente, p.data_termine_ricorrente, " +
@@ -165,7 +166,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     * @throws IllegalArgumentException Se la prenotazione passata è null.
     */
     @Override
-    public void aggiorna(Prenotazione prenotazione) {
+    public void aggiorna(Prenotazione prenotazione) throws DatabaseNonTrovatoException {
         if (prenotazione == null) {
             throw new IllegalArgumentException("La prenotazione da aggiornare non può essere null");
         }
@@ -206,7 +207,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     * @throws IllegalArgumentException Se l'id passato è nullo o vuoto.
     */
     @Override
-    public void elimina(String id) {
+    public void elimina(String id)  throws DatabaseNonTrovatoException{
         if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("L'id della prenotazione da eliminare non può essere nullo o vuoto");
         }
@@ -231,7 +232,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
      * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
      */
     @Override
-    public void elimina(List<Prenotazione> prenotazioni) {
+    public void elimina(List<Prenotazione> prenotazioni)  throws DatabaseNonTrovatoException{
         if (prenotazioni == null || prenotazioni.isEmpty()) {
             throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
         }
