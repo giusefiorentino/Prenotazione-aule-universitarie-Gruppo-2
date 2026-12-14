@@ -45,7 +45,7 @@ public class MainApp extends Application {
             scene.getStylesheets().add(cssUrl.toExternalForm());
         }
 
-        primaryStage.setTitle("Portale Prenotazioni");
+        primaryStage.setTitle("Portale Prenotazioni Universitarie");
         primaryStage.setScene(scene);
 
         InputStream iconStream = getClass().getResourceAsStream("/it/unisa/diem/softeng/view/logo.png");

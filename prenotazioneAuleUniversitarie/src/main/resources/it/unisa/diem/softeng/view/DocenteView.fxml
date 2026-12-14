@@ -37,10 +37,15 @@
                                     <children>
                                         <Label style="-fx-font-size: 18px;" text="🔍" />
                                         <TextField fx:id="cercaField" onAction="#handleCercaDocente" promptText="Cerca per nome, cognome o email..." styleClass="campo-ricerca-trasparente" HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="clearCercaButton" managed="false" onAction="#handleClearCerca" style="-fx-background-color: transparent; -fx-cursor: hand; -fx-font-weight: bold;" text="✕" visible="false">
+                                            <tooltip>
+                                                <Tooltip text="Svuota ricerca" />
+                                            </tooltip>
+                                        </Button>
                                     </children>
                                 </HBox>
 
-                                <Label style="-fx-font-size: 13px; -fx-text-fill: #222222;" text="&quot;Seleziona un docente dall'elenco per modificarlo o eliminarlo&quot;" />
+                                <Label fx:id="statoFiltroLabel" style="-fx-font-size: 13px; -fx-text-fill: #222222;" text="&quot;Seleziona un docente dall'elenco per modificarlo o eliminarlo&quot;" />
 
                                 <TableView fx:id="docentiTable" VBox.vgrow="ALWAYS">
                                     <columns>
