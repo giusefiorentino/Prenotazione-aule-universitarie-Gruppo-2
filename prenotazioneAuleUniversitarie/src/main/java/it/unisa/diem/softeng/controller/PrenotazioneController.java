@@ -30,9 +30,11 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -54,6 +56,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.util.StringConverter;
@@ -87,6 +91,8 @@ public class PrenotazioneController {
     @FXML private ComboBox<TipoAttivita> tipoBox; /**< Menu a tendina per la selezione del tipo di attività. */
     @FXML private TextField denominazioneField; /**< Campo di testo per l'inserimento della denominazione del corso o attività. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle prenotazioni. */
+    @FXML private Button clearCercaButton; /**< Pulsante per svuotare rapidamente il campo di ricerca testuale. */
+    @FXML private Label statoFiltroLabel; /**< Etichetta informativa sopra la tabella. */
 
     @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutte le prenotazioni presenti nella tabella. */
     @FXML private Button rimuoviButton; /**< Pulsante per eliminare la prenotazione selezionata (singola o serie). */
@@ -139,6 +145,12 @@ public class PrenotazioneController {
         prenotazioni = FXCollections.observableArrayList();
         prenotazioniTable.setItems(prenotazioni);
         prenotazioniTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+
+        indietroButton.setCancelButton(true);
+        
+        clearCercaButton.visibleProperty().bind(cercaField.textProperty().isNotEmpty());
+        clearCercaButton.managedProperty().bind(cercaField.textProperty().isNotEmpty());
+
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         configuraFormatoData(dataPicker, dateFormatter, LocalDate::now);
         configuraFormatoData(dataFineRicorrenzaPicker, dateFormatter,
@@ -219,7 +231,7 @@ public class PrenotazioneController {
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        prenotazioniTable.getSelectionModel().getSelectedItems().addListener((javafx.collections.ListChangeListener<Prenotazione>) change -> {
+        prenotazioniTable.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Prenotazione>) change -> {
             int count = prenotazioniTable.getSelectionModel().getSelectedItems().size();
             modificaButton.setDisable(count != 1);
             rimuoviButton.setDisable(count == 0);
@@ -238,6 +250,23 @@ public class PrenotazioneController {
                 }
             } else {
                 rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
+            }
+        });
+
+        prenotazioniTable.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.DELETE && !prenotazioniTable.getSelectionModel().getSelectedItems().isEmpty()) {
+                handleEliminaPrenotazione(null);
+                e.consume();
+            }
+        });
+
+        formOverlay.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == KeyCode.ESCAPE) {
+                handleAnnullaForm(null);
+                e.consume();
+            } else if (e.getCode() == KeyCode.ENTER && !salvaButton.isDisabled()) {
+                handleSalvaPrenotazione(null);
+                e.consume();
             }
         });
     }
@@ -486,6 +515,17 @@ public class PrenotazioneController {
     }
 
     /**
+     * @brief Svuota rapidamente il campo di ricerca testuale.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di pulizia ricerca.
+     */
+    @FXML
+    private void handleClearCerca(ActionEvent event) {
+        cercaField.clear();
+        cercaField.requestFocus();
+    }
+
+    /**
      * @brief Aggiorna gli elementi visualizzati nella tabella con l'elenco completo delle prenotazioni.
      */
     private void aggiornaTabella() {
@@ -497,7 +537,20 @@ public class PrenotazioneController {
                 ? cercaField.getText().trim()
                 : "";
 
-        prenotazioni.setAll(prenotazioneService.cercaPrenotazioni(testo));
+        List<Prenotazione> filtrate = prenotazioneService.cercaPrenotazioni(testo);
+        prenotazioni.setAll(filtrate);
+
+        if (statoFiltroLabel != null) {
+            int totale = filtrate.size();
+            String contatore = (totale == 1) ? "1 prenotazione visualizzata" : totale + " prenotazioni visualizzate";
+            boolean hasTesto = !testo.isEmpty();
+
+            if (hasTesto) {
+                statoFiltroLabel.setText("Risultati ricerca: " + contatore);
+            } else {
+                statoFiltroLabel.setText(contatore + " — \"Seleziona una prenotazione dall'elenco per modificarla o eliminarla\"");
+            }
+        }
     }
 
     /**
@@ -544,6 +597,7 @@ public class PrenotazioneController {
         }
         formOverlay.setVisible(true);
         formOverlay.setManaged(true);
+        Platform.runLater(() -> oraInizioField.requestFocus());
     }
 
     /**
@@ -676,8 +730,8 @@ public class PrenotazioneController {
             mostraErrore("Errore:", ex.getMessage());
         } catch (DatabaseNonTrovatoException ex) {
             if (mainController != null) {
-                    mainController.gestisciDatabaseMancante();
-                } 
+                mainController.gestisciDatabaseMancante();
+            }
         }
     }
 
@@ -749,8 +803,8 @@ public class PrenotazioneController {
             mostraErrore("Errore:", ex.getMessage());
         } catch (DatabaseNonTrovatoException ex) {
             if (mainController != null) {
-                    mainController.gestisciDatabaseMancante();
-                } 
+                mainController.gestisciDatabaseMancante();
+            }
         }
     }
 

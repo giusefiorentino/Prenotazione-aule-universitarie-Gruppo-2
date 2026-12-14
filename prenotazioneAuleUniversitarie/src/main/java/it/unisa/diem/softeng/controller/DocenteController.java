@@ -16,8 +16,10 @@ import it.unisa.diem.softeng.service.PrenotazioneService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,6 +34,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 
@@ -50,7 +54,9 @@ public class DocenteController {
     @FXML private TextField nomeField; /**< Campo di testo per l'inserimento del nome del docente. */
     @FXML private TextField cognomeField; /**< Campo di testo per l'inserimento del cognome del docente. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio dei docenti. */
-    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutti i docenti presenti nella tabella*/
+    @FXML private Button clearCercaButton; /**< Pulsante per svuotare rapidamente il campo di ricerca testuale. */
+    @FXML private Label statoFiltroLabel; /**< Etichetta informativa sopra la tabella. */
+    @FXML private Button selezionaTuttiButton; /**< Pulsante per selezionare tutti i docenti presenti nella tabella. */
     @FXML private Button rimuoviButton; /**< Pulsante per eliminare i docenti selezionati. */
     @FXML private Button modificaButton; /**< Pulsante per aprire il form di modifica del docente selezionato. */
     @FXML private Button aggiungiButton; /**< Pulsante per aprire il form di creazione di un nuovo docente. */
@@ -96,6 +102,11 @@ public class DocenteController {
         docentiTable.setItems(docenti);
         docentiTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
+        indietroButton.setCancelButton(true);
+        
+        clearCercaButton.visibleProperty().bind(cercaField.textProperty().isNotEmpty());
+        clearCercaButton.managedProperty().bind(cercaField.textProperty().isNotEmpty());
+
         emailCln.setCellValueFactory(new PropertyValueFactory<>("email"));
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
         cognomeCln.setCellValueFactory(new PropertyValueFactory<>("cognome"));
@@ -103,7 +114,7 @@ public class DocenteController {
         forzaMaiuscolo(nomeField);
         forzaMaiuscolo(cognomeField);
         forzaMaiuscolo(cercaField);
-        
+
         cercaField.textProperty().addListener((obs, oldVal, newVal) -> aggiornaTabella());
 
         docentiTable.setRowFactory(tv -> {
@@ -134,7 +145,7 @@ public class DocenteController {
         modificaButton.setDisable(true);
         rimuoviButton.setDisable(true);
 
-        docentiTable.getSelectionModel().getSelectedItems().addListener((javafx.collections.ListChangeListener<Docente>) change -> {
+        docentiTable.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Docente>) change -> {
             int count = docentiTable.getSelectionModel().getSelectedItems().size();
             modificaButton.setDisable(count != 1);
             rimuoviButton.setDisable(count == 0);
@@ -155,6 +166,23 @@ public class DocenteController {
                 rimuoviButton.getStyleClass().remove("btn-elimina-attivo");
             }
         });
+
+        docentiTable.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.DELETE && !docentiTable.getSelectionModel().getSelectedItems().isEmpty()) {
+                handleEliminaDocente(null);
+                e.consume();
+            }
+        });
+
+        formOverlay.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == KeyCode.ESCAPE) {
+                handleAnnullaForm(null);
+                e.consume();
+            } else if (e.getCode() == KeyCode.ENTER && !salvaButton.isDisabled()) {
+                handleSalvaDocente(null);
+                e.consume();
+            }
+        });
     }
 
     /**
@@ -163,6 +191,17 @@ public class DocenteController {
     public void clearFields() {
         nomeField.clear();
         cognomeField.clear();
+    }
+
+    /**
+     * @brief Svuota rapidamente il campo di ricerca testuale.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di pulizia ricerca.
+     */
+    @FXML
+    private void handleClearCerca(ActionEvent event) {
+        cercaField.clear();
+        cercaField.requestFocus();
     }
 
     /**
@@ -177,9 +216,22 @@ public class DocenteController {
                 ? cercaField.getText().trim()
                 : "";
 
-        docenti.setAll(docenteService.cercaDocenti(testo));
+        List<Docente> filtrati = docenteService.cercaDocenti(testo);
+        docenti.setAll(filtrati);
+
+        if (statoFiltroLabel != null) {
+            int totale = filtrati.size();
+            String contatore = (totale == 1) ? "1 docente visualizzato" : totale + " docenti visualizzati";
+            boolean hasTesto = !testo.isEmpty();
+
+            if (hasTesto) {
+                statoFiltroLabel.setText("Risultati ricerca: " + contatore);
+            } else {
+                statoFiltroLabel.setText(contatore + " — \"Seleziona un docente dall'elenco per modificarlo o eliminarlo\"");
+            }
+        }
     }
-    
+
     /**
      * @brief Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.
      *
@@ -203,6 +255,7 @@ public class DocenteController {
         }
         formOverlay.setVisible(true);
         formOverlay.setManaged(true);
+        Platform.runLater(() -> nomeField.requestFocus());
     }
 
     /**
@@ -267,8 +320,8 @@ public class DocenteController {
             mostraErrore("Errore:", ex.getMessage());
         } catch (DatabaseNonTrovatoException ex) {
             if (mainController != null) {
-                    mainController.gestisciDatabaseMancante();
-                } 
+                mainController.gestisciDatabaseMancante();
+            }
         }
     }
 
@@ -278,23 +331,23 @@ public class DocenteController {
      * @param[in] event Evento generato dalla pressione del pulsante di rimozione.
      */
     @FXML
-private void handleEliminaDocente(ActionEvent event) {
-    List<Docente> selezionati = new ArrayList<>(docentiTable.getSelectionModel().getSelectedItems());
+    private void handleEliminaDocente(ActionEvent event) {
+        List<Docente> selezionati = new ArrayList<>(docentiTable.getSelectionModel().getSelectedItems());
 
-    if (selezionati.isEmpty()) {
-        mostraErrore("Nessuna selezione", "Seleziona almeno un docente dalla tabella da eliminare.");
-        return;
-    }
+        if (selezionati.isEmpty()) {
+            mostraErrore("Nessuna selezione", "Seleziona almeno un docente dalla tabella da eliminare.");
+            return;
+        }
 
-    String messaggio = (selezionati.size() == 1)
-            ? "Vuoi davvero eliminare il docente " + selezionati.get(0).getCognome() + " " + selezionati.get(0).getNome()
-              + " (" + selezionati.get(0).getEmail() + ") e le relative prenotazioni?"
-            : "Vuoi davvero eliminare i " + selezionati.size() + " docenti selezionati e tutte le relative prenotazioni?";
+        String messaggio = (selezionati.size() == 1)
+                ? "Vuoi davvero eliminare il docente " + selezionati.get(0).getCognome() + " " + selezionati.get(0).getNome()
+                  + " (" + selezionati.get(0).getEmail() + ") e le relative prenotazioni?"
+                : "Vuoi davvero eliminare i " + selezionati.size() + " docenti selezionati e tutte le relative prenotazioni?";
 
-    if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
-        return;
-    }
-    
+        if (!confermaEliminazione("Conferma eliminazione", messaggio)) {
+            return;
+        }
+
         docentiTable.getSelectionModel().clearSelection();
         try {
             for (Docente d : selezionati) {
@@ -302,17 +355,16 @@ private void handleEliminaDocente(ActionEvent event) {
             }
             docenteService.eliminaDocenti(selezionati);
         } catch (ValidazioneException ex) {
-            this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());
+            this.mostraErrore("ELIMINAZIONE FALLITA", ex.getMessage());
         } catch (DatabaseNonTrovatoException ex) {
             if (mainController != null) {
-                    mainController.gestisciDatabaseMancante();
-                } 
+                mainController.gestisciDatabaseMancante();
+            }
         }
 
         aggiornaTabella();
         clearFields();
-
-}
+    }
 
     /**
      * @brief Filtra l'elenco dei docenti visualizzati in tabella in base al cognome o al nome inserito.
@@ -323,11 +375,11 @@ private void handleEliminaDocente(ActionEvent event) {
     private void handleCercaDocente(ActionEvent event) {
         aggiornaTabella();
     }
-    
+
     /**
-     * @brief Seleziona tutti gli elementi presenti nella tabella
-     * 
-     * @param[in] event event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi
+     * @brief Seleziona tutti gli elementi presenti nella tabella.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di selezione di tutti gli elementi.
      */
     @FXML
     private void handleSelezionaTutti(ActionEvent event) {

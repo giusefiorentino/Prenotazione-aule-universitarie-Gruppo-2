@@ -41,6 +41,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.util.StringConverter;
@@ -64,6 +65,7 @@ public class AulaController {
     @FXML private TextField pianoField; /**< Campo di testo per l'inserimento del piano. */
     @FXML private TextField capienzaField; /**< Campo di testo per l'inserimento della capienza. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle aule. */
+    @FXML private Button clearCercaButton;
     @FXML private Button filtriButton; /**< Pulsante per aprire il pannello dei filtri delle aule. */
     @FXML private Button resetFiltriButton; /**< Pulsante per rimuovere i filtri attivi. */
     @FXML private Label statoFiltroLabel; /**< Etichetta informativa sopra la tabella. */
@@ -129,6 +131,10 @@ public class AulaController {
         auleTable.setItems(aule);
         auleTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
+        indietroButton.setCancelButton(true);
+        
+        clearCercaButton.visibleProperty().bind(cercaField.textProperty().isNotEmpty());
+        clearCercaButton.managedProperty().bind(cercaField.textProperty().isNotEmpty());
         
         idCln.setCellValueFactory(new PropertyValueFactory<>("id"));
         nomeCln.setCellValueFactory(new PropertyValueFactory<>("nome"));
@@ -197,6 +203,35 @@ public class AulaController {
         configuraCampoOrario(dispOraInizioField);
         configuraCampoOrario(dispOraFineField);
         configuraControlliFiltri();
+        // 1. Tasto CANC sulla tabella -> elimina le aule selezionate
+        auleTable.setOnKeyPressed(e -> {
+            if (e.getCode() == javafx.scene.input.KeyCode.DELETE && !auleTable.getSelectionModel().getSelectedItems().isEmpty()) {
+                handleEliminaAula(null);
+                e.consume();
+            }
+        });
+
+        // 2. Tasti ESC e INVIO sul form Aggiungi/Modifica
+        formOverlay.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
+                handleAnnullaForm(null);
+                e.consume();
+            } else if (e.getCode() == javafx.scene.input.KeyCode.ENTER && !salvaButton.isDisabled()) {
+                handleSalvaAula(null);
+                e.consume();
+            }
+        });
+
+        // 3. Tasti ESC e INVIO sul form Filtri
+        filtriOverlay.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
+                handleChiudiFiltroFiltri(null);
+                e.consume();
+            } else if (e.getCode() == javafx.scene.input.KeyCode.ENTER && !confermaFiltriButton.isDisabled()) {
+                handleConfermaFiltri(null);
+                e.consume();
+            }
+        });
     }
 
     /**
@@ -234,6 +269,12 @@ public class AulaController {
                 .and(capienzaMinimaField.textProperty().isEmpty());
         confermaFiltriButton.disableProperty().bind(nessunFiltroInserito);
     }
+    
+    @FXML
+    private void handleClearCerca(ActionEvent event) {
+        cercaField.clear();
+        cercaField.requestFocus();
+    }
 
     /**
      * @brief Apre l'overlay per selezionare i filtri (fascia oraria e/o capienza minima).
@@ -250,9 +291,10 @@ public class AulaController {
         dispOraInizioField.setText(filtroOraInizioAttiva != null ? FORMATO_ORA.format(filtroOraInizioAttiva) : "");
         dispOraFineField.setText(filtroOraFineAttiva != null ? FORMATO_ORA.format(filtroOraFineAttiva) : "");
         capienzaMinimaField.setText(filtroCapienzaMinimaAttiva > 0 ? String.valueOf(filtroCapienzaMinimaAttiva) : "");
-
+        
         filtriOverlay.setVisible(true);
         filtriOverlay.setManaged(true);
+        javafx.application.Platform.runLater(() -> capienzaMinimaField.requestFocus());
     }
 
     /**
@@ -366,9 +408,7 @@ public class AulaController {
         resetFiltriButton.setVisible(true);
         resetFiltriButton.setManaged(true);
 
-        if (statoFiltroLabel != null) {
-            statoFiltroLabel.setText(testoStato.toString());
-        }
+        
 
         filtriOverlay.setVisible(false);
         filtriOverlay.setManaged(false);
@@ -397,9 +437,6 @@ public class AulaController {
         resetFiltriButton.setVisible(false);
         resetFiltriButton.setManaged(false);
 
-        if (statoFiltroLabel != null) {
-            statoFiltroLabel.setText("\"Seleziona un'aula dall'elenco per modificarla o eliminarla\"");
-        }
 
         aggiornaTabella();
     }
@@ -431,6 +468,35 @@ public class AulaController {
 
         List<Aula> filtrate = aulaService.filtraAule(testo, filtroCapienzaMinimaAttiva, idAuleOccupate);
         aule.setAll(filtrate);
+        if (statoFiltroLabel != null) {
+            int totale = filtrate.size();
+            String contatore = (totale == 1) ? "1 aula visualizzata" : totale + " aule visualizzate";
+
+            boolean hasOrario = (filtroDataAttivo != null && filtroOraInizioAttiva != null && filtroOraFineAttiva != null);
+            boolean hasCapienza = (filtroCapienzaMinimaAttiva > 0);
+            boolean hasTesto = !testo.isEmpty();
+
+            if (hasOrario || hasCapienza) {
+                StringBuilder sb = new StringBuilder("Aule filtrate: ");
+                if (hasOrario) {
+                    sb.append("disponibili il ").append(FORMATO_DATA_IT.format(filtroDataAttivo))
+                      .append(" dalle ").append(FORMATO_ORA.format(filtroOraInizioAttiva))
+                      .append(" alle ").append(FORMATO_ORA.format(filtroOraFineAttiva));
+                }
+                if (hasCapienza) {
+                    if (hasOrario) {
+                        sb.append(" e ");
+                    }
+                    sb.append("con capienza minima di ").append(filtroCapienzaMinimaAttiva).append(" posti");
+                }
+                sb.append(" (").append(contatore).append(")");
+                statoFiltroLabel.setText(sb.toString());
+            } else if (hasTesto) {
+                statoFiltroLabel.setText("Risultati ricerca: " + contatore);
+            } else {
+                statoFiltroLabel.setText(contatore + " — \"Seleziona un'aula dall'elenco per modificarla o eliminarla\"");
+            }
+        }
     }
 
     /**
@@ -466,6 +532,7 @@ public class AulaController {
         }
         formOverlay.setVisible(true);
         formOverlay.setManaged(true);
+        javafx.application.Platform.runLater(() -> nomeField.requestFocus());
     }
 
     /**
