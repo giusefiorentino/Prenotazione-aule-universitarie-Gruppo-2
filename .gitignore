@@ -5,6 +5,16 @@
 # Output Doxygen non necessario (manteniamo invece html/ tracciato)
 latex/
 
+# File generati da Maven e NetBeans
+target/
+dependency-reduced-pom.xml
+nbactions.xml
+
+# Log di crash JVM e database locali
+hs_err_pid*.log
+*.db
+*.sqlite
+
 # File di sistema (Windows / macOS)
 Thumbs.db
 desktop.ini
