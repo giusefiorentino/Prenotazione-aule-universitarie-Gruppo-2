@@ -296,6 +296,9 @@ private void handleEliminaDocente(ActionEvent event) {
     
         docentiTable.getSelectionModel().clearSelection();
         try {
+            for (Docente d : selezionati) {
+                prenotazioneService.eliminaPrenotazioniPerDocente(d.getEmail());
+            }
             docenteService.eliminaDocenti(selezionati);
         } catch (ValidazioneException ex) {
             this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());

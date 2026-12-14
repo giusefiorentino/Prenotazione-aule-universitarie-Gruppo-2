@@ -472,7 +472,11 @@ public class AulaController {
         }
 
             auleTable.getSelectionModel().clearSelection();
+        
         try {
+            for (Aula a : selezionati) {
+                prenotazioneService.eliminaPrenotazioniPerAula(a.getId());
+            }
             aulaService.eliminaAule(selezionati);
         } catch (ValidazioneException ex) {
             this.mostraErrore("ELIMINAZIONE FALLITA",ex.getMessage());
