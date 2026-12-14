@@ -9,7 +9,6 @@
 package it.unisa.diem.softeng.dao;
 
 import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
-import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
 import java.util.List;
 import java.util.Map;

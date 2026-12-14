@@ -15,7 +15,6 @@ import it.unisa.diem.softeng.dao.DocenteDAOInterface;
 import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Docente;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
