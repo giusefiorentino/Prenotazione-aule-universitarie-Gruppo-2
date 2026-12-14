@@ -192,7 +192,9 @@ public class DocenteService {
         for (Docente d : tuttiOrdinati) {
             if (d != null) {
                 if (d.getCognome().toLowerCase().contains(filtro)
-                        || d.getNome().toLowerCase().contains(filtro)) {
+                        || d.getNome().toLowerCase().contains(filtro)
+                        || d.getEmail().toLowerCase().contains(filtro)) 
+                {
                     risultati.add(d);
                 }
             }
