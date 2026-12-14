@@ -68,7 +68,7 @@ public class PrenotazioneService {
     private String generaID() {
         int numero = 1;
         while (true) {
-            String idCandidato = String.format("PREN-%04d", numero);
+            String idCandidato = String.format("PREN-%06d", numero);
             if (!prenotazioni.containsKey(idCandidato)) {
                 return idCandidato;
             }
@@ -86,7 +86,7 @@ public class PrenotazioneService {
     private String generaIdRicorrente() {
         int numero = 1;
         while (true) {
-            String idCandidato = String.format("RIC-%04d", numero);
+            String idCandidato = String.format("RIC-%06d", numero);
             boolean giaPresente = false;
 
             for (Prenotazione p : prenotazioni.values()) {
@@ -501,7 +501,7 @@ public class PrenotazioneService {
     public List<Prenotazione> getPrenotazioniOrdinatePerDataEOra() {
         List<Prenotazione> prenotazioniOrdinate = new ArrayList<>(prenotazioni.values());
 
-        prenotazioniOrdinate.sort(Comparator.comparing(Prenotazione::getData).thenComparing(Prenotazione::getOraInizio));
+        prenotazioniOrdinate.sort(Comparator.comparing((Prenotazione p) -> p.getData()).thenComparing(p -> p.getOraInizio()));
 
         return prenotazioniOrdinate;
     }

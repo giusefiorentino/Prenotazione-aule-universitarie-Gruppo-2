@@ -213,8 +213,7 @@ public class DocenteService {
     public List<Docente> getDocentiOrdinatiPerCognome() {
         List<Docente> docentiOrdinati = new ArrayList<>(docenti.values());
 
-        docentiOrdinati.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
-                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+        docentiOrdinati.sort(Comparator.comparing((Docente d) -> d.getCognome(), String.CASE_INSENSITIVE_ORDER).thenComparing(d -> d.getNome(), String.CASE_INSENSITIVE_ORDER));
 
         return docentiOrdinati;
     }

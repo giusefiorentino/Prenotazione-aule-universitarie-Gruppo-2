@@ -65,7 +65,7 @@ public class IntegrazioneSistemaTest {
         assertEquals(1, docenteService2.getTuttiDocenti().size());
         assertEquals(1, prenService2.getTuttePrenotazioni().size());
         assertEquals("INGEGNERIA DEL SOFTWARE",
-                prenService2.getTuttePrenotazioni().get("PREN-0001").getDenominazioneCorso());
+                prenService2.getTuttePrenotazioni().get("PREN-000001").getDenominazioneCorso());
 
         prenService2.eliminaPrenotazioniPerAula(aula.getId());
         List<Aula> daEliminare = new ArrayList<>();

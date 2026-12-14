@@ -46,8 +46,8 @@ public class PrenotazioneServiceTest {
         DocenteDAO docenteDAO = new DocenteDAO(dbManager);
         PrenotazioneDAO prenotazioneDAO = new PrenotazioneDAO(dbManager);
 
-        aula1 = new Aula("AULA-0001", "AULA P1", "EDIFICIO F", 1, 100);
-        aula2 = new Aula("AULA-0002", "AULA P2", "EDIFICIO F", 1, 80);
+        aula1 = new Aula("AULA-000001", "AULA P1", "EDIFICIO F", 1, 100);
+        aula2 = new Aula("AULA-000002", "AULA P2", "EDIFICIO F", 1, 80);
         aulaDAO.salva(aula1);
         aulaDAO.salva(aula2);
 
@@ -73,7 +73,7 @@ public class PrenotazioneServiceTest {
                 aula1, docente1, TipoAttivita.LEZIONE, "Ingegneria del Software",
                 domani, LocalTime.of(9, 0), LocalTime.of(11, 0), false, null);
 
-        Prenotazione inserita = prenotazioneService.getTuttePrenotazioni().get("PREN-0001");
+        Prenotazione inserita = prenotazioneService.getTuttePrenotazioni().get("PREN-000001");
         assertAll("Verifica inserimento e normalizzazione maiuscolo",
             () -> assertEquals(1, prenotazioneService.getTuttePrenotazioni().size()),
             () -> assertNotNull(inserita),
@@ -180,7 +180,7 @@ public class PrenotazioneServiceTest {
         assertAll("Verifica eccezioni su eliminazione serie ricorrente non valida",
             () -> assertThrows(ValidazioneException.class, () -> prenotazioneService.eliminaPrenotazioniRicorrenti(null)),
             () -> assertThrows(ValidazioneException.class, () -> prenotazioneService.eliminaPrenotazioniRicorrenti("   ")),
-            () -> assertThrows(ValidazioneException.class, () -> prenotazioneService.eliminaPrenotazioniRicorrenti("RIC-9999"))
+            () -> assertThrows(ValidazioneException.class, () -> prenotazioneService.eliminaPrenotazioniRicorrenti("RIC-999999"))
         );
 
         prenotazioneService.eliminaPrenotazioniRicorrenti(idRic);
@@ -199,10 +199,10 @@ public class PrenotazioneServiceTest {
             aula2, docente2, TipoAttivita.LEZIONE, "Algoritmi",
             domani, LocalTime.of(15, 0), LocalTime.of(17, 0), false, null);
         
-        Prenotazione p1 = prenotazioneService.getTuttePrenotazioni().get("PREN-0001");
+        Prenotazione p1 = prenotazioneService.getTuttePrenotazioni().get("PREN-000001");
         
         Prenotazione inesistente = new Prenotazione(
-            "PREN-9999", aula1, docente1, TipoAttivita.LEZIONE, "FAKE",
+            "PREN-999999", aula1, docente1, TipoAttivita.LEZIONE, "FAKE",
             domani, LocalTime.of(9, 0), LocalTime.of(10, 0), false, null, null);
         
         assertThrows(ConflittoPrenotazioneException.class, () ->
@@ -215,8 +215,8 @@ public class PrenotazioneServiceTest {
             domani, LocalTime.of(15, 0), LocalTime.of(17, 0), p1);
         
         assertAll("Verifica modifica e controlli input non validi",
-            () -> assertEquals(TipoAttivita.SEMINARIO, prenotazioneService.getTuttePrenotazioni().get("PREN-0001").getTipo()),
-            () -> assertEquals("SEMINARIO BASI DI DATI", prenotazioneService.getTuttePrenotazioni().get("PREN-0001").getDenominazioneCorso()),
+            () -> assertEquals(TipoAttivita.SEMINARIO, prenotazioneService.getTuttePrenotazioni().get("PREN-000001").getTipo()),
+            () -> assertEquals("SEMINARIO BASI DI DATI", prenotazioneService.getTuttePrenotazioni().get("PREN-000001").getDenominazioneCorso()),
             () -> assertThrows(ValidazioneException.class, () ->
                 prenotazioneService.modificaPrenotazione(
                     aula1, docente1, TipoAttivita.LEZIONE, "Test",
@@ -262,13 +262,13 @@ public class PrenotazioneServiceTest {
                 () -> assertThrows(ValidazioneException.class, () -> prenotazioneService.aggiornaDocenteNellePrenotazioni("m.rossi1@docenti.unisa.it", null))
         );
 
-        Aula aula1Aggiornata = new Aula("AULA-0001", "AULA P1 NEW", "EDIFICIO F", 1, 120);
+        Aula aula1Aggiornata = new Aula("AULA-000001", "AULA P1 NEW", "EDIFICIO F", 1, 120);
         prenotazioneService.aggiornaAulaNellePrenotazioni(aula1Aggiornata);
-        assertEquals(120, prenotazioneService.getTuttePrenotazioni().get("PREN-0001").getAula().getCapienza());
+        assertEquals(120, prenotazioneService.getTuttePrenotazioni().get("PREN-000001").getAula().getCapienza());
 
         Docente docente1Aggiornato = new Docente("m.rossi99@docenti.unisa.it", "MARIO", "ROSSI");
         prenotazioneService.aggiornaDocenteNellePrenotazioni("m.rossi1@docenti.unisa.it", docente1Aggiornato);
-        assertEquals("m.rossi99@docenti.unisa.it", prenotazioneService.getTuttePrenotazioni().get("PREN-0001").getDocente().getEmail());
+        assertEquals("m.rossi99@docenti.unisa.it", prenotazioneService.getTuttePrenotazioni().get("PREN-000001").getDocente().getEmail());
 
         assertAll("Verifica eccezioni su eliminazione per docente non valida",
                 () -> assertThrows(ValidazioneException.class, () -> prenotazioneService.eliminaPrenotazioniPerDocente(null)),
@@ -291,9 +291,9 @@ public class PrenotazioneServiceTest {
                 aula2, docente2, TipoAttivita.ESAME, "Esame 1",
                 domani, LocalTime.of(9, 0), LocalTime.of(11, 0), false, null);
 
-        Prenotazione p1 = prenotazioneService.getTuttePrenotazioni().get("PREN-0001");
+        Prenotazione p1 = prenotazioneService.getTuttePrenotazioni().get("PREN-000001");
         Prenotazione inesistente = new Prenotazione(
-                "PREN-9999", aula1, docente1, TipoAttivita.LEZIONE, "FAKE",
+                "PREN-999999", aula1, docente1, TipoAttivita.LEZIONE, "FAKE",
                 domani, LocalTime.of(9, 0), LocalTime.of(10, 0), false, null, null);
 
         assertAll("Verifica eccezioni su eliminaPrenotazioni ed eliminaPrenotazioniPerAula",
@@ -308,7 +308,7 @@ public class PrenotazioneServiceTest {
         prenotazioneService.eliminaPrenotazioni(Collections.singletonList(p1));
         assertEquals(1, prenotazioneService.getTuttePrenotazioni().size());
 
-        prenotazioneService.eliminaPrenotazioniPerAula("AULA-0002");
+        prenotazioneService.eliminaPrenotazioniPerAula("AULA-000002");
         assertTrue(prenotazioneService.getTuttePrenotazioni().isEmpty());
     }
 }
