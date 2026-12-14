@@ -1,4 +1,3 @@
-/* Font e stile base */
 @font-face {
     font-family: 'Nunito';
     src: url('Nunito-Regular.ttf');
@@ -23,7 +22,6 @@
     -fx-background-repeat: no-repeat;
 }
 
-/* Bottoni schermata principale */
 .btn-menu-principale {
     -fx-background-color: #ffffff;
     -fx-border-color: #111111;
@@ -43,7 +41,6 @@
     -fx-font-family: 'Nunito-Bold';
 }
 
-/* Barra di ricerca */
 .barra-ricerca-pillola {
     -fx-background-color: #ffffff;
     -fx-border-color: #111111;
@@ -76,7 +73,6 @@
     -fx-border-width: 2px;
 }
 
-/* Bottoni circolari e stati */
 .btn-cerchio {
     -fx-background-color: #ffffff;
     -fx-border-color: #111111;
@@ -155,7 +151,6 @@
     -fx-border-color: #111111;
 }
 
-/* Tabella */
 .table-view {
     -fx-background-color: #ffffff;
     -fx-border-color: #111111;
@@ -200,7 +195,6 @@
     -fx-font-weight: bold;
 }
 
-/* Form aggiungi e modifica */
 .barra-titolo-form {
     -fx-background-color: #d9d9d9;
     -fx-padding: 8px 16px;
@@ -250,7 +244,6 @@
     -fx-effect: null;
 }
 
-/* Pulsante filtro disponibilità nella barra di ricerca */
 .btn-filtro-pillola {
     -fx-background-color: #f4f4f4;
     -fx-border-color: #111111;
@@ -292,7 +285,6 @@
     -fx-cursor: hand;
 }
 
-/* Selettore percorso database nella Home */
 .btn-db-pillola {
     -fx-background-color: #ffffff;
     -fx-border-color: #111111;
@@ -316,7 +308,6 @@
     -fx-border-color: #111111;
 }
 
-/* Stato disabilitato ben riconoscibile per i bottoni del menu principale */
 .btn-menu-principale:disabled {
     -fx-background-color: #dddddd;
     -fx-border-color: #777777;
@@ -324,5 +315,47 @@
     -fx-opacity: 0.85;
 }
 
+.btn-icona {
+    -fx-content-display: left;
+    -fx-graphic-text-gap: 8px;
+}
 
+.btn-solo-icona {
+    -fx-content-display: graphic-only;
+}
 
+.icon-aggiungi {
+    -fx-graphic: url("Aggiungi.png");
+}
+
+.icon-annulla {
+    -fx-graphic: url("Annulla.png");
+}
+
+.icon-cancella {
+    -fx-graphic: url("Cancella.png");
+}
+
+.icon-cerca {
+    -fx-graphic: url("Cerca.png");
+}
+
+.icon-indietro {
+    -fx-graphic: url("Indietro.png");
+}
+
+.icon-modifica {
+    -fx-graphic: url("Modifica.png");
+}
+
+.icon-salva {
+    -fx-graphic: url("Salva.png");
+}
+
+.icon-seleziona-tutti {
+    -fx-graphic: url("SelezionaTutti.png");
+}
+
+.icon-svuota {
+    -fx-graphic: url("Svuota.png");
+}

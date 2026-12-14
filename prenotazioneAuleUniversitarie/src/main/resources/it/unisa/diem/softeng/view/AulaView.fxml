@@ -24,7 +24,7 @@
                     <children>
                         <VBox alignment="TOP_CENTER">
                             <children>
-                                <Button fx:id="indietroButton" onAction="#handleIndietro" styleClass="btn-cerchio-grande" text="←">
+                                <Button fx:id="indietroButton" onAction="#handleIndietro" styleClass="btn-cerchio-grande, btn-solo-icona, icon-indietro">
                                     <tooltip>
                                         <Tooltip text="Indietro" />
                                     </tooltip>
@@ -36,7 +36,7 @@
                             <children>
                                 <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="barra-ricerca-pillola">
                                     <children>
-                                        <Label style="-fx-font-size: 18px;" text="🔍" />
+                                        <Label styleClass="btn-solo-icona, icon-cerca" />
                                         <TextField fx:id="cercaField" onAction="#handleCercaAula" promptText="Cerca per nome o edificio..." styleClass="campo-ricerca-trasparente" HBox.hgrow="ALWAYS" />
                                         <Button fx:id="clearCercaButton" managed="false" onAction="#handleClearCerca" style="-fx-background-color: transparent; -fx-cursor: hand; -fx-font-weight: bold;" text="✕" visible="false">
                                             <tooltip>
@@ -71,22 +71,22 @@
 
                         <VBox alignment="TOP_CENTER" spacing="14.0">
                             <children>
-                                <Button fx:id="selezionaTuttiButton" onAction="#handleSelezionaTutti" styleClass="btn-cerchio-grande" text="☑">
+                                <Button fx:id="selezionaTuttiButton" onAction="#handleSelezionaTutti" styleClass="btn-cerchio-grande, btn-solo-icona, icon-seleziona-tutti">
                                     <tooltip>
                                         <Tooltip text="Seleziona tutti" />
                                     </tooltip>
                                 </Button>
-                                <Button fx:id="modificaButton" onAction="#handleModificaAula" styleClass="btn-cerchio-grande" text="✎">
+                                <Button fx:id="modificaButton" onAction="#handleModificaAula" styleClass="btn-cerchio-grande, btn-solo-icona, icon-modifica">
                                     <tooltip>
                                         <Tooltip text="Modifica" />
                                     </tooltip>
                                 </Button>
-                                <Button fx:id="rimuoviButton" onAction="#handleEliminaAula" styleClass="btn-cerchio-grande" text="🗑">
+                                <Button fx:id="rimuoviButton" onAction="#handleEliminaAula" styleClass="btn-cerchio-grande, btn-solo-icona, icon-cancella">
                                     <tooltip>
                                         <Tooltip text="Elimina" />
                                     </tooltip>
                                 </Button>
-                                <Button fx:id="aggiungiButton" onAction="#handleAggiungiAula" styleClass="btn-cerchio-grande" text="+">
+                                <Button fx:id="aggiungiButton" onAction="#handleAggiungiAula" styleClass="btn-cerchio-grande, btn-solo-icona, icon-aggiungi">
                                     <tooltip>
                                         <Tooltip text="Aggiungi" />
                                     </tooltip>
@@ -96,7 +96,6 @@
                     </children>
                 </HBox>
 
-                <!-- FORM AGGIUNGI / MODIFICA AULA -->
                 <StackPane fx:id="formOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
                     <children>
                         <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="540.0" spacing="22.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 28px 34px;">
@@ -137,17 +136,17 @@
 
                                 <HBox alignment="CENTER" spacing="36.0">
                                     <children>
-                                        <Button fx:id="salvaButton" onAction="#handleSalvaAula" styleClass="btn-cerchio-grande, btn-conferma-attivo" text="✓">
+                                        <Button fx:id="salvaButton" onAction="#handleSalvaAula" styleClass="btn-cerchio-grande, btn-conferma-attivo, btn-solo-icona, icon-salva">
                                             <tooltip>
                                                 <Tooltip text="Conferma" />
                                             </tooltip>
                                         </Button>
-                                        <Button fx:id="svuotaButton" onAction="#handleSvuotaForm" styleClass="btn-cerchio-grande, btn-svuota-attivo" text="↺">
+                                        <Button fx:id="svuotaButton" onAction="#handleSvuotaForm" styleClass="btn-cerchio-grande, btn-svuota-attivo, btn-solo-icona, icon-svuota">
                                             <tooltip>
                                                 <Tooltip text="Svuota" />
                                             </tooltip>
                                         </Button>
-                                        <Button fx:id="annullaButton" onAction="#handleAnnullaForm" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
+                                        <Button fx:id="annullaButton" onAction="#handleAnnullaForm" styleClass="btn-cerchio-grande, btn-annulla-attivo, btn-solo-icona, icon-annulla">
                                             <tooltip>
                                                 <Tooltip text="Annulla" />
                                             </tooltip>
@@ -159,7 +158,6 @@
                     </children>
                 </StackPane>
 
-                <!-- FORM FILTRA AULE PER DATA, FASCIA ORARIA E/O CAPIENZA MINIMA -->
                 <StackPane fx:id="filtriOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
                     <children>
                         <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="520.0" spacing="22.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 28px 34px;">
@@ -200,12 +198,12 @@
 
                                 <HBox alignment="CENTER" spacing="36.0">
                                     <children>
-                                        <Button fx:id="confermaFiltriButton" onAction="#handleConfermaFiltri" styleClass="btn-cerchio-grande, btn-conferma-attivo" text="✓">
+                                        <Button fx:id="confermaFiltriButton" onAction="#handleConfermaFiltri" styleClass="btn-cerchio-grande, btn-conferma-attivo, btn-solo-icona, icon-salva">
                                             <tooltip>
                                                 <Tooltip text="Applica filtri" />
                                             </tooltip>
                                         </Button>
-                                        <Button fx:id="annullaFiltriButton" onAction="#handleChiudiFiltroFiltri" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
+                                        <Button fx:id="annullaFiltriButton" onAction="#handleChiudiFiltroFiltri" styleClass="btn-cerchio-grande, btn-annulla-attivo, btn-solo-icona, icon-annulla">
                                             <tooltip>
                                                 <Tooltip text="Annulla" />
                                             </tooltip>
