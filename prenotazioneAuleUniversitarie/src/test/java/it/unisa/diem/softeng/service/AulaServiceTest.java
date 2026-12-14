@@ -2,45 +2,47 @@ package it.unisa.diem.softeng.service;
 
 import it.unisa.diem.softeng.dao.DatabaseManager;
 import it.unisa.diem.softeng.dao.implementazione.AulaDAO;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.exception.DatoDuplicatoException;
 import it.unisa.diem.softeng.exception.ValidazioneException;
 import it.unisa.diem.softeng.model.Aula;
 import java.io.File;
-import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-public class AulaServiceTest {
+class AulaServiceTest {
 
-    private File tempDbFile;
+    @TempDir
+    Path tempDir;
+
+    private String dbPath;
     private AulaService aulaService;
 
     @BeforeEach
-    public void setUp() throws IOException {
-        tempDbFile = File.createTempFile("test_aula_service_", ".db");
-        DatabaseManager dbManager = new DatabaseManager(tempDbFile.getAbsolutePath());
+    void setUp() throws DatabaseNonTrovatoException {
+        dbPath = tempDir.resolve("test_aula_service.db").toString();
+        DatabaseManager dbManager = new DatabaseManager(dbPath);
         dbManager.inizializzaArchiviazione();
         AulaDAO aulaDAO = new AulaDAO(dbManager);
         aulaService = new AulaService(aulaDAO);
     }
 
-    @AfterEach
-    public void tearDown() {
-        if (tempDbFile != null && tempDbFile.exists()) {
-            tempDbFile.delete();
-        }
+    @Test
+    void testCostruttoreNull() {
+        assertThrows(NullPointerException.class, () -> new AulaService(null));
     }
 
     @Test
-    public void testAggiungiAulaGenerazioneIdEDuplicati() throws Exception {
+    void testAggiungiAulaGenerazioneIdEDuplicati() throws Exception {
         aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 100);
         aulaService.aggiungiAula("Aula P2", "Edificio F", 1, 80);
 
@@ -57,21 +59,26 @@ public class AulaServiceTest {
     }
 
     @Test
-    public void testAggiungiAulaValidazione() {
+    void testAggiungiAulaValidazione() {
         assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("", "Edificio F", 1, 50));
         assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula(null, "Edificio F", 1, 50));
         assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", "   ", 1, 50));
+        assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", null, 1, 50));
         assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 0));
         assertThrows(ValidazioneException.class, () -> aulaService.aggiungiAula("Aula P1", "Edificio F", 1, -10));
     }
 
     @Test
-    public void testModificaEEliminaAulaConRiutilizzoId() throws Exception {
+    void testModificaEEliminaAulaConRiutilizzoId() throws Exception {
         aulaService.aggiungiAula("Aula 1", "Edificio E", 0, 60);
         aulaService.aggiungiAula("Aula 2", "Edificio E", 0, 70);
 
         Aula a1 = aulaService.getTutteAule().get("AULA-0001");
-        Aula modificata = aulaService.modificaAula("Aula Magna", "Edificio E", 0, 200, a1);
+
+        Aula stessaAulaCapienzaMod = aulaService.modificaAula("Aula 1", "Edificio E", 0, 150, a1);
+        assertEquals(150, stessaAulaCapienzaMod.getCapienza());
+
+        Aula modificata = aulaService.modificaAula("Aula Magna", "Edificio E", 0, 200, stessaAulaCapienzaMod);
         assertEquals("AULA MAGNA", modificata.getNome());
         assertEquals(200, aulaService.getTutteAule().get("AULA-0001").getCapienza());
 
@@ -79,19 +86,23 @@ public class AulaServiceTest {
             aulaService.modificaAula("Aula 2", "Edificio E", 0, 200, modificata);
         });
 
-        List<Aula> daEliminare = new ArrayList<>();
-        daEliminare.add(modificata);
-        aulaService.eliminaAule(daEliminare);
+        Aula aulaInesistente = new Aula("AULA-9999", "FINTA", "EDIFICIO X", 1, 50);
+        assertThrows(ValidazioneException.class, () -> aulaService.modificaAula("Nuova", "Edificio E", 0, 100, null));
+        assertThrows(ValidazioneException.class, () -> aulaService.modificaAula("Nuova", "Edificio E", 0, 100, aulaInesistente));
+        assertThrows(ValidazioneException.class, () -> aulaService.modificaAula("", "Edificio E", 0, 100, modificata));
+
+        aulaService.eliminaAule(Collections.singletonList(modificata));
         assertFalse(aulaService.getTutteAule().containsKey("AULA-0001"));
 
         aulaService.aggiungiAula("Aula 3", "Edificio E", 1, 90);
         assertTrue(aulaService.getTutteAule().containsKey("AULA-0001"));
 
         assertThrows(ValidazioneException.class, () -> aulaService.eliminaAule(null));
+        assertThrows(ValidazioneException.class, () -> aulaService.eliminaAule(Collections.emptyList()));
     }
 
     @Test
-    public void testCercaAuleEAuleDisponibili() throws Exception {
+    void testCercaAuleEAuleDisponibili() throws Exception {
         aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 100);
         aulaService.aggiungiAula("Aula P2", "Edificio F", 1, 50);
         aulaService.aggiungiAula("Lab 1", "Edificio E", 0, 30);
@@ -110,5 +121,18 @@ public class AulaServiceTest {
         assertEquals(3, aulaService.cercaAuleDisponibili(
                 domani, LocalTime.of(9, 0), LocalTime.of(11, 0),
                 Collections.emptyList()).size());
+    }
+
+    @Test
+    void testDatabaseEliminatoLanciaDatabaseNonTrovatoException() throws Exception {
+        aulaService.aggiungiAula("Aula P1", "Edificio F", 1, 100);
+        Aula a1 = aulaService.getTutteAule().get("AULA-0001");
+
+        File dbFile = new File(dbPath);
+        assertTrue(dbFile.delete());
+
+        assertThrows(DatabaseNonTrovatoException.class, () -> aulaService.aggiungiAula("Aula P2", "Edificio F", 1, 80));
+        assertThrows(DatabaseNonTrovatoException.class, () -> aulaService.modificaAula("Aula Mod", "Edificio F", 1, 80, a1));
+        assertThrows(DatabaseNonTrovatoException.class, () -> aulaService.eliminaAule(Collections.singletonList(a1)));
     }
 }

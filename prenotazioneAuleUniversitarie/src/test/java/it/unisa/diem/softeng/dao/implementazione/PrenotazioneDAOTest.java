@@ -1,35 +1,40 @@
 package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.DatabaseManager;
+import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;
 import it.unisa.diem.softeng.model.Aula;
 import it.unisa.diem.softeng.model.Docente;
 import it.unisa.diem.softeng.model.Prenotazione;
 import it.unisa.diem.softeng.model.TipoAttivita;
 import java.io.File;
-import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-public class PrenotazioneDAOTest {
+class PrenotazioneDAOTest {
 
-    private File tempDbFile;
+    @TempDir
+    Path tempDir;
+
+    private String dbPath;
     private PrenotazioneDAO prenotazioneDAO;
     private Aula aula1;
     private Aula aula2;
     private Docente docente1;
 
     @BeforeEach
-    public void setUp() throws IOException {
-        tempDbFile = File.createTempFile("test_prenotazione_dao_", ".db");
-        String path = tempDbFile.getAbsolutePath();
-        DatabaseManager dbManager = new DatabaseManager(path);
+    void setUp() throws DatabaseNonTrovatoException {
+        dbPath = tempDir.resolve("test_prenotazione_dao.db").toString();
+        DatabaseManager dbManager = new DatabaseManager(dbPath);
         dbManager.inizializzaArchiviazione();
 
         AulaDAO aulaDAO = new AulaDAO(dbManager);
@@ -45,20 +50,13 @@ public class PrenotazioneDAOTest {
         docenteDAO.salva(docente1);
     }
 
-    @AfterEach
-    public void tearDown() {
-        if (tempDbFile != null && tempDbFile.exists()) {
-            tempDbFile.delete();
-        }
-    }
-
     @Test
-    public void testCostruttoreNonValido() {
+    void testCostruttoreNonValido() {
         assertThrows(IllegalArgumentException.class, () -> new PrenotazioneDAO(null));
     }
 
     @Test
-    public void testSalvaCaricaAggiornaEElimina() {
+    void testSalvaCaricaAggiornaEElimina() throws DatabaseNonTrovatoException {
         LocalDate data = LocalDate.of(2026, 12, 20);
         Prenotazione p1 = new Prenotazione("PREN-0001", aula1, docente1, TipoAttivita.LEZIONE,
                 "ingegneria del software", data, LocalTime.of(9, 0), LocalTime.of(11, 0),
@@ -99,15 +97,47 @@ public class PrenotazioneDAOTest {
     }
 
     @Test
-    public void testParametriNonValidi() {
+    void testSalvaIdDuplicatoLanciaRuntimeException() throws DatabaseNonTrovatoException {
+        LocalDate data = LocalDate.of(2026, 12, 20);
+        Prenotazione p1 = new Prenotazione("PREN-0001", aula1, docente1, TipoAttivita.LEZIONE,
+                "ingegneria del software", data, LocalTime.of(9, 0), LocalTime.of(11, 0),
+                false, null, null);
+        Prenotazione p1Duplicata = new Prenotazione("PREN-0001", aula2, docente1, TipoAttivita.ESAME,
+                "altro corso", data, LocalTime.of(14, 0), LocalTime.of(16, 0),
+                false, null, null);
+
+        prenotazioneDAO.salva(p1);
+        assertThrows(RuntimeException.class, () -> prenotazioneDAO.salva(p1Duplicata));
+    }
+
+    @Test
+    void testParametriNonValidi() {
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.salva(null));
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.aggiorna(null));
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina((String) null));
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina("  "));
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina((List<Prenotazione>) null));
+        assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina(Collections.emptyList()));
 
         List<Prenotazione> listaConNull = new ArrayList<>();
         listaConNull.add(null);
         assertThrows(IllegalArgumentException.class, () -> prenotazioneDAO.elimina(listaConNull));
+    }
+
+    @Test
+    void testDatabaseEliminatoLanciaDatabaseNonTrovatoException() {
+        LocalDate data = LocalDate.of(2026, 12, 20);
+        Prenotazione p1 = new Prenotazione("PREN-0001", aula1, docente1, TipoAttivita.LEZIONE,
+                "ingegneria del software", data, LocalTime.of(9, 0), LocalTime.of(11, 0),
+                false, null, null);
+
+        File dbFile = new File(dbPath);
+        assertTrue(dbFile.delete());
+
+        assertThrows(DatabaseNonTrovatoException.class, () -> prenotazioneDAO.salva(p1));
+        assertThrows(DatabaseNonTrovatoException.class, () -> prenotazioneDAO.aggiorna(p1));
+        assertThrows(DatabaseNonTrovatoException.class, () -> prenotazioneDAO.elimina("PREN-0001"));
+        assertThrows(DatabaseNonTrovatoException.class, () -> prenotazioneDAO.elimina(Collections.singletonList(p1)));
+        assertThrows(DatabaseNonTrovatoException.class, () -> prenotazioneDAO.caricaTutti());
     }
 }
