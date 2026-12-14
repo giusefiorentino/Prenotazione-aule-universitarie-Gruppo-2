@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['validazioneexception_2ejava_0',['ValidazioneException.java',['../_validazione_exception_8java.html',1,'']]]
+  ['tipoattivita_2ejava_0',['TipoAttivita.java',['../_tipo_attivita_8java.html',1,'']]]
 ];

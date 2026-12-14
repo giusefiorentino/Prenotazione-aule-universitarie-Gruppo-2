@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['validazioneexception_0',['ValidazioneException',['../classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html#a51e8d9092c9eb913dc7ff82395fb5f02',1,'it.unisa.diem.softeng.exception.ValidazioneException.ValidazioneException()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html#a8e1d50e34293a5fb7c64b092a56b23b6',1,'it.unisa.diem.softeng.exception.ValidazioneException.ValidazioneException(String msg)']]],
-  ['verificaconflitto_1',['verificaConflitto',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html#ae3d1f7efad9b05e0cdaaa7efe983fdca',1,'it::unisa::diem::softeng::service::PrenotazioneService']]]
+  ['tostring_0',['toString',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html#ac8cf57df5305dba65ce58ec0f2f5ead5',1,'it.unisa.diem.softeng.model.Aula.toString()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html#a6afcc3fe3377c104d01be04ddc800d62',1,'it.unisa.diem.softeng.model.Docente.toString()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a167584948a3fd5ec41471f116456054d',1,'it.unisa.diem.softeng.model.Prenotazione.toString()']]]
 ];

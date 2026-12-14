@@ -114,11 +114,30 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_controll
 
 <p>Definizione della classe MainController.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unisa.diem.softeng.service.AulaService;</code><br />
+<div class="textblock"><code>import it.unisa.diem.softeng.dao.DatabaseManager;</code><br />
+<code>import it.unisa.diem.softeng.dao.implementazione.AulaDAO;</code><br />
+<code>import it.unisa.diem.softeng.dao.implementazione.DocenteDAO;</code><br />
+<code>import it.unisa.diem.softeng.dao.implementazione.PrenotazioneDAO;</code><br />
+<code>import it.unisa.diem.softeng.service.AulaService;</code><br />
 <code>import it.unisa.diem.softeng.service.DocenteService;</code><br />
 <code>import it.unisa.diem.softeng.service.PrenotazioneService;</code><br />
+<code>import java.io.File;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.nio.file.Files;</code><br />
+<code>import java.nio.file.StandardCopyOption;</code><br />
+<code>import java.util.Optional;</code><br />
+<code>import java.util.prefs.Preferences;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.Tooltip;</code><br />
 <code>import javafx.scene.layout.StackPane;</code><br />
+<code>import javafx.scene.layout.VBox;</code><br />
+<code>import javafx.stage.DirectoryChooser;</code><br />
+<code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

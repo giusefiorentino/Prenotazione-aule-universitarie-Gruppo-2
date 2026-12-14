@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Docente su sis...">DocenteDAOInterface</a>.  
+<p>Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Docente.">DocenteDAOInterface</a> mediante database SQLite.  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.dao.implementazione.DocenteDAO</div>
@@ -120,30 +120,36 @@ Diagramma delle classi per it.unisa.diem.softeng.dao.implementazione.DocenteDAO<
  <div class="center">
   <img src="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.png" usemap="#it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EDocenteDAO_map" alt=""/>
   <map id="it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EDocenteDAO_map" name="it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EDocenteDAO_map">
-<area href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Docente su sis..." alt="it.unisa.diem.softeng.dao.DocenteDAOInterface" shape="rect" coords="0,0,327,24"/>
+<area href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Docente." alt="it.unisa.diem.softeng.dao.DocenteDAOInterface" shape="rect" coords="0,0,327,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a607f92151a7030bbf9a610e8376fe2c2" id="r_a607f92151a7030bbf9a610e8376fe2c2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a607f92151a7030bbf9a610e8376fe2c2">DocenteDAO</a> (String url)</td></tr>
-<tr class="memdesc:a607f92151a7030bbf9a610e8376fe2c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface.">DocenteDAO</a>, serve ad istanziare un nuovo oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface.">DocenteDAO</a>.  <br /></td></tr>
-<tr class="memitem:afd0588b6f143ad650105d3521e9e13b7" id="r_afd0588b6f143ad650105d3521e9e13b7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afd0588b6f143ad650105d3521e9e13b7">salvaTutti</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt; docenti)</td></tr>
-<tr class="memdesc:afd0588b6f143ad650105d3521e9e13b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva tutte le istanze dei docenti presenti nella lista su sistema di persistenza.  <br /></td></tr>
-<tr class="memitem:a0d52a885212f7b62afed86181a1abaed" id="r_a0d52a885212f7b62afed86181a1abaed"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0d52a885212f7b62afed86181a1abaed">caricaTutti</a> ()</td></tr>
-<tr class="memdesc:a0d52a885212f7b62afed86181a1abaed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una lista composta da tutte le istanze dei docenti presenti sul sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:a41c06bbea253f03055f5f5309ec73337" id="r_a41c06bbea253f03055f5f5309ec73337"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a41c06bbea253f03055f5f5309ec73337">DocenteDAO</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_database_manager.html">DatabaseManager</a> dbManager)</td></tr>
+<tr class="memdesc:a41c06bbea253f03055f5f5309ec73337"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface mediante database SQLite.">DocenteDAO</a>.  <br /></td></tr>
+<tr class="memitem:a8b62a9a425bfec101cd8d77a54953c0a" id="r_a8b62a9a425bfec101cd8d77a54953c0a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8b62a9a425bfec101cd8d77a54953c0a">salva</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a8b62a9a425bfec101cd8d77a54953c0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> nel sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:a52cf13e0e381df99d1e15825feb6b1bb" id="r_a52cf13e0e381df99d1e15825feb6b1bb"><td class="memItemLeft">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a52cf13e0e381df99d1e15825feb6b1bb">caricaTutti</a> ()  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a52cf13e0e381df99d1e15825feb6b1bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una mappa composta da tutte le istanze dei docenti presenti sul sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:abc351d9675b4a5708b332c7c4ba40b09" id="r_abc351d9675b4a5708b332c7c4ba40b09"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abc351d9675b4a5708b332c7c4ba40b09">aggiorna</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:abc351d9675b4a5708b332c7c4ba40b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> già presente nel sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:a8552032e1a8b159228fff300cb80eae9" id="r_a8552032e1a8b159228fff300cb80eae9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8552032e1a8b159228fff300cb80eae9">aggiornaConEmail</a> (String vecchiaEmail, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docenteAggiornato)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a8552032e1a8b159228fff300cb80eae9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati e l'email istituzionale di un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> già presente nel sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:a89ce2d8fd9174310629901f345d64826" id="r_a89ce2d8fd9174310629901f345d64826"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a89ce2d8fd9174310629901f345d64826">elimina</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt; docenti)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a89ce2d8fd9174310629901f345d64826"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> presenti nella lista passata come parametro.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
-<tr class="memitem:ae568a4a9d2716d6dba5067ef94cb7a97" id="r_ae568a4a9d2716d6dba5067ef94cb7a97"><td class="memItemLeft">final String&#160;</td><td class="memItemRight"><a class="el" href="#ae568a4a9d2716d6dba5067ef94cb7a97">dbPath</a></td></tr>
+<tr class="memitem:a0e61a58b0d39671cdbea5800f5f87f14" id="r_a0e61a58b0d39671cdbea5800f5f87f14"><td class="memItemLeft">final <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_database_manager.html">DatabaseManager</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0e61a58b0d39671cdbea5800f5f87f14">dbManager</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Docente su sis...">DocenteDAOInterface</a>. </p>
-<dl class="section invariant"><dt>Invariante</dt><dd>dbPath != null &amp;&amp; dbPath.startsWith("jdbc:sqlite:") &amp;&amp; dbPath.length() &gt; "jdbc:sqlite:".length()</dd></dl>
-<dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Docente su sis...">DocenteDAOInterface</a> </dd></dl>
+<div class="textblock"><p>Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Docente.">DocenteDAOInterface</a> mediante database SQLite. </p>
+<dl class="section invariant"><dt>Invariante</dt><dd>dbManager != null</dd></dl>
+<dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Docente.">DocenteDAOInterface</a> </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="a607f92151a7030bbf9a610e8376fe2c2" name="a607f92151a7030bbf9a610e8376fe2c2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a607f92151a7030bbf9a610e8376fe2c2">&#9670;&#160;</a></span>DocenteDAO()</h2>
+<a id="a41c06bbea253f03055f5f5309ec73337" name="a41c06bbea253f03055f5f5309ec73337"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41c06bbea253f03055f5f5309ec73337">&#9670;&#160;</a></span>DocenteDAO()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -151,24 +157,24 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="memname">it.unisa.diem.softeng.dao.implementazione.DocenteDAO.DocenteDAO </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>url</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_database_manager.html">DatabaseManager</a></td>          <td class="paramname"><span class="paramname"><em>dbManager</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface.">DocenteDAO</a>, serve ad istanziare un nuovo oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface.">DocenteDAO</a>. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>url != null &amp;&amp; !url.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Viene creata una nuova istanza valida di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface.">DocenteDAO</a> con dbPath impostato all'URL JDBC SQLite normalizzato.</dd></dl>
+<p>Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface mediante database SQLite.">DocenteDAO</a>. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>dbManager != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Viene creata una nuova istanza valida di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html" title="Classe che implementa l&#39;interfaccia DocenteDAOInterface mediante database SQLite.">DocenteDAO</a> collegata al <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_database_manager.html" title="Classe utilizzata per gestire il sistema di salvataggio persistente.">DatabaseManager</a> passato come parametro.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>Percorso del file o URL JDBC del database SQLite (non può essere nullo o vuoto). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dbManager</td><td>Oggetto responsabile della gestione della connessione al database SQLite. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>Se il percorso del database è nullo o vuoto. </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se dbManager è nullo. </td></tr>
   </table>
   </dd>
 </dl>
@@ -176,61 +182,194 @@ Attributi privati</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="a0d52a885212f7b62afed86181a1abaed" name="a0d52a885212f7b62afed86181a1abaed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d52a885212f7b62afed86181a1abaed">&#9670;&#160;</a></span>caricaTutti()</h2>
+<a id="abc351d9675b4a5708b332c7c4ba40b09" name="abc351d9675b4a5708b332c7c4ba40b09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc351d9675b4a5708b332c7c4ba40b09">&#9670;&#160;</a></span>aggiorna()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt; it.unisa.diem.softeng.dao.implementazione.DocenteDAO.caricaTutti </td>
+          <td class="memname">void it.unisa.diem.softeng.dao.implementazione.DocenteDAO.aggiorna </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce una lista composta da tutte le istanze dei docenti presenti sul sistema di persistenza. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla (eventualmente vuota) contenente tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> recuperate dal database SQLite indicato da dbPath.</dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista contenente oggetti di tipo <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> </dd></dl>
-
-<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#a617adcef64e040ce37f1ba2e0bddd925">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
-
-</div>
-</div>
-<a id="afd0588b6f143ad650105d3521e9e13b7" name="afd0588b6f143ad650105d3521e9e13b7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afd0588b6f143ad650105d3521e9e13b7">&#9670;&#160;</a></span>salvaTutti()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.dao.implementazione.DocenteDAO.salvaTutti </td>
-          <td>(</td>
-          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>docenti</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Salva tutte le istanze dei docenti presenti nella lista su sistema di persistenza. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>docenti != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> contenute nella lista docenti sono state salvate nel database SQLite indicato da dbPath.</dd></dl>
+<p>Aggiorna i dati di un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> già presente nel sistema di persistenza. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I dati del docente corrispondente all'email di docente sono stati aggiornati nel sistema di persistenza.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">docenti</td><td>Lista di oggetti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td>Oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> contenente l'email del docente da aggiornare e i nuovi valori. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se il docente passato è nullo. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+    <tr><td class="paramname">RuntimeException</td><td>Se si verifica un errore SQL durante l'aggiornamento. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#af2ba4f83a25fae50c7b3471df1858a05">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
+<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#a86816be8aca8dd4772296c938639885f">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
+
+</div>
+</div>
+<a id="a8552032e1a8b159228fff300cb80eae9" name="a8552032e1a8b159228fff300cb80eae9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8552032e1a8b159228fff300cb80eae9">&#9670;&#160;</a></span>aggiornaConEmail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.dao.implementazione.DocenteDAO.aggiornaConEmail </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>vecchiaEmail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docenteAggiornato</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna i dati e l'email istituzionale di un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> già presente nel sistema di persistenza. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>vecchiaEmail != null &amp;&amp; !vecchiaEmail.trim().isEmpty() </dd>
+<dd>
+docenteAggiornato != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I dati e l'email del docente corrispondente a vecchiaEmail sono stati aggiornati nel sistema di persistenza.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">vecchiaEmail</td><td>Email precedente del docente da aggiornare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docenteAggiornato</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> contenente la nuova email e i nuovi dati anagrafici. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se vecchiaEmail è nulla/vuota o docenteAggiornato è nullo. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+    <tr><td class="paramname">RuntimeException</td><td>Se si verifica un errore SQL durante l'aggiornamento. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#a95bbf85094ff0218a368566a2dd326fc">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
+
+</div>
+</div>
+<a id="a52cf13e0e381df99d1e15825feb6b1bb" name="a52cf13e0e381df99d1e15825feb6b1bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52cf13e0e381df99d1e15825feb6b1bb">&#9670;&#160;</a></span>caricaTutti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt; it.unisa.diem.softeng.dao.implementazione.DocenteDAO.caricaTutti </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una mappa composta da tutte le istanze dei docenti presenti sul sistema di persistenza. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una mappa non nulla (eventualmente vuota) contenente tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> recuperate dal sistema di persistenza, indicizzate per email.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Mappa contenente oggetti di tipo <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> associati alla propria email istituzionale. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+    <tr><td class="paramname">RuntimeException</td><td>Se si verifica un errore SQL durante il caricamento. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#a5fc3fe5e58a601f9c1ff7f195e8894f3">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
+
+</div>
+</div>
+<a id="a89ce2d8fd9174310629901f345d64826" name="a89ce2d8fd9174310629901f345d64826"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89ce2d8fd9174310629901f345d64826">&#9670;&#160;</a></span>elimina()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.dao.implementazione.DocenteDAO.elimina </td>
+          <td>(</td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>docenti</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> presenti nella lista passata come parametro. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>docenti != null &amp;&amp; !docenti.isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il sistema di persistenza non contiene alcun docente presente nella lista passata come parametro.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">docenti</td><td>Lista contenente i docenti da eliminare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se la lista è nulla, vuota o contiene elementi non validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+    <tr><td class="paramname">RuntimeException</td><td>Se si verifica un errore SQL durante l'eliminazione. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#a7c0b0e11a9b0321fe63ff50f3093cf24">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
+
+</div>
+</div>
+<a id="a8b62a9a425bfec101cd8d77a54953c0a" name="a8b62a9a425bfec101cd8d77a54953c0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b62a9a425bfec101cd8d77a54953c0a">&#9670;&#160;</a></span>salva()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.dao.implementazione.DocenteDAO.salva </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Salva una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> nel sistema di persistenza. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>L'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> passata come parametro è salvata in maniera persistente.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td>Oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> da salvare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Se il docente passato è nullo. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+    <tr><td class="paramname">RuntimeException</td><td>Se si verifica un errore SQL durante il salvataggio. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementa <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html#a7e5dfcc4932f25b6c2c2b419e32877a8">it.unisa.diem.softeng.dao.DocenteDAOInterface</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentazione dei membri dato</h2>
-<a id="ae568a4a9d2716d6dba5067ef94cb7a97" name="ae568a4a9d2716d6dba5067ef94cb7a97"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae568a4a9d2716d6dba5067ef94cb7a97">&#9670;&#160;</a></span>dbPath</h2>
+<a id="a0e61a58b0d39671cdbea5800f5f87f14" name="a0e61a58b0d39671cdbea5800f5f87f14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e61a58b0d39671cdbea5800f5f87f14">&#9670;&#160;</a></span>dbManager</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -239,7 +378,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">final String it.unisa.diem.softeng.dao.implementazione.DocenteDAO.dbPath</td>
+          <td class="memname">final <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_database_manager.html">DatabaseManager</a> it.unisa.diem.softeng.dao.implementazione.DocenteDAO.dbManager</td>
         </tr>
       </table>
   </td>
@@ -248,7 +387,7 @@ Attributi privati</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Percorso in cui viene salvato il file. </p>
+<p>Gestore della connessione al database SQLite. </p>
 
 </div>
 </div>

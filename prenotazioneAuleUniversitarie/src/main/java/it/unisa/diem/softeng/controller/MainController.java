@@ -134,10 +134,6 @@ public class MainController {
     }
 
     /**
-     * @brief Apre un selettore di cartelle partendo dalla cartella corrente (o da quella standard)
-     *        per scegliere dove salvare/caricare il file prenotazioni.db.
-     */
-    /**
      * @brief Apre un selettore di cartelle per scegliere dove salvare/caricare prenotazioni.db.
      *        Se è già presente un database attivo, permette di spostarlo nella nuova cartella
      *        oppure di crearne/aprirne uno nuovo lasciando intatto il precedente.
@@ -361,6 +357,9 @@ public class MainController {
        }
    }
    
+   /**
+    * @brief Imposta il reset dello stato del database = true.
+    */
    public void gestisciDatabaseMancante() {
         resettaStatoDatabase(true);
     }

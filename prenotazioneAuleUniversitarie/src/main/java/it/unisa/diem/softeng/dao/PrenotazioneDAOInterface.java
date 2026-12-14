@@ -25,6 +25,7 @@ public interface PrenotazioneDAOInterface {
      * @post L'istanza di Prenotazione passata come parametro è salvata in maniera persistente.
      *
      * @param[in] prenotazione Oggetto della classe Prenotazione da salvare.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void salva(Prenotazione prenotazione) throws DatabaseNonTrovatoException;
 
@@ -35,6 +36,7 @@ public interface PrenotazioneDAOInterface {
      * @post I dati della prenotazione corrispondente all'id di prenotazione sono stati aggiornati nel sistema di persistenza.
      *
      * @param[in] prenotazione Oggetto della classe Prenotazione contenente l'id della prenotazione da aggiornare e i nuovi valori.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void aggiorna(Prenotazione prenotazione) throws DatabaseNonTrovatoException;
 
@@ -45,6 +47,7 @@ public interface PrenotazioneDAOInterface {
      * @post La prenotazione con identificativo pari a id non è più presente nel sistema di persistenza.
      *
      * @param[in] id Codice identificativo univoco della prenotazione da eliminare.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void elimina(String id) throws DatabaseNonTrovatoException;
 
@@ -52,8 +55,9 @@ public interface PrenotazioneDAOInterface {
      * @brief Elimina tutte le istanze di Prenotazione presenti nella lista passata come parametro.
      *
      * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
-     * 
-     * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
+     *
+     * @param[in] prenotazioni Lista contenente le prenotazioni da eliminare.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void elimina(List<Prenotazione> prenotazioni) throws DatabaseNonTrovatoException;
 
@@ -64,6 +68,7 @@ public interface PrenotazioneDAOInterface {
      *       contenente tutte le istanze di Prenotazione recuperate dal sistema di persistenza, indicizzate per id.
      *
      * @return Mappa contenente oggetti di tipo Prenotazione associati al proprio identificativo.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     Map<String, Prenotazione> caricaTutti() throws DatabaseNonTrovatoException;
 }

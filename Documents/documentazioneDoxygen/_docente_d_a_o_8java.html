@@ -114,15 +114,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_docente_d_a_o
 
 <p>Definizione della classe DocenteDAO.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unisa.diem.softeng.dao.DocenteDAOInterface;</code><br />
+<div class="textblock"><code>import it.unisa.diem.softeng.dao.DatabaseManager;</code><br />
+<code>import it.unisa.diem.softeng.dao.DocenteDAOInterface;</code><br />
+<code>import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;</code><br />
 <code>import it.unisa.diem.softeng.model.Docente;</code><br />
-<code>import java.util.ArrayList;</code><br />
+<code>import java.sql.Connection;</code><br />
+<code>import java.sql.PreparedStatement;</code><br />
+<code>import java.sql.ResultSet;</code><br />
+<code>import java.sql.SQLException;</code><br />
+<code>import java.sql.Statement;</code><br />
+<code>import java.util.HashMap;</code><br />
 <code>import java.util.List;</code><br />
+<code>import java.util.Map;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EDocenteDAO" id="r_it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EDocenteDAO"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html">it.unisa.diem.softeng.dao.implementazione.DocenteDAO</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Docente su sis...">DocenteDAOInterface</a>.  <a href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html#details">Continua...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_docente_d_a_o_interface.html" title="Interfaccia che dichiara le operazioni CRUD di persistenza per gli oggetti di classe Docente.">DocenteDAOInterface</a> mediante database SQLite.  <a href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_docente_d_a_o.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>

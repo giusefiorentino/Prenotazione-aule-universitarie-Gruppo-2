@@ -117,27 +117,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a11a48d9d29c961f88cba7cc53c363548" id="r_a11a48d9d29c961f88cba7cc53c363548"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a11a48d9d29c961f88cba7cc53c363548">AulaService</a> (<a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.html">AulaDAOInterface</a> aulaDAO)</td></tr>
+<tr class="memitem:a11a48d9d29c961f88cba7cc53c363548" id="r_a11a48d9d29c961f88cba7cc53c363548"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a11a48d9d29c961f88cba7cc53c363548">AulaService</a> (<a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.html">AulaDAOInterface</a> aulaDAO)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
 <tr class="memdesc:a11a48d9d29c961f88cba7cc53c363548"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html" title="Classe di servizio per la gestione delle aule del dipartimento.">AulaService</a>, serve ad istanziare un nuovo oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html" title="Classe di servizio per la gestione delle aule del dipartimento.">AulaService</a>.  <br /></td></tr>
-<tr class="memitem:a9d661c0065d15b92f578ecf3d900e8de" id="r_a9d661c0065d15b92f578ecf3d900e8de"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a9d661c0065d15b92f578ecf3d900e8de">generaID</a> ()</td></tr>
-<tr class="memdesc:a9d661c0065d15b92f578ecf3d900e8de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce un codice identificativo univoco da assegnare ad un'aula.  <br /></td></tr>
-<tr class="memitem:aa7d4e6ab8e65743a1457b464889207a9" id="r_aa7d4e6ab8e65743a1457b464889207a9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7d4e6ab8e65743a1457b464889207a9">aggiungiAula</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html">DatoDuplicatoException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:aa7d4e6ab8e65743a1457b464889207a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiunge un'aula al suo attributo aule e al meccanismo per la persistenza solo se è verificata la validità dei dati.  <br /></td></tr>
-<tr class="memitem:a808731805b52a9163c1b57b21ffbc665" id="r_a808731805b52a9163c1b57b21ffbc665"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a808731805b52a9163c1b57b21ffbc665">modificaAula</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a808731805b52a9163c1b57b21ffbc665"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'aula già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id e sovrascrivendo gli altri attributi.  <br /></td></tr>
-<tr class="memitem:a540de2405baafd6cad7d3fe3656d4f0a" id="r_a540de2405baafd6cad7d3fe3656d4f0a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a540de2405baafd6cad7d3fe3656d4f0a">eliminaAula</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula)</td></tr>
-<tr class="memdesc:a540de2405baafd6cad7d3fe3656d4f0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un'aula già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id.  <br /></td></tr>
+<tr class="memitem:aaf7124b5df97b50002041a817bc3b559" id="r_aaf7124b5df97b50002041a817bc3b559"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaf7124b5df97b50002041a817bc3b559">aggiungiAula</a> (String nome, String edificio, int piano, int capienza)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html">DatoDuplicatoException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:aaf7124b5df97b50002041a817bc3b559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea e aggiunge una nuova aula alla mappa in memoria e al meccanismo per la persistenza.  <br /></td></tr>
+<tr class="memitem:a905d413aff554735fee2839e66b48f6a" id="r_a905d413aff554735fee2839e66b48f6a"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a905d413aff554735fee2839e66b48f6a">modificaAula</a> (String nome, String edificio, int piano, int capienza, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html">DatoDuplicatoException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a905d413aff554735fee2839e66b48f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'aula già esistente mantenendo invariato il suo ID.  <br /></td></tr>
+<tr class="memitem:abe3851203c15dbac7cc99c73d2a662cd" id="r_abe3851203c15dbac7cc99c73d2a662cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe3851203c15dbac7cc99c73d2a662cd">eliminaAule</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; auleDaEliminare)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:abe3851203c15dbac7cc99c73d2a662cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> presenti nella lista passata come parametro.  <br /></td></tr>
 <tr class="memitem:a9318c933820e0551736d9ce07cc79def" id="r_a9318c933820e0551736d9ce07cc79def"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9318c933820e0551736d9ce07cc79def">cercaAule</a> (String filtroTesto, int capienzaMinima)</td></tr>
-<tr class="memdesc:a9318c933820e0551736d9ce07cc79def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra e restituisce le aule che contengono il testo cercato (nel nome o edificio) e che soddisfano la capienza minima richiesta.  <br /></td></tr>
+<tr class="memdesc:a9318c933820e0551736d9ce07cc79def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra e restituisce le aule che contengono il testo cercato (nell'ID, nome o edificio) e che soddisfano la capienza minima richiesta.  <br /></td></tr>
 <tr class="memitem:a5f365af86c9eeb65af9f7d80b47a3ff1" id="r_a5f365af86c9eeb65af9f7d80b47a3ff1"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5f365af86c9eeb65af9f7d80b47a3ff1">cercaAuleDisponibili</a> (LocalDate data, LocalTime oraInizio, LocalTime oraFine, List&lt; String &gt; idAuleOccupate)</td></tr>
-<tr class="memdesc:a5f365af86c9eeb65af9f7d80b47a3ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule disponibili in una determinata data, potendo specificare ora di inizio, fine. Viene passata come parametro anche la lista delle aule occupate.  <br /></td></tr>
-<tr class="memitem:a6faad25cdd23c27a54052cd2d71067ff" id="r_a6faad25cdd23c27a54052cd2d71067ff"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6faad25cdd23c27a54052cd2d71067ff">getTutteAule</a> ()</td></tr>
-<tr class="memdesc:a6faad25cdd23c27a54052cd2d71067ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le aule presenti nel meccanismo per la persistenza.  <br /></td></tr>
+<tr class="memdesc:a5f365af86c9eeb65af9f7d80b47a3ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule disponibili in una determinata data, potendo specificare ora di inizio e fine. Viene passata come parametro anche la lista delle aule occupate.  <br /></td></tr>
+<tr class="memitem:a6aa022725bee26310dac2b424aab2b0a" id="r_a6aa022725bee26310dac2b424aab2b0a"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6aa022725bee26310dac2b424aab2b0a">filtraAule</a> (String filtroTesto, int capienzaMinima, List&lt; String &gt; idAuleOccupate)</td></tr>
+<tr class="memdesc:a6aa022725bee26310dac2b424aab2b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le aule in base al testo, alla capienza minima e/o alla disponibilità oraria.  <br /></td></tr>
+<tr class="memitem:a8df4b2dd04e62d5fc7dcfe164ca619fa" id="r_a8df4b2dd04e62d5fc7dcfe164ca619fa"><td class="memItemLeft">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8df4b2dd04e62d5fc7dcfe164ca619fa">getTutteAule</a> ()</td></tr>
+<tr class="memdesc:a8df4b2dd04e62d5fc7dcfe164ca619fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le aule presenti nel meccanismo per la persistenza.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Membri privati</h2></td></tr>
+<tr class="memitem:a9d661c0065d15b92f578ecf3d900e8de" id="r_a9d661c0065d15b92f578ecf3d900e8de"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a9d661c0065d15b92f578ecf3d900e8de">generaID</a> ()</td></tr>
+<tr class="memdesc:a9d661c0065d15b92f578ecf3d900e8de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il primo codice identificativo sequenziale disponibile nel formato "AULA-XXXX".  <br /></td></tr>
+<tr class="memitem:a4ae963d2b97ab5bc2083bb2fa07202d4" id="r_a4ae963d2b97ab5bc2083bb2fa07202d4"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a4ae963d2b97ab5bc2083bb2fa07202d4">controlloAttributi</a> (String nome, String edificio, int capienza)</td></tr>
+<tr class="memdesc:a4ae963d2b97ab5bc2083bb2fa07202d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica la validità formale degli attributi di un'aula.  <br /></td></tr>
+<tr class="memitem:aef05efa9bac580369028d9714b8a6ff6" id="r_aef05efa9bac580369028d9714b8a6ff6"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aef05efa9bac580369028d9714b8a6ff6">esisteDuplicato</a> (String nome, String edificio, int piano, String idDaIgnorare)</td></tr>
+<tr class="memdesc:aef05efa9bac580369028d9714b8a6ff6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste già un'aula con lo stesso nome, edificio e piano.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
 <tr class="memitem:ade690bdadc340c90523c9cc04d98a253" id="r_ade690bdadc340c90523c9cc04d98a253"><td class="memItemLeft">final <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.html">AulaDAOInterface</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade690bdadc340c90523c9cc04d98a253">aulaDAO</a></td></tr>
-<tr class="memitem:a71449700e44b493fd6974ff09d203f78" id="r_a71449700e44b493fd6974ff09d203f78"><td class="memItemLeft">final List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a71449700e44b493fd6974ff09d203f78">aule</a></td></tr>
+<tr class="memitem:a44fc6ce893bdcc66eaf785e216a62860" id="r_a44fc6ce893bdcc66eaf785e216a62860"><td class="memItemLeft">final Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a44fc6ce893bdcc66eaf785e216a62860">aule</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Classe di servizio per la gestione delle aule del dipartimento. </p>
@@ -146,7 +155,7 @@ Attributi privati</h2></td></tr>
 <dd>
 aule != null </dd>
 <dd>
-La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></dl>
+La mappa aule non contiene elementi nulli né due aule con lo stesso id. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a11a48d9d29c961f88cba7cc53c363548" name="a11a48d9d29c961f88cba7cc53c363548"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a11a48d9d29c961f88cba7cc53c363548">&#9670;&#160;</a></span>AulaService()</h2>
@@ -158,17 +167,23 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
           <td class="memname">it.unisa.diem.softeng.service.AulaService.AulaService </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.html">AulaDAOInterface</a></td>          <td class="paramname"><span class="paramname"><em>aulaDAO</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html" title="Classe di servizio per la gestione delle aule del dipartimento.">AulaService</a>, serve ad istanziare un nuovo oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html" title="Classe di servizio per la gestione delle aule del dipartimento.">AulaService</a>. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>aulaDAO != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html" title="Classe di servizio per la gestione delle aule del dipartimento.">AulaService</a> è inizializzata con il DAO specificato e la lista aule contiene i dati caricati dalla persistenza.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>L'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html" title="Classe di servizio per la gestione delle aule del dipartimento.">AulaService</a> è inizializzata con il DAO specificato e la mappa aule contiene i dati caricati dalla persistenza.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">aulaDAO</td><td>Oggetto responsabile del salvataggio delle informazioni in maniera persistente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto durante il caricamento iniziale. </td></tr>
   </table>
   </dd>
 </dl>
@@ -176,8 +191,8 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="aa7d4e6ab8e65743a1457b464889207a9" name="aa7d4e6ab8e65743a1457b464889207a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7d4e6ab8e65743a1457b464889207a9">&#9670;&#160;</a></span>aggiungiAula()</h2>
+<a id="aaf7124b5df97b50002041a817bc3b559" name="aaf7124b5df97b50002041a817bc3b559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf7124b5df97b50002041a817bc3b559">&#9670;&#160;</a></span>aggiungiAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -185,25 +200,42 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
         <tr>
           <td class="memname">void it.unisa.diem.softeng.service.AulaService.aggiungiAula </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
-          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html">DatoDuplicatoException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>piano</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienza</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html">DatoDuplicatoException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiunge un'aula al suo attributo aule e al meccanismo per la persistenza solo se è verificata la validità dei dati. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>aula != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se l'aula è valida e non duplicata, viene aggiunta alla lista aule e salvata tramite aulaDAO; in caso di eccezione, lo stato di aule rimane invariato.</dd></dl>
+<p>Crea e aggiunge una nuova aula alla mappa in memoria e al meccanismo per la persistenza. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e non duplicati, viene generato un nuovo ID univoco, l'aula viene aggiunta alla mappa aule e salvata tramite aulaDAO; in caso di eccezione, lo stato rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Oggetto che verrà potenzialmente inserito nella lista. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Capienza massima dell'aula. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html" title="Eccezione controllata che viene lanciata se il dato è già presente in elenco.">DatoDuplicatoException</a></td><td>Viene lanciata se il dato è già presente in elenco. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html" title="Eccezione controllata che viene lanciata se il dato è già presente in elenco.">DatoDuplicatoException</a></td><td>Se esiste già un'aula con lo stesso nome, edificio e piano. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se i dati inseriti non sono validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
   </table>
   </dd>
 </dl>
@@ -229,7 +261,7 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
       </table>
 </div><div class="memdoc">
 
-<p>Filtra e restituisce le aule che contengono il testo cercato (nel nome o edificio) e che soddisfano la capienza minima richiesta. </p>
+<p>Filtra e restituisce le aule che contengono il testo cercato (nell'ID, nome o edificio) e che soddisfano la capienza minima richiesta. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>capienzaMinima &gt;= 0 </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla contenente tutte e sole le aule in aule che soddisfano i criteri di ricerca, senza modificare lo stato interno.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
@@ -272,7 +304,7 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
       </table>
 </div><div class="memdoc">
 
-<p>Cerca le aule disponibili in una determinata data, potendo specificare ora di inizio, fine. Viene passata come parametro anche la lista delle aule occupate. </p>
+<p>Cerca le aule disponibili in una determinata data, potendo specificare ora di inizio e fine. Viene passata come parametro anche la lista delle aule occupate. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFine) &amp;&amp; idAuleOccupate != null </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla delle aule il cui id non è presente in idAuleOccupate, senza modificare lo stato interno.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
@@ -288,30 +320,172 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
 
 </div>
 </div>
-<a id="a540de2405baafd6cad7d3fe3656d4f0a" name="a540de2405baafd6cad7d3fe3656d4f0a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a540de2405baafd6cad7d3fe3656d4f0a">&#9670;&#160;</a></span>eliminaAula()</h2>
+<a id="a4ae963d2b97ab5bc2083bb2fa07202d4" name="a4ae963d2b97ab5bc2083bb2fa07202d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ae963d2b97ab5bc2083bb2fa07202d4">&#9670;&#160;</a></span>controlloAttributi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.service.AulaService.controlloAttributi </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienza</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica la validità formale degli attributi di un'aula. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio in cui si trova l'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Numero massimo di posti. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se tutti gli attributi sono validi, false altrimenti. </dd></dl>
+
+</div>
+</div>
+<a id="abe3851203c15dbac7cc99c73d2a662cd" name="abe3851203c15dbac7cc99c73d2a662cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe3851203c15dbac7cc99c73d2a662cd">&#9670;&#160;</a></span>eliminaAule()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.AulaService.eliminaAula </td>
+          <td class="memname">void it.unisa.diem.softeng.service.AulaService.eliminaAule </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
-          <td></td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>auleDaEliminare</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina un'aula già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>aula != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'aula con id corrispondente non è più presente nella lista aule e la modifica è persistita tramite aulaDAO.</dd></dl>
+<p>Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> presenti nella lista passata come parametro. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>auleDaEliminare != null &amp;&amp; !auleDaEliminare.isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> contenente l'id dell'aula da eliminare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">auleDaEliminare</td><td>Lista contenente le aule da eliminare. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se la lista delle aule da eliminare è nulla o vuota. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aef05efa9bac580369028d9714b8a6ff6" name="aef05efa9bac580369028d9714b8a6ff6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef05efa9bac580369028d9714b8a6ff6">&#9670;&#160;</a></span>esisteDuplicato()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.service.AulaService.esisteDuplicato </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>piano</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idDaIgnorare</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica se esiste già un'aula con lo stesso nome, edificio e piano. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome dell'aula da controllare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Edificio dell'aula da controllare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Piano dell'aula da controllare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idDaIgnorare</td><td>Identificativo dell'aula da escludere dal controllo (null in fase di creazione). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se esiste un'altra aula con gli stessi dati, false altrimenti. </dd></dl>
+
+</div>
+</div>
+<a id="a6aa022725bee26310dac2b424aab2b0a" name="a6aa022725bee26310dac2b424aab2b0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6aa022725bee26310dac2b424aab2b0a">&#9670;&#160;</a></span>filtraAule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.softeng.service.AulaService.filtraAule </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>filtroTesto</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienzaMinima</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">List&lt; String &gt;</td>          <td class="paramname"><span class="paramname"><em>idAuleOccupate</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Filtra le aule in base al testo, alla capienza minima e/o alla disponibilità oraria. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>capienzaMinima &gt;= 0 </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce la lista delle aule che soddisfano tutti i criteri impostati, senza modificare lo stato interno.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filtroTesto</td><td>Testo da ricercare in ID, nome o edificio (null o vuoto per nessun filtro testuale). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienzaMinima</td><td>Numero minimo di posti richiesti (0 se non filtrato per capienza). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idAuleOccupate</td><td>Lista degli ID delle aule occupate nella fascia oraria richiesta (null se il filtro orario non è attivo). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle aule filtrate. </dd></dl>
 
 </div>
 </div>
@@ -320,6 +494,9 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">String it.unisa.diem.softeng.service.AulaService.generaID </td>
@@ -328,22 +505,28 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Restituisce un codice identificativo univoco da assegnare ad un'aula. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una stringa non nulla, non vuota e non ancora utilizzata come id in aule.</dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Codice identificativo univoco. </dd></dl>
+<p>Restituisce il primo codice identificativo sequenziale disponibile nel formato "AULA-XXXX". </p>
+<p>Cerca il numero intero positivo più piccolo non ancora presente come chiave nella mappa aule (es. se esistono AULA-0001, AULA-0002 e AULA-0004, restituisce AULA-0003).</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una stringa non nulla nel formato "AULA-XXXX" non ancora utilizzata come chiave in aule.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Codice identificativo univoco più piccolo disponibile. </dd></dl>
 
 </div>
 </div>
-<a id="a6faad25cdd23c27a54052cd2d71067ff" name="a6faad25cdd23c27a54052cd2d71067ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6faad25cdd23c27a54052cd2d71067ff">&#9670;&#160;</a></span>getTutteAule()</h2>
+<a id="a8df4b2dd04e62d5fc7dcfe164ca619fa" name="a8df4b2dd04e62d5fc7dcfe164ca619fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8df4b2dd04e62d5fc7dcfe164ca619fa">&#9670;&#160;</a></span>getTutteAule()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.softeng.service.AulaService.getTutteAule </td>
+          <td class="memname">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.softeng.service.AulaService.getTutteAule </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -352,38 +535,64 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
 </div><div class="memdoc">
 
 <p>Restituisce tutte le aule presenti nel meccanismo per la persistenza. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla contenente le aule gestite dal service.</dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>lista delle aule presenti nel meccanismo per la persistenza. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una mappa non nulla contenente le aule gestite dal service.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Mappa delle aule presenti nel meccanismo per la persistenza. </dd></dl>
 
 </div>
 </div>
-<a id="a808731805b52a9163c1b57b21ffbc665" name="a808731805b52a9163c1b57b21ffbc665"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a808731805b52a9163c1b57b21ffbc665">&#9670;&#160;</a></span>modificaAula()</h2>
+<a id="a905d413aff554735fee2839e66b48f6a" name="a905d413aff554735fee2839e66b48f6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a905d413aff554735fee2839e66b48f6a">&#9670;&#160;</a></span>modificaAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.AulaService.modificaAula </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> it.unisa.diem.softeng.service.AulaService.modificaAula </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
-          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>piano</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienza</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html">DatoDuplicatoException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna i dati di un'aula già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id e sovrascrivendo gli altri attributi. </p>
+<p>Aggiorna i dati di un'aula già esistente mantenendo invariato il suo ID. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>aula != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e l'id esiste in aule, l'aula corrispondente viene aggiornata in memoria e salvata tramite aulaDAO; in caso di eccezione, lo stato rimane invariato.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e non creano duplicati con altre aule, l'aula viene aggiornata in memoria e persistita tramite aulaDAO; in caso di eccezione, lo stato rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> contenente l'id dell'aula da modificare e i nuovi valori degli attributi. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nuovo nome dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">edificio</td><td>Nuovo edificio dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piano</td><td>Nuovo piano dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienza</td><td>Nuova capienza dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> selezionato da modificare. </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il nuovo oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> aggiornato. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html" title="Eccezione controllata che viene lanciata se il dato è già presente in elenco.">DatoDuplicatoException</a></td><td>Se i nuovi dati coincidono con un'altra aula già presente. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se i dati inseriti non sono validi o l'aula non esiste. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
   </table>
   </dd>
 </dl>
@@ -414,8 +623,8 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
 
 </div>
 </div>
-<a id="a71449700e44b493fd6974ff09d203f78" name="a71449700e44b493fd6974ff09d203f78"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71449700e44b493fd6974ff09d203f78">&#9670;&#160;</a></span>aule</h2>
+<a id="a44fc6ce893bdcc66eaf785e216a62860" name="a44fc6ce893bdcc66eaf785e216a62860"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44fc6ce893bdcc66eaf785e216a62860">&#9670;&#160;</a></span>aule</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -424,7 +633,7 @@ La lista aule non contiene elementi nulli né due aule con lo stesso id. </dd></
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">final List&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a>&gt; it.unisa.diem.softeng.service.AulaService.aule</td>
+          <td class="memname">final Map&lt;String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a>&gt; it.unisa.diem.softeng.service.AulaService.aule</td>
         </tr>
       </table>
   </td>

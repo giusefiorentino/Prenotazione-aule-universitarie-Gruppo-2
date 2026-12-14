@@ -117,40 +117,55 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a28935d833cf71eb147735992c3030e05" id="r_a28935d833cf71eb147735992c3030e05"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a28935d833cf71eb147735992c3030e05">PrenotazioneService</a> (<a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_prenotazione_d_a_o_interface.html">PrenotazioneDAOInterface</a> prenotazioneDAO)</td></tr>
+<tr class="memitem:a28935d833cf71eb147735992c3030e05" id="r_a28935d833cf71eb147735992c3030e05"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a28935d833cf71eb147735992c3030e05">PrenotazioneService</a> (<a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_prenotazione_d_a_o_interface.html">PrenotazioneDAOInterface</a> prenotazioneDAO)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
 <tr class="memdesc:a28935d833cf71eb147735992c3030e05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html" title="Classe di servizio per la gestione delle prenotazioni del dipartimento.">PrenotazioneService</a>, serve ad istanziare un nuovo oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html" title="Classe di servizio per la gestione delle prenotazioni del dipartimento.">PrenotazioneService</a>.  <br /></td></tr>
-<tr class="memitem:a8893951e380e92f0aff73d091d8a9316" id="r_a8893951e380e92f0aff73d091d8a9316"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8893951e380e92f0aff73d091d8a9316">inserisciPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a8893951e380e92f0aff73d091d8a9316"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce una prenotazione all'interno del suo attributo prenotazioni e al meccanismo per la persistenza solo se è verificata la validità dei dati.  <br /></td></tr>
-<tr class="memitem:a7a092f06ba141545ead565d74d723ef8" id="r_a7a092f06ba141545ead565d74d723ef8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7a092f06ba141545ead565d74d723ef8">modificaPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
-<tr class="memdesc:a7a092f06ba141545ead565d74d723ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di una prenotazione già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id e sovrascrivendo gli altri attributi.  <br /></td></tr>
-<tr class="memitem:ab0020603cc62eb9b0904a2c74a03c959" id="r_ab0020603cc62eb9b0904a2c74a03c959"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab0020603cc62eb9b0904a2c74a03c959">cancellaPrenotazioneSingola</a> (String idPrenotazione)</td></tr>
-<tr class="memdesc:ab0020603cc62eb9b0904a2c74a03c959"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una prenotazione già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id.  <br /></td></tr>
-<tr class="memitem:aac5eefe19723592ab55aea0a50dbf29b" id="r_aac5eefe19723592ab55aea0a50dbf29b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aac5eefe19723592ab55aea0a50dbf29b">cancellaPrenotazioniRicorrenti</a> (String idPrenotazioneRicorrente)</td></tr>
-<tr class="memdesc:aac5eefe19723592ab55aea0a50dbf29b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina dal meccanismo per la persistenza e dalla lista tutte le prenotazioni con attributo idPrenotazioneRicorrente uguale a quello passato come parametro.  <br /></td></tr>
-<tr class="memitem:a6014d6fd4c27e438beb10cb0a2fe8ec4" id="r_a6014d6fd4c27e438beb10cb0a2fe8ec4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6014d6fd4c27e438beb10cb0a2fe8ec4">cancellaPrenotazioniPerAula</a> (String idAula)</td></tr>
-<tr class="memdesc:a6014d6fd4c27e438beb10cb0a2fe8ec4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le prenotazioni associate a una specifica aula dal meccanismo per la persistenza e dalla lista, individuandole tramite il codice dell'aula.  <br /></td></tr>
-<tr class="memitem:a0f002db663b66ff9df27f7822614c5eb" id="r_a0f002db663b66ff9df27f7822614c5eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0f002db663b66ff9df27f7822614c5eb">cancellaPrenotazioniPerDocente</a> (String emailDocente)</td></tr>
-<tr class="memdesc:a0f002db663b66ff9df27f7822614c5eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le prenotazioni associate ad uno specifico docente dal meccanismo per la persistenza e dalla lista, individuandole tramite l'email del docente.  <br /></td></tr>
-<tr class="memitem:ae3d1f7efad9b05e0cdaaa7efe983fdca" id="r_ae3d1f7efad9b05e0cdaaa7efe983fdca"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ae3d1f7efad9b05e0cdaaa7efe983fdca">verificaConflitto</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idEscluso)</td></tr>
-<tr class="memdesc:ae3d1f7efad9b05e0cdaaa7efe983fdca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste una sovrapposizione temporale nella data e fascia oraria indicate per l'aula o per il docente specificati.  <br /></td></tr>
-<tr class="memitem:a96bc73b5f149d3756a91b4f019ac3d82" id="r_a96bc73b5f149d3756a91b4f019ac3d82"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a96bc73b5f149d3756a91b4f019ac3d82">filtraPrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:a96bc73b5f149d3756a91b4f019ac3d82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una lista contenente tutte le prenotazioni che rispettano i filtri passati come parametro. Le prenotazioni vengono filtrate solo per i parametri diversi da null; se tutti i parametri sono null, viene restituita l'intera lista delle prenotazioni esistenti.  <br /></td></tr>
-<tr class="memitem:a28d7514c7fbb12edbc46cf6e1880b941" id="r_a28d7514c7fbb12edbc46cf6e1880b941"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a28d7514c7fbb12edbc46cf6e1880b941">getTuttePrenotazioni</a> ()</td></tr>
-<tr class="memdesc:a28d7514c7fbb12edbc46cf6e1880b941"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le prenotazioni presenti nel meccanismo per la persistenza.  <br /></td></tr>
+<tr class="memitem:a650a33c6825bd2d74312f164059b0a97" id="r_a650a33c6825bd2d74312f164059b0a97"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a650a33c6825bd2d74312f164059b0a97">aggiungiPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, LocalDate dataTermineRicorrenza)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a650a33c6825bd2d74312f164059b0a97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea e aggiunge una o più prenotazioni (singola o ricorrente settimanale) alla mappa e alla persistenza.  <br /></td></tr>
+<tr class="memitem:aa120b9451506d5160f812a0a24af2746" id="r_aa120b9451506d5160f812a0a24af2746"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa120b9451506d5160f812a0a24af2746">modificaPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:aa120b9451506d5160f812a0a24af2746"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di una prenotazione singola già esistente mantenendo invariato il suo ID.  <br /></td></tr>
+<tr class="memitem:a8d89dd48e2e81155b92debb18d14553f" id="r_a8d89dd48e2e81155b92debb18d14553f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8d89dd48e2e81155b92debb18d14553f">aggiornaAulaNellePrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> nuovaAula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a> </td></tr>
+<tr class="memdesc:a8d89dd48e2e81155b92debb18d14553f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il riferimento all'aula in tutte le prenotazioni a essa associate.  <br /></td></tr>
+<tr class="memitem:a83a4c20d66b0a5e2589520f75ab1e62a" id="r_a83a4c20d66b0a5e2589520f75ab1e62a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a83a4c20d66b0a5e2589520f75ab1e62a">aggiornaDocenteNellePrenotazioni</a> (String vecchiaEmail, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> nuovoDocente)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a83a4c20d66b0a5e2589520f75ab1e62a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il riferimento al docente (e la relativa email) in tutte le prenotazioni a lui associate.  <br /></td></tr>
+<tr class="memitem:af6c741619118ec5755429f5698cd8f16" id="r_af6c741619118ec5755429f5698cd8f16"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af6c741619118ec5755429f5698cd8f16">eliminaPrenotazioni</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; prenotazioniDaEliminare)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:af6c741619118ec5755429f5698cd8f16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a> presenti nella lista passata come parametro.  <br /></td></tr>
+<tr class="memitem:abcf07d024dd540e0d9886881e013a4c9" id="r_abcf07d024dd540e0d9886881e013a4c9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abcf07d024dd540e0d9886881e013a4c9">eliminaPrenotazioniRicorrenti</a> (String idPrenotazioneRicorrente)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:abcf07d024dd540e0d9886881e013a4c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le occorrenze appartenenti a una stessa serie ricorrente.  <br /></td></tr>
+<tr class="memitem:a124a898ddd908e0bcb6c6e1bd0038e24" id="r_a124a898ddd908e0bcb6c6e1bd0038e24"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a124a898ddd908e0bcb6c6e1bd0038e24">eliminaPrenotazioniPerAula</a> (String idAula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:a124a898ddd908e0bcb6c6e1bd0038e24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le prenotazioni associate a una specifica aula (usato alla rimozione dell'aula).  <br /></td></tr>
+<tr class="memitem:ad8232c2d519d3ec3b7c5f67ee3587d56" id="r_ad8232c2d519d3ec3b7c5f67ee3587d56"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad8232c2d519d3ec3b7c5f67ee3587d56">eliminaPrenotazioniPerDocente</a> (String emailDocente)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a> </td></tr>
+<tr class="memdesc:ad8232c2d519d3ec3b7c5f67ee3587d56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le prenotazioni associate a uno specifico docente (usato alla rimozione del docente).  <br /></td></tr>
+<tr class="memitem:a9e107e97ff8100713372a60d6e0cea67" id="r_a9e107e97ff8100713372a60d6e0cea67"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9e107e97ff8100713372a60d6e0cea67">cercaPrenotazioni</a> (String filtroTesto)</td></tr>
+<tr class="memdesc:a9e107e97ff8100713372a60d6e0cea67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la lista delle prenotazioni ordinate per data e ora che contengono il testo cercato.  <br /></td></tr>
+<tr class="memitem:adb3f5244d326ac70a58c22901f2b9c60" id="r_adb3f5244d326ac70a58c22901f2b9c60"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adb3f5244d326ac70a58c22901f2b9c60">getPrenotazioniOrdinatePerDataEOra</a> ()</td></tr>
+<tr class="memdesc:adb3f5244d326ac70a58c22901f2b9c60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ritorna una lista di prenotazioni ordinata per data e poi ora.  <br /></td></tr>
+<tr class="memitem:aa777cbc1d938f267b948b40948f71a43" id="r_aa777cbc1d938f267b948b40948f71a43"><td class="memItemLeft">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa777cbc1d938f267b948b40948f71a43">getTuttePrenotazioni</a> ()</td></tr>
+<tr class="memdesc:aa777cbc1d938f267b948b40948f71a43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce tutte le prenotazioni presenti nel meccanismo per la persistenza.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Membri privati</h2></td></tr>
+<tr class="memitem:a12a499ec28c40825e06bbc3d58087148" id="r_a12a499ec28c40825e06bbc3d58087148"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a12a499ec28c40825e06bbc3d58087148">generaID</a> ()</td></tr>
+<tr class="memdesc:a12a499ec28c40825e06bbc3d58087148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il primo codice identificativo sequenziale disponibile nel formato "PREN-XXXX".  <br /></td></tr>
+<tr class="memitem:a370f7d485f442ccd914c44e690a9f0d9" id="r_a370f7d485f442ccd914c44e690a9f0d9"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a370f7d485f442ccd914c44e690a9f0d9">generaIdRicorrente</a> ()</td></tr>
+<tr class="memdesc:a370f7d485f442ccd914c44e690a9f0d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il primo codice identificativo sequenziale disponibile per una serie ricorrente nel formato "RIC-XXXX".  <br /></td></tr>
+<tr class="memitem:ad2841c0f327e022b087b7e9c6b5e9588" id="r_ad2841c0f327e022b087b7e9c6b5e9588"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad2841c0f327e022b087b7e9c6b5e9588">controlloAttributi</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipo, String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrente, LocalDate dataTermineRicorrenza)</td></tr>
+<tr class="memdesc:ad2841c0f327e022b087b7e9c6b5e9588"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica la validità formale degli attributi e dei vincoli temporali di una prenotazione.  <br /></td></tr>
+<tr class="memitem:aedce5fdcd311d635660ff3d154c83ec0" id="r_aedce5fdcd311d635660ff3d154c83ec0"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aedce5fdcd311d635660ff3d154c83ec0">esisteConflitto</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> docente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idDaIgnorare)</td></tr>
+<tr class="memdesc:aedce5fdcd311d635660ff3d154c83ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se esiste già una prenotazione in conflitto (stessa aula o stesso docente nella stessa data e fascia oraria).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
 <tr class="memitem:a99384f96585d56d8f7f453ddd983669b" id="r_a99384f96585d56d8f7f453ddd983669b"><td class="memItemLeft">final <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_prenotazione_d_a_o_interface.html">PrenotazioneDAOInterface</a>&#160;</td><td class="memItemRight"><a class="el" href="#a99384f96585d56d8f7f453ddd983669b">prenotazioneDAO</a></td></tr>
-<tr class="memitem:ad7ec4619316eca6899be4c32f3f9b00d" id="r_ad7ec4619316eca6899be4c32f3f9b00d"><td class="memItemLeft">final List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad7ec4619316eca6899be4c32f3f9b00d">prenotazioni</a></td></tr>
+<tr class="memitem:a32f7a49257724dad901c9977171743c5" id="r_a32f7a49257724dad901c9977171743c5"><td class="memItemLeft">final Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a32f7a49257724dad901c9977171743c5">prenotazioni</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Classe di servizio per la gestione delle prenotazioni del dipartimento. </p>
-<p>Si occupa di verificare che i dati delle prenotazioni siano corretti (es. assenza di sovrapposizioni), mantiene aggiornata la lista delle prenotazioni in memoria e comunica con il DAO per salvare o recuperare i dati dal meccanismo per la persistenza.</p>
+<p>Si occupa di verificare che i dati delle prenotazioni siano corretti (es. assenza di sovrapposizioni di aula o docente), gestisce sia le prenotazioni singole sia quelle ricorrenti settimanali, mantiene aggiornata la mappa delle prenotazioni in memoria e comunica con il DAO per salvare o recuperare i dati dal meccanismo per la persistenza.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>prenotazioneDAO != null </dd>
 <dd>
 prenotazioni != null </dd>
 <dd>
-La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo stesso id, né prenotazioni sovrapposte nella stessa data per la stessa aula o lo stesso docente. </dd></dl>
+La mappa prenotazioni non contiene elementi nulli, né due prenotazioni con lo stesso id, né prenotazioni sovrapposte nella stessa data per la stessa aula o lo stesso docente. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a28935d833cf71eb147735992c3030e05" name="a28935d833cf71eb147735992c3030e05"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a28935d833cf71eb147735992c3030e05">&#9670;&#160;</a></span>PrenotazioneService()</h2>
@@ -162,17 +177,23 @@ La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo s
           <td class="memname">it.unisa.diem.softeng.service.PrenotazioneService.PrenotazioneService </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_prenotazione_d_a_o_interface.html">PrenotazioneDAOInterface</a></td>          <td class="paramname"><span class="paramname"><em>prenotazioneDAO</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Costruttore della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html" title="Classe di servizio per la gestione delle prenotazioni del dipartimento.">PrenotazioneService</a>, serve ad istanziare un nuovo oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html" title="Classe di servizio per la gestione delle prenotazioni del dipartimento.">PrenotazioneService</a>. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd>prenotazioneDAO != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html" title="Classe di servizio per la gestione delle prenotazioni del dipartimento.">PrenotazioneService</a> è inizializzata con il DAO specificato e la lista prenotazioni contiene i dati caricati dalla persistenza.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>L'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html" title="Classe di servizio per la gestione delle prenotazioni del dipartimento.">PrenotazioneService</a> è inizializzata con il DAO specificato e la mappa prenotazioni contiene i dati caricati dalla persistenza.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioneDAO</td><td>Oggetto responsabile del salvataggio delle informazioni in maniera persistente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto durante il caricamento iniziale. </td></tr>
   </table>
   </dd>
 </dl>
@@ -180,244 +201,416 @@ La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo s
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="ab0020603cc62eb9b0904a2c74a03c959" name="ab0020603cc62eb9b0904a2c74a03c959"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0020603cc62eb9b0904a2c74a03c959">&#9670;&#160;</a></span>cancellaPrenotazioneSingola()</h2>
+<a id="a8d89dd48e2e81155b92debb18d14553f" name="a8d89dd48e2e81155b92debb18d14553f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d89dd48e2e81155b92debb18d14553f">&#9670;&#160;</a></span>aggiornaAulaNellePrenotazioni()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.cancellaPrenotazioneSingola </td>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.aggiornaAulaNellePrenotazioni </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazione</em></span></td><td>)</td>
-          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>nuovaAula</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina una prenotazione già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>idPrenotazione != null &amp;&amp; !idPrenotazione.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>La prenotazione con id corrispondente non è più presente nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.</dd></dl>
+<p>Aggiorna il riferimento all'aula in tutte le prenotazioni a essa associate. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>nuovaAula != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Tutte le prenotazioni riferite all'ID di nuovaAula sono aggiornate in memoria con nuovaAula.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazione</td><td>Stringa contenente l'id della prenotazione da eliminare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovaAula</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> aggiornato. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se l'aula passata è nulla. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a6014d6fd4c27e438beb10cb0a2fe8ec4" name="a6014d6fd4c27e438beb10cb0a2fe8ec4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6014d6fd4c27e438beb10cb0a2fe8ec4">&#9670;&#160;</a></span>cancellaPrenotazioniPerAula()</h2>
+<a id="a83a4c20d66b0a5e2589520f75ab1e62a" name="a83a4c20d66b0a5e2589520f75ab1e62a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83a4c20d66b0a5e2589520f75ab1e62a">&#9670;&#160;</a></span>aggiornaDocenteNellePrenotazioni()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.cancellaPrenotazioniPerAula </td>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.aggiornaDocenteNellePrenotazioni </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idAula</em></span></td><td>)</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>vecchiaEmail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>nuovoDocente</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina tutte le prenotazioni associate a una specifica aula dal meccanismo per la persistenza e dalla lista, individuandole tramite il codice dell'aula. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>idAula != null &amp;&amp; !idAula.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Nessuna prenotazione riferita all'aula con idAula è più presente nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.</dd></dl>
+<p>Aggiorna il riferimento al docente (e la relativa email) in tutte le prenotazioni a lui associate. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>vecchiaEmail != null &amp;&amp; !vecchiaEmail.trim().isEmpty() </dd>
+<dd>
+nuovoDocente != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Tutte le prenotazioni associabili a vecchiaEmail sono aggiornate con nuovoDocente in memoria e nel DAO.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">idAula</td><td>Codice identificativo univoco dell'aula utilizzata per individuare le prenotazioni da eliminare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">vecchiaEmail</td><td>Precedente indirizzo email istituzionale del docente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovoDocente</td><td>Nuovo oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> aggiornato. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se i parametri passati non sono validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a0f002db663b66ff9df27f7822614c5eb" name="a0f002db663b66ff9df27f7822614c5eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f002db663b66ff9df27f7822614c5eb">&#9670;&#160;</a></span>cancellaPrenotazioniPerDocente()</h2>
+<a id="a650a33c6825bd2d74312f164059b0a97" name="a650a33c6825bd2d74312f164059b0a97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a650a33c6825bd2d74312f164059b0a97">&#9670;&#160;</a></span>aggiungiPrenotazione()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.cancellaPrenotazioniPerDocente </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>emailDocente</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Elimina tutte le prenotazioni associate ad uno specifico docente dal meccanismo per la persistenza e dalla lista, individuandole tramite l'email del docente. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>emailDocente != null &amp;&amp; !emailDocente.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Nessuna prenotazione riferita al docente con emailDocente è più presente nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">emailDocente</td><td>Stringa rappresentativa dell'email univoca del docente utilizzata per individuare le prenotazioni da eliminare. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aac5eefe19723592ab55aea0a50dbf29b" name="aac5eefe19723592ab55aea0a50dbf29b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac5eefe19723592ab55aea0a50dbf29b">&#9670;&#160;</a></span>cancellaPrenotazioniRicorrenti()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.cancellaPrenotazioniRicorrenti </td>
-          <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazioneRicorrente</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Elimina dal meccanismo per la persistenza e dalla lista tutte le prenotazioni con attributo idPrenotazioneRicorrente uguale a quello passato come parametro. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>idPrenotazioneRicorrente != null &amp;&amp; !idPrenotazioneRicorrente.trim().isEmpty() </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Nessuna prenotazione con idPrenotazioneRicorrente corrispondente è più presente nella lista prenotazioni e la modifica è persistita tramite prenotazioneDAO.</dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazioneRicorrente</td><td>Stringa contenente l'id della prenotazione ricorrente da eliminare. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a96bc73b5f149d3756a91b4f019ac3d82" name="a96bc73b5f149d3756a91b4f019ac3d82"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96bc73b5f149d3756a91b4f019ac3d82">&#9670;&#160;</a></span>filtraPrenotazioni()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.service.PrenotazioneService.filtraPrenotazioni </td>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.aggiungiPrenotazione </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazioneCorso</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>ricorrente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataTermineRicorrenza</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce una lista contenente tutte le prenotazioni che rispettano i filtri passati come parametro. Le prenotazioni vengono filtrate solo per i parametri diversi da null; se tutti i parametri sono null, viene restituita l'intera lista delle prenotazioni esistenti. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla contenente tutte e sole le prenotazioni in prenotazioni che corrispondono ai filtri specificati, senza modificare lo stato interno.</dd></dl>
+<p>Crea e aggiunge una o più prenotazioni (singola o ricorrente settimanale) alla mappa e alla persistenza. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e non esistono conflitti su alcuna data, vengono istanziate le nuove prenotazioni con ID univoci, salvate tramite prenotazioneDAO e aggiunte alla mappa prenotazioni; in caso di eccezione, lo stato rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> per cui filtrare le prenotazioni (se null, non viene applicato alcun filtro sull'aula). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> per cui filtrare le prenotazioni (se null, non viene applicato alcun filtro sul docente). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> da prenotare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> richiedente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Tipologia di attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>Nome del corso o dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione (o data di inizio in caso di ricorrenza). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>true se la prenotazione si ripete settimanalmente, false se è singola. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataTermineRicorrenza</td><td>Data di fine della serie ricorrente (ignorata se ricorrente è false). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista delle prenotazioni filtrate (lista vuota se nessuna prenotazione soddisfa i criteri). </dd></dl>
-<dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="#a28d7514c7fbb12edbc46cf6e1880b941" title="Restituisce tutte le prenotazioni presenti nel meccanismo per la persistenza.">getTuttePrenotazioni()</a> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione controllata che viene lanciata se la prenotazione entra in conflitto (per aula o docente) c...">ConflittoPrenotazioneException</a></td><td>Se l'aula o il docente sono già occupati in una delle date richieste. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se i dati inseriti non sono validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a28d7514c7fbb12edbc46cf6e1880b941" name="a28d7514c7fbb12edbc46cf6e1880b941"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28d7514c7fbb12edbc46cf6e1880b941">&#9670;&#160;</a></span>getTuttePrenotazioni()</h2>
+<a id="a9e107e97ff8100713372a60d6e0cea67" name="a9e107e97ff8100713372a60d6e0cea67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e107e97ff8100713372a60d6e0cea67">&#9670;&#160;</a></span>cercaPrenotazioni()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.service.PrenotazioneService.getTuttePrenotazioni </td>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.service.PrenotazioneService.cercaPrenotazioni </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>filtroTesto</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce tutte le prenotazioni presenti nel meccanismo per la persistenza. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla contenente le prenotazioni gestite dal service.</dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>lista delle prenotazioni presenti nel meccanismo per la persistenza. </dd></dl>
+<p>Restituisce la lista delle prenotazioni ordinate per data e ora che contengono il testo cercato. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla contenente tutte e sole le prenotazioni in prenotazioni che soddisfano il filtro testuale, senza modificare lo stato interno.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filtroTesto</td><td>Stringa di testo da ricercare nei campi della prenotazione (se vuoto o null, non applica filtri testuali). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista delle prenotazioni filtrate. </dd></dl>
 
 </div>
 </div>
-<a id="a8893951e380e92f0aff73d091d8a9316" name="a8893951e380e92f0aff73d091d8a9316"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8893951e380e92f0aff73d091d8a9316">&#9670;&#160;</a></span>inserisciPrenotazione()</h2>
+<a id="ad2841c0f327e022b087b7e9c6b5e9588" name="ad2841c0f327e022b087b7e9c6b5e9588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2841c0f327e022b087b7e9c6b5e9588">&#9670;&#160;</a></span>controlloAttributi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.service.PrenotazioneService.controlloAttributi </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazioneCorso</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>ricorrente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>dataTermineRicorrenza</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica la validità formale degli attributi e dei vincoli temporali di una prenotazione. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> associata alla prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> responsabile dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Tipologia di attività prevista. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>Nome del corso o dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data in cui si svolge la prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine dell'attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>Flag che indica se la prenotazione è ricorrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataTermineRicorrenza</td><td>Data di fine della ricorrenza (obbligatoria se ricorrente è true). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se tutti i parametri rispettano i vincoli di validità, false altrimenti. </dd></dl>
+
+</div>
+</div>
+<a id="af6c741619118ec5755429f5698cd8f16" name="af6c741619118ec5755429f5698cd8f16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c741619118ec5755429f5698cd8f16">&#9670;&#160;</a></span>eliminaPrenotazioni()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.inserisciPrenotazione </td>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.eliminaPrenotazioni </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span></td><td>)</td>
-          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>prenotazioniDaEliminare</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserisce una prenotazione all'interno del suo attributo prenotazioni e al meccanismo per la persistenza solo se è verificata la validità dei dati. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>prenotazione != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se la prenotazione è valida e priva di conflitti (anche per eventuali occorrenze ricorrenti), viene aggiunta alla lista prenotazionie salvata tramite prenotazioneDAO; in caso di eccezione, lo stato rimane invariato.</dd></dl>
+<p>Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a> presenti nella lista passata come parametro. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>prenotazioniDaEliminare != null &amp;&amp; !prenotazioniDaEliminare.isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazione</td><td>Oggetto che verrà potenzialmente inserito nella lista. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazioniDaEliminare</td><td>Lista contenente le prenotazioni da eliminare. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione controllata che viene lanciata se la prenotazione entra in conflitto (per aula o docente) c...">ConflittoPrenotazioneException</a></td><td>Viene lanciata se la prenotazione entra in conflitto (per aula o docente) con una già esistente. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se la lista delle prenotazioni da eliminare è nulla, vuota o contiene elementi non validi. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a7a092f06ba141545ead565d74d723ef8" name="a7a092f06ba141545ead565d74d723ef8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a092f06ba141545ead565d74d723ef8">&#9670;&#160;</a></span>modificaPrenotazione()</h2>
+<a id="a124a898ddd908e0bcb6c6e1bd0038e24" name="a124a898ddd908e0bcb6c6e1bd0038e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a124a898ddd908e0bcb6c6e1bd0038e24">&#9670;&#160;</a></span>eliminaPrenotazioniPerAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.modificaPrenotazione </td>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.eliminaPrenotazioniPerAula </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span></td><td>)</td>
-          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idAula</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna i dati di una prenotazione già esistente nel meccanismo per la persistenza e nella lista, individuandola tramite il suo id e sovrascrivendo gli altri attributi. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>prenotazione != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi, l'id esiste e non sussistono conflitti,la prenotazione corrispondente viene aggiornata in memoria e salvata tramite prenotazioneDAO; in caso di eccezione, lo stato rimane invariato.</dd></dl>
+<p>Elimina tutte le prenotazioni associate a una specifica aula (usato alla rimozione dell'aula). </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>idAula != null &amp;&amp; !idAula.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Nessuna prenotazione riferita all'aula con idAula è più presente in prenotazioni né nel DAO.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazione</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a> contenente l'id della prenotazione da modificare e i nuovi valori degli attributi. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idAula</td><td>Identificativo univoco dell'aula. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Viene lanciata se i dati inseriti non sono corretti nella forma o nei valori. </td></tr>
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione controllata che viene lanciata se la prenotazione entra in conflitto (per aula o docente) c...">ConflittoPrenotazioneException</a></td><td>Viene lanciata se la prenotazione entra in conflitto (per aula o docente) con una già esistente. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se idAula è nullo o vuoto. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="ae3d1f7efad9b05e0cdaaa7efe983fdca" name="ae3d1f7efad9b05e0cdaaa7efe983fdca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae3d1f7efad9b05e0cdaaa7efe983fdca">&#9670;&#160;</a></span>verificaConflitto()</h2>
+<a id="ad8232c2d519d3ec3b7c5f67ee3587d56" name="ad8232c2d519d3ec3b7c5f67ee3587d56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8232c2d519d3ec3b7c5f67ee3587d56">&#9670;&#160;</a></span>eliminaPrenotazioniPerDocente()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.diem.softeng.service.PrenotazioneService.verificaConflitto </td>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.eliminaPrenotazioniPerDocente </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>emailDocente</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina tutte le prenotazioni associate a uno specifico docente (usato alla rimozione del docente). </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>emailDocente != null &amp;&amp; !emailDocente.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Nessuna prenotazione riferita al docente con emailDocente è più presente in prenotazioni né nel DAO.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">emailDocente</td><td>Indirizzo email istituzionale del docente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se emailDocente è nullo o vuoto. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abcf07d024dd540e0d9886881e013a4c9" name="abcf07d024dd540e0d9886881e013a4c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcf07d024dd540e0d9886881e013a4c9">&#9670;&#160;</a></span>eliminaPrenotazioniRicorrenti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.eliminaPrenotazioniRicorrenti </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idPrenotazioneRicorrente</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina tutte le occorrenze appartenenti a una stessa serie ricorrente. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>idPrenotazioneRicorrente != null &amp;&amp; !idPrenotazioneRicorrente.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Nessuna prenotazione associata a idPrenotazioneRicorrente è più presente in prenotazioni né nel DAO.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazioneRicorrente</td><td>Codice identificativo della serie ricorrente da eliminare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se l'identificativo è nullo, vuoto o non corrisponde ad alcuna serie esistente. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aedce5fdcd311d635660ff3d154c83ec0" name="aedce5fdcd311d635660ff3d154c83ec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedce5fdcd311d635660ff3d154c83ec0">&#9670;&#160;</a></span>esisteConflitto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.service.PrenotazioneService.esisteConflitto </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
         </tr>
@@ -444,26 +637,206 @@ La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo s
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idEscluso</em></span>&#160;)</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>idDaIgnorare</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica se esiste già una prenotazione in conflitto (stessa aula o stesso docente nella stessa data e fascia oraria). </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> da verificare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> da verificare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione da verificare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Orario di inizio della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Orario di fine della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idDaIgnorare</td><td>ID della prenotazione da escludere dal controllo (null in fase di aggiunta). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>true se esiste una prenotazione sovrapposta per aula o docente, false altrimenti. </dd></dl>
+
+</div>
+</div>
+<a id="a12a499ec28c40825e06bbc3d58087148" name="a12a499ec28c40825e06bbc3d58087148"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12a499ec28c40825e06bbc3d58087148">&#9670;&#160;</a></span>generaID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">String it.unisa.diem.softeng.service.PrenotazioneService.generaID </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Restituisce il primo codice identificativo sequenziale disponibile nel formato "PREN-XXXX". </p>
+<p>Cerca il numero intero positivo più piccolo non ancora presente come chiave nella mappa prenotazioni (es. se esistono PREN-0001, PREN-0002 e PREN-0004, restituisce PREN-0003).</p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una stringa non nulla nel formato "PREN-XXXX" non ancora utilizzata come chiave in prenotazioni.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Codice identificativo univoco più piccolo disponibile. </dd></dl>
+
+</div>
+</div>
+<a id="a370f7d485f442ccd914c44e690a9f0d9" name="a370f7d485f442ccd914c44e690a9f0d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a370f7d485f442ccd914c44e690a9f0d9">&#9670;&#160;</a></span>generaIdRicorrente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">String it.unisa.diem.softeng.service.PrenotazioneService.generaIdRicorrente </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Restituisce il primo codice identificativo sequenziale disponibile per una serie ricorrente nel formato "RIC-XXXX". </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una stringa non nulla nel formato "RIC-XXXX" non ancora associata ad alcuna prenotazione ricorrente.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Codice identificativo univoco per la serie ricorrente. </dd></dl>
+
+</div>
+</div>
+<a id="adb3f5244d326ac70a58c22901f2b9c60" name="adb3f5244d326ac70a58c22901f2b9c60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb3f5244d326ac70a58c22901f2b9c60">&#9670;&#160;</a></span>getPrenotazioniOrdinatePerDataEOra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.service.PrenotazioneService.getPrenotazioniOrdinatePerDataEOra </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se esiste una sovrapposizione temporale nella data e fascia oraria indicate per l'aula o per il docente specificati. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFine) </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce true se e solo se esiste almeno una prenotazione (con id diverso da idEscluso) nella stessa data e con fascia oraria sovrapposta sulla stessa aula o sullo stesso docente, senza modificare lo stato interno.</dd></dl>
+<p>Ritorna una lista di prenotazioni ordinata per data e poi ora. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una nuova lista non nulla contenente tutte le prenotazioni ordinate numericamente per data e ora, senza modificare l'ordine della mappa interna.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista ordinata per data e ora delle prenotazioni. </dd></dl>
+
+</div>
+</div>
+<a id="aa777cbc1d938f267b948b40948f71a43" name="aa777cbc1d938f267b948b40948f71a43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa777cbc1d938f267b948b40948f71a43">&#9670;&#160;</a></span>getTuttePrenotazioni()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.softeng.service.PrenotazioneService.getTuttePrenotazioni </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce tutte le prenotazioni presenti nel meccanismo per la persistenza. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una mappa non nulla contenente le prenotazioni gestite dal service.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Mappa delle prenotazioni presenti nel meccanismo per la persistenza. </dd></dl>
+
+</div>
+</div>
+<a id="aa120b9451506d5160f812a0a24af2746" name="aa120b9451506d5160f812a0a24af2746"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa120b9451506d5160f812a0a24af2746">&#9670;&#160;</a></span>modificaPrenotazione()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.service.PrenotazioneService.modificaPrenotazione </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="enumit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_tipo_attivita.html">TipoAttivita</a></td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazioneCorso</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalTime</td>          <td class="paramname"><span class="paramname"><em>oraFine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html">ConflittoPrenotazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html">ValidazioneException</a>, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna i dati di una prenotazione singola già esistente mantenendo invariato il suo ID. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>prenotazione != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se i dati sono validi e non creano conflitti con altre prenotazioni, la prenotazione viene aggiornata in memoria e persistita tramite prenotazioneDAO; in caso di eccezione, lo stato rimane invariato.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> per cui verificare eventuali prenotazioni sovrapposte. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> per cui verificare eventuali impegni contemporanei. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione da controllare. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Ora di inizio della fascia oraria. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Ora di fine della fascia oraria. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">idEscluso</td><td>Identificativo di una prenotazione da ignorare durante il controllo (utile in fase di modifica; può essere null per nuove prenotazioni). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Nuova aula assegnata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td>Nuovo docente assegnato. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Nuova tipologia di attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>Nuova denominazione del corso. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Nuova data della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Nuovo orario di inizio. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Nuovo orario di fine. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">prenotazione</td><td>Oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a> selezionato da modificare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>true se viene rilevato almeno un conflitto (sull'aula o sul docente), false altrimenti. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html" title="Eccezione controllata che viene lanciata se la prenotazione entra in conflitto (per aula o docente) c...">ConflittoPrenotazioneException</a></td><td>Se i nuovi dati generano una sovrapposizione per aula o docente. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html" title="Eccezione controllata che viene lanciata se i dati inseriti non sono corretti nella forma o nei valor...">ValidazioneException</a></td><td>Se i dati inseriti non sono validi o la prenotazione non esiste. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -491,8 +864,8 @@ La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo s
 
 </div>
 </div>
-<a id="ad7ec4619316eca6899be4c32f3f9b00d" name="ad7ec4619316eca6899be4c32f3f9b00d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad7ec4619316eca6899be4c32f3f9b00d">&#9670;&#160;</a></span>prenotazioni</h2>
+<a id="a32f7a49257724dad901c9977171743c5" name="a32f7a49257724dad901c9977171743c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f7a49257724dad901c9977171743c5">&#9670;&#160;</a></span>prenotazioni</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -501,7 +874,7 @@ La lista prenotazioni non contiene elementi nulli, né due prenotazioni con lo s
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">final List&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a>&gt; it.unisa.diem.softeng.service.PrenotazioneService.prenotazioni</td>
+          <td class="memname">final Map&lt;String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html">Prenotazione</a>&gt; it.unisa.diem.softeng.service.PrenotazioneService.prenotazioni</td>
         </tr>
       </table>
   </td>

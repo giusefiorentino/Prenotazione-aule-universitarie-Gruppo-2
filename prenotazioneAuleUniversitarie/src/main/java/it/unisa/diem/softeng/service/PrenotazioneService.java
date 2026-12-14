@@ -5,8 +5,6 @@
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
  *
  * @author Gruppo2
- * 
- * 
  */
 package it.unisa.diem.softeng.service;
 
@@ -50,8 +48,9 @@ public class PrenotazioneService {
      *       contiene i dati caricati dalla persistenza.
      *
      * @param[in] prenotazioneDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto durante il caricamento iniziale.
      */
-    public PrenotazioneService(PrenotazioneDAOInterface prenotazioneDAO)  throws DatabaseNonTrovatoException{
+    public PrenotazioneService(PrenotazioneDAOInterface prenotazioneDAO) throws DatabaseNonTrovatoException {
         this.prenotazioneDAO = prenotazioneDAO;
         this.prenotazioni = prenotazioneDAO.caricaTutti();
     }
@@ -127,8 +126,8 @@ public class PrenotazioneService {
                 || data == null || oraInizio == null || oraFine == null) {
             return false;
         }
-        
-        if(data.isBefore(LocalDate.now()) || oraInizio.isBefore(LocalTime.now()) && LocalDate.now().equals(data)){
+
+        if (data.isBefore(LocalDate.now()) || oraInizio.isBefore(LocalTime.now()) && LocalDate.now().equals(data)) {
             return false;
         }
 
@@ -193,6 +192,7 @@ public class PrenotazioneService {
      * @param[in] dataTermineRicorrenza Data di fine della serie ricorrente (ignorata se ricorrente è false).
      * @throws ConflittoPrenotazioneException Se l'aula o il docente sono già occupati in una delle date richieste.
      * @throws ValidazioneException Se i dati inseriti non sono validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void aggiungiPrenotazione(Aula aula, Docente docente, TipoAttivita tipo,
             String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
@@ -217,7 +217,6 @@ public class PrenotazioneService {
             return;
         }
 
-        // Verifica preventiva dei conflitti su tutte le occorrenze settimanali prima di salvare
         LocalDate dataCorrente = data;
         while (!dataCorrente.isAfter(dataTermineRicorrenza)) {
             if (esisteConflitto(aula, docente, dataCorrente, oraInizio, oraFine, null)) {
@@ -257,6 +256,7 @@ public class PrenotazioneService {
      * @param[in] prenotazione Oggetto Prenotazione selezionato da modificare.
      * @throws ConflittoPrenotazioneException Se i nuovi dati generano una sovrapposizione per aula o docente.
      * @throws ValidazioneException Se i dati inseriti non sono validi o la prenotazione non esiste.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void modificaPrenotazione(Aula aula, Docente docente, TipoAttivita tipo,
             String denominazioneCorso, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
@@ -284,7 +284,7 @@ public class PrenotazioneService {
         prenotazioneDAO.aggiorna(prenotazioneAggiornata);
         prenotazioni.put(prenotazione.getId(), prenotazioneAggiornata);
     }
-    
+
     /**
      * @brief Aggiorna il riferimento all'aula in tutte le prenotazioni a essa associate.
      *
@@ -305,7 +305,7 @@ public class PrenotazioneService {
             }
         }
     }
-    
+
     /**
      * @brief Aggiorna il riferimento al docente (e la relativa email) in tutte le prenotazioni a lui associate.
      *
@@ -316,6 +316,7 @@ public class PrenotazioneService {
      * @param[in] vecchiaEmail Precedente indirizzo email istituzionale del docente.
      * @param[in] nuovoDocente Nuovo oggetto Docente aggiornato.
      * @throws ValidazioneException Se i parametri passati non sono validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void aggiornaDocenteNellePrenotazioni(String vecchiaEmail, Docente nuovoDocente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (vecchiaEmail == null || vecchiaEmail.trim().isEmpty() || nuovoDocente == null) {
@@ -337,8 +338,10 @@ public class PrenotazioneService {
      *
      * @pre prenotazioniDaEliminare != null && !prenotazioniDaEliminare.isEmpty()
      * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
-     * 
-     * @param[in] prenotazioniDaEliminare Lista contentente le prenotazioni da eliminare.
+     *
+     * @param[in] prenotazioniDaEliminare Lista contenente le prenotazioni da eliminare.
+     * @throws ValidazioneException Se la lista delle prenotazioni da eliminare è nulla, vuota o contiene elementi non validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void eliminaPrenotazioni(List<Prenotazione> prenotazioniDaEliminare) throws ValidazioneException, DatabaseNonTrovatoException {
         if (prenotazioniDaEliminare == null || prenotazioniDaEliminare.isEmpty()) {
@@ -365,6 +368,7 @@ public class PrenotazioneService {
      *
      * @param[in] idPrenotazioneRicorrente Codice identificativo della serie ricorrente da eliminare.
      * @throws ValidazioneException Se l'identificativo è nullo, vuoto o non corrisponde ad alcuna serie esistente.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void eliminaPrenotazioniRicorrenti(String idPrenotazioneRicorrente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (idPrenotazioneRicorrente == null || idPrenotazioneRicorrente.trim().isEmpty()) {
@@ -398,6 +402,7 @@ public class PrenotazioneService {
      *
      * @param[in] idAula Identificativo univoco dell'aula.
      * @throws ValidazioneException Se idAula è nullo o vuoto.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void eliminaPrenotazioniPerAula(String idAula) throws ValidazioneException, DatabaseNonTrovatoException {
         if (idAula == null || idAula.trim().isEmpty()) {
@@ -429,6 +434,7 @@ public class PrenotazioneService {
      *
      * @param[in] emailDocente Indirizzo email istituzionale del docente.
      * @throws ValidazioneException Se emailDocente è nullo o vuoto.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void eliminaPrenotazioniPerDocente(String emailDocente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (emailDocente == null || emailDocente.trim().isEmpty()) {
@@ -453,26 +459,24 @@ public class PrenotazioneService {
     }
 
     /**
-     * @brief Restituisce la lista delle prenotazioni che soddisfano i filtri opzionali su aula, docente, data o testo.
+     * @brief Restituisce la lista delle prenotazioni ordinate per data e ora che contengono il testo cercato.
      *
      * @post Restituisce una lista non nulla contenente tutte e sole le prenotazioni in prenotazioni
-     *       che soddisfano i criteri specificati, senza modificare lo stato interno.
+     *       che soddisfano il filtro testuale, senza modificare lo stato interno.
      *
-     * @param[in] aula Aula per cui filtrare (se null, non filtra per aula).
-     * @param[in] docente Docente per cui filtrare (se null, non filtra per docente).
+     * @param[in] filtroTesto Stringa di testo da ricercare nei campi della prenotazione (se vuoto o null, non applica filtri testuali).
      * @return Lista delle prenotazioni filtrate.
      */
     public List<Prenotazione> cercaPrenotazioni(String filtroTesto) {
-        
         List<Prenotazione> tuttiOrdinati = getPrenotazioniOrdinatePerDataEOra();
-        if (filtroTesto == null ||  filtroTesto.trim().isEmpty()) {
+        if (filtroTesto == null || filtroTesto.trim().isEmpty()) {
             return tuttiOrdinati;
         }
-        String filtro = (filtroTesto == null) ? "" : filtroTesto.trim().toLowerCase();
+        String filtro = filtroTesto.trim().toLowerCase();
 
         List<Prenotazione> risultati = new ArrayList<>();
         for (Prenotazione p : tuttiOrdinati) {
-            if(p.getAula() != null && p.getDocente() != null && p.getDenominazioneCorso() != null){
+            if (p.getAula() != null && p.getDocente() != null && p.getDenominazioneCorso() != null) {
                 if (p.getId().toLowerCase().contains(filtro)
                         || p.getAula().toString().toLowerCase().contains(filtro)
                         || p.getDocente().toString().toLowerCase().contains(filtro)
@@ -484,24 +488,8 @@ public class PrenotazioneService {
             }
         }
         return risultati;
-        
-        /*if (aula == null && docente == null) {
-            return new ArrayList<>(prenotazioni.values());
-        }
-
-        List<Prenotazione> risultato = new ArrayList<>();
-
-        for (Prenotazione p : prenotazioni.values()) {
-            boolean matchAula = (aula == null) || (p.getAula() != null && p.getAula().equals(aula));
-            boolean matchDocente = (docente == null) || (p.getDocente() != null && p.getDocente().equals(docente));
-
-            if (matchAula && matchDocente) {
-                risultato.add(p);
-            }
-        }
-        return risultato;*/
     }
-    
+
     /**
      * @brief Ritorna una lista di prenotazioni ordinata per data e poi ora.
      *
@@ -514,7 +502,7 @@ public class PrenotazioneService {
         List<Prenotazione> prenotazioniOrdinate = new ArrayList<>(prenotazioni.values());
 
         prenotazioniOrdinate.sort(Comparator.comparing(Prenotazione::getData).thenComparing(Prenotazione::getOraInizio));
-        
+
         return prenotazioniOrdinate;
     }
 

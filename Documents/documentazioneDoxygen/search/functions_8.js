@@ -1,8 +1,10 @@
 var searchData=
 [
-  ['main_0',['main',['../classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_main_app.html#a7583903e948dbcec03af43ad8ea79691',1,'it::unisa::diem::softeng::main::MainApp']]],
-  ['modificaaula_1',['modificaAula',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html#a808731805b52a9163c1b57b21ffbc665',1,'it::unisa::diem::softeng::service::AulaService']]],
-  ['modificadocente_2',['modificaDocente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html#a10f3ce658781454d98a4d137b4ca395a',1,'it::unisa::diem::softeng::service::DocenteService']]],
-  ['modificaprenotazione_3',['modificaPrenotazione',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html#a7a092f06ba141545ead565d74d723ef8',1,'it::unisa::diem::softeng::service::PrenotazioneService']]],
-  ['mostraalerterrore_4',['mostraAlertErrore',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a089ffc325fd8e7c1f2e5fb78d8bfccb8',1,'it::unisa::diem::softeng::controller::MainController']]]
+  ['main_0',['main',['../classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_launcher.html#a6cf6e7134002057520827a89022220aa',1,'it.unisa.diem.softeng.main.Launcher.main()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_main_app.html#a7583903e948dbcec03af43ad8ea79691',1,'it.unisa.diem.softeng.main.MainApp.main()']]],
+  ['modificaaula_1',['modificaAula',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_aula_service.html#a905d413aff554735fee2839e66b48f6a',1,'it::unisa::diem::softeng::service::AulaService']]],
+  ['modificadocente_2',['modificaDocente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html#a8da6218324313835396891950564662b',1,'it::unisa::diem::softeng::service::DocenteService']]],
+  ['modificaprenotazione_3',['modificaPrenotazione',['../classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html#aa120b9451506d5160f812a0a24af2746',1,'it::unisa::diem::softeng::service::PrenotazioneService']]],
+  ['mostraerrore_4',['mostraErrore',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_aula_controller.html#a95753148acb3b85424f2aeeb1813be49',1,'it.unisa.diem.softeng.controller.AulaController.mostraErrore()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_docente_controller.html#a1ad75b42986580987b90326aa4cbda6e',1,'it.unisa.diem.softeng.controller.DocenteController.mostraErrore()'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#a42949b271a32c44f4ce81786d81fb6e8',1,'it.unisa.diem.softeng.controller.PrenotazioneController.mostraErrore()']]],
+  ['mostrahome_5',['mostraHome',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a09d63794302b27b4681d158f98040681',1,'it::unisa::diem::softeng::controller::MainController']]],
+  ['mostravista_6',['mostraVista',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#ac8af2d0caf25b04716354dbaf18c162b',1,'it::unisa::diem::softeng::controller::MainController']]]
 ];

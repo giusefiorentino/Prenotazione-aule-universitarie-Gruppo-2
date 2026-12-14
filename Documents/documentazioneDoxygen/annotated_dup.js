@@ -23,10 +23,12 @@ var annotated_dup =
             ] ],
             [ "exception", "namespaceit_1_1unisa_1_1diem_1_1softeng_1_1exception.html", [
               [ "ConflittoPrenotazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception" ],
+              [ "DatabaseNonTrovatoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception" ],
               [ "DatoDuplicatoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception" ],
               [ "ValidazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception" ]
             ] ],
             [ "main", "namespaceit_1_1unisa_1_1diem_1_1softeng_1_1main.html", [
+              [ "Launcher", "classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_launcher.html", null ],
               [ "MainApp", "classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_main_app.html", "classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_main_app" ]
             ] ],
             [ "model", "namespaceit_1_1unisa_1_1diem_1_1softeng_1_1model.html", [

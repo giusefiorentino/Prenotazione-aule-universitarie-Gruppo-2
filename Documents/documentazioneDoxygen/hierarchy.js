@@ -18,9 +18,11 @@ var hierarchy =
     [ "it.unisa.diem.softeng.service.DocenteService", "classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html", null ],
     [ "Exception", null, [
       [ "it.unisa.diem.softeng.exception.ConflittoPrenotazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_conflitto_prenotazione_exception.html", null ],
+      [ "it.unisa.diem.softeng.exception.DatabaseNonTrovatoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html", null ],
       [ "it.unisa.diem.softeng.exception.DatoDuplicatoException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_dato_duplicato_exception.html", null ],
       [ "it.unisa.diem.softeng.exception.ValidazioneException", "classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_validazione_exception.html", null ]
     ] ],
+    [ "it.unisa.diem.softeng.main.Launcher", "classit_1_1unisa_1_1diem_1_1softeng_1_1main_1_1_launcher.html", null ],
     [ "it.unisa.diem.softeng.controller.MainController", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html", null ],
     [ "it.unisa.diem.softeng.model.Prenotazione", "classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html", null ],
     [ "it.unisa.diem.softeng.controller.PrenotazioneController", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html", null ],

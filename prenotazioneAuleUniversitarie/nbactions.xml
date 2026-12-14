@@ -37,20 +37,6 @@
                 <Env.GDK_BACKEND>x11</Env.GDK_BACKEND>
             </properties>
         </action>
-        <action>
-            <actionName>rebuild</actionName>
-            <packagings>
-                <packaging>*</packaging>
-            </packagings>
-            <goals>
-                <goal>clean</goal>
-                <goal>install</goal>
-            </goals>
-            <properties>
-                <maven.test.skip>true</maven.test.skip>
-                
-                
-            </properties>
-        </action>
+        
         
     </actions>

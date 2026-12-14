@@ -114,15 +114,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_docente_contr
 
 <p>Definizione della classe DocenteController.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unisa.diem.softeng.model.Docente;</code><br />
+<div class="textblock"><code>import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;</code><br />
+<code>import it.unisa.diem.softeng.exception.ValidazioneException;</code><br />
+<code>import it.unisa.diem.softeng.model.Docente;</code><br />
 <code>import it.unisa.diem.softeng.service.DocenteService;</code><br />
 <code>import it.unisa.diem.softeng.service.PrenotazioneService;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Optional;</code><br />
+<code>import javafx.application.Platform;</code><br />
+<code>import javafx.beans.binding.BooleanBinding;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ListChangeListener;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
 <code>import javafx.event.ActionEvent;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
 <code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.SelectionMode;</code><br />
 <code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableRow;</code><br />
 <code>import javafx.scene.control.TableView;</code><br />
 <code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.control.TextFormatter;</code><br />
+<code>import javafx.scene.control.cell.PropertyValueFactory;</code><br />
+<code>import javafx.scene.input.KeyCode;</code><br />
+<code>import javafx.scene.input.KeyEvent;</code><br />
+<code>import javafx.scene.input.MouseEvent;</code><br />
+<code>import javafx.scene.layout.StackPane;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

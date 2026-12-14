@@ -1,13 +1,28 @@
 var classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller =
 [
+    [ "gestisciDatabaseMancante", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a71c43e266de7aefba4e33a53f63c9078", null ],
     [ "handleMostraAule", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a6ec64902a3c12f1412f57302a9be0bb6", null ],
     [ "handleMostraDocenti", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a58c0135ed53486dce3c6322935d0df95", null ],
     [ "handleMostraPrenotazioni", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a87a1092c6e95d0428b119690df39ef38", null ],
+    [ "handleScegliPercorsoDatabase", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#af75c8240bd2b00e934c2961c8323cf28", null ],
     [ "initialize", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a6b4a754faf1cc28efea22eb8538a3598", null ],
-    [ "mostraAlertErrore", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a089ffc325fd8e7c1f2e5fb78d8bfccb8", null ],
+    [ "inizializzaDatabase", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a761b044d13224a8d0672ed6deb12de9e", null ],
+    [ "mostraHome", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a09d63794302b27b4681d158f98040681", null ],
+    [ "mostraVista", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#ac8af2d0caf25b04716354dbaf18c162b", null ],
+    [ "resettaStatoDatabase", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#ab63e73141d039b7d6d0d52df2091661a", null ],
+    [ "setHomeVisible", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a1b0dee7654d3829884c16abf778e42fe", null ],
+    [ "setPrimaryStage", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a1ee4632634990d75cc65ef6744514b05", null ],
     [ "setServices", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#aeb3cff6c07847e0fe2071175e8852593", null ],
+    [ "verificaDatabaseEsistente", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a8a1a86dc65bc55e66021a868fdaf9bfb", null ],
     [ "aulaService", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a7f493e68ac03c5bebdf74fd57bc050ae", null ],
+    [ "auleBtn", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#af4a752695f9d13de127138ebd34a1e12", null ],
     [ "contenitoreCentrale", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a82d8087fe842371b2366b77ab8a227ca", null ],
     [ "docenteService", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#acf76a74d1e78c1ebba94af8385710cc2", null ],
-    [ "prenotazioneService", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a1c8b7b83b2a6db1d9c3025122d42d144", null ]
+    [ "docentiBtn", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#ab9308cb717dc388217eb681e06a4ac6a", null ],
+    [ "homeBox", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#abea44e657727364df13374bd6066ee61", null ],
+    [ "percorsoDbCorrente", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a109a75f786f70592967f25518869ce98", null ],
+    [ "prenotazioneService", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a1c8b7b83b2a6db1d9c3025122d42d144", null ],
+    [ "prenotazioniBtn", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#ab94b1633d5ddb2c9b1472846aba41b10", null ],
+    [ "primaryStage", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#a82b76cc85db02e1e2a260528f796c937", null ],
+    [ "scegliPercorsoBtn", "classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html#ae49bbb6a6f0ed209a89af4fb5a2c2540", null ]
 ];

@@ -1,6 +1,9 @@
 var searchData=
 [
-  ['ricorrente_0',['ricorrente',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a86f7154878db72c9dfcc4c242ae9ccfd',1,'it::unisa::diem::softeng::model::Prenotazione']]],
-  ['ricorrentecheckbox_1',['ricorrenteCheckBox',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#abb0f603f0490f62197015d30cfbbe34b',1,'it::unisa::diem::softeng::controller::PrenotazioneController']]],
-  ['rimuovibutton_2',['rimuoviButton',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_aula_controller.html#ae672bf39f66df987a0a18e6e0e3f914d',1,'it.unisa.diem.softeng.controller.AulaController.rimuoviButton'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_docente_controller.html#ac937b9e79b4afd49e0347fb624a73fbb',1,'it.unisa.diem.softeng.controller.DocenteController.rimuoviButton'],['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#ab76b0e499830ef48934820d94baa8e20',1,'it.unisa.diem.softeng.controller.PrenotazioneController.rimuoviButton']]]
+  ['orafine_0',['oraFine',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a76ce2ff1867283a78e84c164586bcbf4',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['orafinecln_1',['oraFineCln',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#a5607cbc768ea19407f47df2775baa020',1,'it::unisa::diem::softeng::controller::PrenotazioneController']]],
+  ['orafinefield_2',['oraFineField',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#a27c1ffc37cb60b3c17c3fa6e9510f59b',1,'it::unisa::diem::softeng::controller::PrenotazioneController']]],
+  ['orainizio_3',['oraInizio',['../classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html#a1df869b88e6cc94bdf464efffdf97d8b',1,'it::unisa::diem::softeng::model::Prenotazione']]],
+  ['orainiziocln_4',['oraInizioCln',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#a67c28403b663f2dbb51818629bd36c9c',1,'it::unisa::diem::softeng::controller::PrenotazioneController']]],
+  ['orainiziofield_5',['oraInizioField',['../classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#a7fce4ba796febff77eef710c2b5fae0e',1,'it::unisa::diem::softeng::controller::PrenotazioneController']]]
 ];

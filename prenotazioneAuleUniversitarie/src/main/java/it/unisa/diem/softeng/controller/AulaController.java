@@ -65,7 +65,7 @@ public class AulaController {
     @FXML private TextField pianoField; /**< Campo di testo per l'inserimento del piano. */
     @FXML private TextField capienzaField; /**< Campo di testo per l'inserimento della capienza. */
     @FXML private TextField cercaField; /**< Campo di testo per la ricerca e il filtraggio delle aule. */
-    @FXML private Button clearCercaButton;
+    @FXML private Button clearCercaButton; /**< Pulsante per svuotare rapidamente il campo di ricerca testuale. */
     @FXML private Button filtriButton; /**< Pulsante per aprire il pannello dei filtri delle aule. */
     @FXML private Button resetFiltriButton; /**< Pulsante per rimuovere i filtri attivi. */
     @FXML private Label statoFiltroLabel; /**< Etichetta informativa sopra la tabella. */
@@ -99,8 +99,8 @@ public class AulaController {
     private LocalTime filtroOraFineAttiva; /**< Ora fine impostata nel filtro disponibilità. */
     private int filtroCapienzaMinimaAttiva; /**< Capienza minima attualmente impostata nel filtro (0 se inattiva). */
 
-    private static final DateTimeFormatter FORMATO_DATA_IT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter FORMATO_DATA_IT = DateTimeFormatter.ofPattern("dd/MM/yyyy"); /**< Formattatore per le date nel formato italiano dd/MM/yyyy. */
+    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("HH:mm"); /**< Formattatore per gli orari nel formato HH:mm. */
 
     /**
      * @brief Imposta il controller principale per la gestione della navigazione.
@@ -269,7 +269,12 @@ public class AulaController {
                 .and(capienzaMinimaField.textProperty().isEmpty());
         confermaFiltriButton.disableProperty().bind(nessunFiltroInserito);
     }
-    
+
+    /**
+     * @brief Svuota rapidamente il campo di ricerca testuale.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di pulizia ricerca.
+     */
     @FXML
     private void handleClearCerca(ActionEvent event) {
         cercaField.clear();
@@ -408,8 +413,6 @@ public class AulaController {
         resetFiltriButton.setVisible(true);
         resetFiltriButton.setManaged(true);
 
-        
-
         filtriOverlay.setVisible(false);
         filtriOverlay.setManaged(false);
         aggiornaTabella();
@@ -436,7 +439,6 @@ public class AulaController {
         filtriButton.getStyleClass().remove("btn-filtro-pillola-attivo");
         resetFiltriButton.setVisible(false);
         resetFiltriButton.setManaged(false);
-
 
         aggiornaTabella();
     }

@@ -162,7 +162,7 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a7b09492cd5a17dc1dd5be8ec1f119055" id="r_a7b09492cd5a17dc1dd5be8ec1f119055"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7b09492cd5a17dc1dd5be8ec1f119055">setDataTerminePrenotazioneRicorrente</a> (LocalDate dataTerminePrenotazioneRicorrente)</td></tr>
 <tr class="memdesc:a7b09492cd5a17dc1dd5be8ec1f119055"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta la data di termine della prenotazione ricorrente della prenotazione.  <br /></td></tr>
 <tr class="memitem:af18e9722346ee3a67ddc4e23d8bf954c" id="r_af18e9722346ee3a67ddc4e23d8bf954c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af18e9722346ee3a67ddc4e23d8bf954c">hashCode</a> ()</td></tr>
-<tr class="memdesc:af18e9722346ee3a67ddc4e23d8bf954c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Realizza il codice hash della prenotazione.  <br /></td></tr>
+<tr class="memdesc:af18e9722346ee3a67ddc4e23d8bf954c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Realizza il codice hash della prenotazione a partire dal suo id univoco.  <br /></td></tr>
 <tr class="memitem:a332d6bd7eda7cdf8bd46c897a5d8e52d" id="r_a332d6bd7eda7cdf8bd46c897a5d8e52d"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a332d6bd7eda7cdf8bd46c897a5d8e52d">equals</a> (Object obj)</td></tr>
 <tr class="memdesc:a332d6bd7eda7cdf8bd46c897a5d8e52d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta l'oggetto passato come parametro con l'oggetto prenotazione che l'ha chiamato e verifica se sono uguali.  <br /></td></tr>
 <tr class="memitem:a167584948a3fd5ec41471f116456054d" id="r_a167584948a3fd5ec41471f116456054d"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a167584948a3fd5ec41471f116456054d">toString</a> ()</td></tr>
@@ -277,17 +277,17 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>Viene creata una nuova istanza valida di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a> con gli attributi inizializzati ai valori passati come parametri.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>Codice identificativo univoco </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> prenotata </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> responsabile della prenotazione </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Tipo di attività da svolgere nell'aula prenotata </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>Nome attività </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Ora inizio prenotazione </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Ora fine prenotazione </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>Specifica se fa parte di una prenotazione ricorrente </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazioneRicorrente</td><td>Codice identificativo condiviso da tutte le prenotazioni della stessa prenotazione ricorrente </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dataTerminePrenotazioneRicorrente</td><td>Data limite della prenotazione ricorrente (valida se ricorrente == true) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>Codice identificativo univoco. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> prenotata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html" title="Rappresenta un docente di un dipartimento universitario.">Docente</a> responsabile della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Tipo di attività da svolgere nell'aula prenotata. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>Nome attività. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Data della prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>Ora inizio prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>Ora fine prenotazione. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>Specifica se fa parte di una prenotazione ricorrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazioneRicorrente</td><td>Codice identificativo condiviso da tutte le prenotazioni della stessa prenotazione ricorrente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataTerminePrenotazioneRicorrente</td><td>Data limite della prenotazione ricorrente (valida se ricorrente == true). </td></tr>
   </table>
   </dd>
 </dl>
@@ -311,13 +311,14 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Confronta l'oggetto passato come parametro con l'oggetto prenotazione che l'ha chiamato e verifica se sono uguali. </p>
+<p>Viene utilizzato l'id (codice identificativo univoco) per stabilire se due oggetti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a> sono uguali.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto da confrontare con la prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">obj</td><td>Oggetto da confrontare con la prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Vero (true) se sono uguali, falso (false) se sono diversi </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Vero (true) se sono uguali, falso (false) se sono diversi. </dd></dl>
 
 </div>
 </div>
@@ -337,7 +338,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce l'aula della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>aula Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>aula Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -357,7 +358,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce la data della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>data Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>data Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -377,7 +378,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce la data di termine della prenotazione ricorrente. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>dataTerminePrenotazioneRicorrente Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>dataTerminePrenotazioneRicorrente Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -397,7 +398,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce la denominazione del corso della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>denominazioneCorso Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>denominazioneCorso Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -417,7 +418,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce il docente della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>docente Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>docente Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -437,7 +438,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce l'id della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Id Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>id Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -457,7 +458,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce null se la prenotazione non è ricorrente, altrimenti restituisce l'id della prenotazione ricorrente di cui fa parte. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>idPrenotazioneRicorrente Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>idPrenotazioneRicorrente Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -477,7 +478,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce l'ora di fine della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>oraFine Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>oraFine Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -497,7 +498,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce l'ora d'inizio della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>oraInizio Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>oraInizio Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -517,7 +518,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce il tipo di attività della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>tipo Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>tipo Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -536,8 +537,8 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
       </table>
 </div><div class="memdoc">
 
-<p>Realizza il codice hash della prenotazione. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>Codice hash </dd></dl>
+<p>Realizza il codice hash della prenotazione a partire dal suo id univoco. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>Intero che rappresenta il codice hash dell'oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_prenotazione.html" title="Rappresenta una prenotazione da parte di un docente di un&#39;aula di un dipartimento universitario.">Prenotazione</a>. </dd></dl>
 
 </div>
 </div>
@@ -557,7 +558,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 </div><div class="memdoc">
 
 <p>Restituisce vero (true) se fa parte di una prenotazione ricorrente, falso (false) se non ne fa parte. </p>
-<dl class="section return"><dt>Restituisce</dt><dd>ricorrente Attributo del chiamante </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>ricorrente Attributo del chiamante. </dd></dl>
 
 </div>
 </div>
@@ -581,7 +582,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo aula è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>La nuova aula da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>La nuova aula da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -608,7 +609,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo data è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>La nuova data da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>La nuova data da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -633,7 +634,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <p>Imposta la data di termine della prenotazione ricorrente della prenotazione. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">dataTerminePrenotazioneRicorrente</td><td>La nuova data di termine della prenotazione ricorrente da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataTerminePrenotazioneRicorrente</td><td>La nuova data di termine della prenotazione ricorrente da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -660,7 +661,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo denominazioneCorso è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>La nuova denominazione del corso da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">denominazioneCorso</td><td>La nuova denominazione del corso da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -687,7 +688,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo docente è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td>Il nuovo docente da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td>Il nuovo docente da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -712,7 +713,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <p>Imposta l'id della prenotazione ricorrente della prenotazione. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazioneRicorrente</td><td>Il nuovo id della prenotazione ricorrete da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">idPrenotazioneRicorrente</td><td>Il nuovo id della prenotazione ricorrete da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -739,7 +740,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo oraFine è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>La nuova ora di fine da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraFine</td><td>La nuova ora di fine da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -766,7 +767,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo oraInizio è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>La nuova ora d'inizio da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraInizio</td><td>La nuova ora d'inizio da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -791,7 +792,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <p>Imposta la ricorrenza della prenotazione. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>La nuova ricorrenza da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ricorrente</td><td>La nuova ricorrenza da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>
@@ -818,7 +819,7 @@ data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; 
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo tipo è aggiornato al nuovo valore fornito.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Il nuovo tipo da assegnare alla prenotazione </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>Il nuovo tipo da assegnare alla prenotazione. </td></tr>
   </table>
   </dd>
 </dl>

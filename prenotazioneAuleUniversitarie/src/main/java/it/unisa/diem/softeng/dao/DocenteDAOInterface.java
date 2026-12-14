@@ -25,6 +25,7 @@ public interface DocenteDAOInterface {
      * @post L'istanza di Docente passata come parametro è salvata in maniera persistente.
      *
      * @param[in] docente Oggetto della classe Docente da salvare.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void salva(Docente docente) throws DatabaseNonTrovatoException;
 
@@ -35,6 +36,7 @@ public interface DocenteDAOInterface {
      * @post I dati del docente corrispondente all'email di docente sono stati aggiornati nel sistema di persistenza.
      *
      * @param[in] docente Oggetto della classe Docente contenente l'email del docente da aggiornare e i nuovi valori.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void aggiorna(Docente docente) throws DatabaseNonTrovatoException;
 
@@ -47,25 +49,17 @@ public interface DocenteDAOInterface {
      *
      * @param[in] vecchiaEmail Email precedente del docente da aggiornare.
      * @param[in] docenteAggiornato Oggetto Docente contenente la nuova email e i nuovi dati anagrafici.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void aggiornaConEmail(String vecchiaEmail, Docente docenteAggiornato) throws DatabaseNonTrovatoException;
-    
-    /**
-     * @brief Elimina un'istanza di Docente dal sistema di persistenza individuandola tramite la sua email.
-     *
-     * @pre email != null && !email.trim().isEmpty()
-     * @post Il docente con email pari al parametro passato non è più presente nel sistema di persistenza.
-     *
-     * @param[in] email Indirizzo email istituzionale univoco del docente da eliminare.
-     */
-    //void elimina(String email);
 
     /**
      * @brief Elimina tutte le istanze di Docente presenti nella lista passata come parametro.
      *
      * @post Il sistema di persistenza non contiene alcun docente presente nella lista passata come parametro.
-     * 
-     * @param[in] prenotazioni Lista contentente i docenti da eliminare.
+     *
+     * @param[in] docenti Lista contenente i docenti da eliminare.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     void elimina(List<Docente> docenti) throws DatabaseNonTrovatoException;
 
@@ -76,6 +70,7 @@ public interface DocenteDAOInterface {
      *       contenente tutte le istanze di Docente recuperate dal sistema di persistenza, indicizzate per email.
      *
      * @return Mappa contenente oggetti di tipo Docente associati alla propria email istituzionale.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     Map<String, Docente> caricaTutti() throws DatabaseNonTrovatoException;
 }

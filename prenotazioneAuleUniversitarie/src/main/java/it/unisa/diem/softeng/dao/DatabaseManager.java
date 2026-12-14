@@ -68,6 +68,8 @@ public class DatabaseManager {
      *
      * @post Il database al percorso storagePath è stato creato (se non esistente) e contiene
      *       le tabelle necessarie alle operazioni di lettura e scrittura.
+     *
+     * @throws RuntimeException Se si verifica un errore SQL durante la creazione delle tabelle.
      */
     public void inizializzaArchiviazione() {
         String sqlAule = "CREATE TABLE IF NOT EXISTS aule ("
@@ -100,8 +102,7 @@ public class DatabaseManager {
                                 + "FOREIGN KEY (email_docente) REFERENCES docenti(email)"
                                 + ");";
 
-        try (Connection conn = DriverManager.getConnection(storagePath);Statement stmt = conn.createStatement()) 
-        {
+        try (Connection conn = DriverManager.getConnection(storagePath); Statement stmt = conn.createStatement()) {
             stmt.execute(sqlAule);
             stmt.execute(sqlDocenti);
             stmt.execute(sqlPrenotazioni);

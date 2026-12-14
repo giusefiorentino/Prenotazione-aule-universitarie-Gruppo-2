@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfaceit_1_
 </div><!--header-->
 <div class="contents">
 
-<p>Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> su sistema di persistenza.  
+<p>Interfaccia che dichiara le operazioni CRUD (Create, Read, Update, Delete) di persistenza per gli oggetti di classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a>.  
  <a href="#details">Continua...</a></p>
 <div class="dynheader">
 Diagramma delle classi per it.unisa.diem.softeng.dao.AulaDAOInterface</div>
@@ -120,69 +120,154 @@ Diagramma delle classi per it.unisa.diem.softeng.dao.AulaDAOInterface</div>
  <div class="center">
   <img src="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.png" usemap="#it_2Eunisa_2Ediem_2Esofteng_2Edao_2EAulaDAOInterface_map" alt=""/>
   <map id="it_2Eunisa_2Ediem_2Esofteng_2Edao_2EAulaDAOInterface_map" name="it_2Eunisa_2Ediem_2Esofteng_2Edao_2EAulaDAOInterface_map">
-<area href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html" title="Classe che implementa l&#39;interfaccia AulaDAOInterface." alt="it.unisa.diem.softeng.dao.implementazione.AulaDAO" shape="rect" coords="0,56,306,80"/>
+<area href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html" title="Classe che implementa l&#39;interfaccia AulaDAOInterface mediante database SQLite." alt="it.unisa.diem.softeng.dao.implementazione.AulaDAO" shape="rect" coords="0,56,306,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:ac73fd95207f22803f383140ed49f3c37" id="r_ac73fd95207f22803f383140ed49f3c37"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac73fd95207f22803f383140ed49f3c37">salvaTutti</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; aule)</td></tr>
-<tr class="memdesc:ac73fd95207f22803f383140ed49f3c37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva tutte le istanze delle aule presenti nella lista su sistema di persistenza.  <br /></td></tr>
-<tr class="memitem:a7a62585c3842d96fe29075f568f73413" id="r_a7a62585c3842d96fe29075f568f73413"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7a62585c3842d96fe29075f568f73413">caricaTutti</a> ()</td></tr>
-<tr class="memdesc:a7a62585c3842d96fe29075f568f73413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una lista composta da tutte le istanze delle aule presenti sul sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:aa49b3fbdc71c3344bcb1c4a5d1bbdc71" id="r_aa49b3fbdc71c3344bcb1c4a5d1bbdc71"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa49b3fbdc71c3344bcb1c4a5d1bbdc71">salva</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td></tr>
+<tr class="memdesc:aa49b3fbdc71c3344bcb1c4a5d1bbdc71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> nel sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:a29c685f05d7e832e66503030a63c7652" id="r_a29c685f05d7e832e66503030a63c7652"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a29c685f05d7e832e66503030a63c7652">aggiorna</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> aula)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td></tr>
+<tr class="memdesc:a29c685f05d7e832e66503030a63c7652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> già presente nel sistema di persistenza.  <br /></td></tr>
+<tr class="memitem:a493fe7c75ec773453f07b0775f125e7f" id="r_a493fe7c75ec773453f07b0775f125e7f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a493fe7c75ec773453f07b0775f125e7f">elimina</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; aule)  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td></tr>
+<tr class="memdesc:a493fe7c75ec773453f07b0775f125e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> presenti nella lista passata come parametro.  <br /></td></tr>
+<tr class="memitem:a89101ffb1e18e5b764dc83ce804a4f4b" id="r_a89101ffb1e18e5b764dc83ce804a4f4b"><td class="memItemLeft">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a89101ffb1e18e5b764dc83ce804a4f4b">caricaTutti</a> ()  throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td></tr>
+<tr class="memdesc:a89101ffb1e18e5b764dc83ce804a4f4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una mappa composta da tutte le istanze delle aule presenti sul sistema di persistenza.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
-<div class="textblock"><p>Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> su sistema di persistenza. </p>
+<div class="textblock"><p>Interfaccia che dichiara le operazioni CRUD (Create, Read, Update, Delete) di persistenza per gli oggetti di classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="a7a62585c3842d96fe29075f568f73413" name="a7a62585c3842d96fe29075f568f73413"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a62585c3842d96fe29075f568f73413">&#9670;&#160;</a></span>caricaTutti()</h2>
+<a id="a29c685f05d7e832e66503030a63c7652" name="a29c685f05d7e832e66503030a63c7652"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29c685f05d7e832e66503030a63c7652">&#9670;&#160;</a></span>aggiorna()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.softeng.dao.AulaDAOInterface.caricaTutti </td>
+          <td class="memname">void it.unisa.diem.softeng.dao.AulaDAOInterface.aggiorna </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce una lista composta da tutte le istanze delle aule presenti sul sistema di persistenza. </p>
-<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una lista non nulla (eventualmente vuota) contenente tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> recuperate dal sistema di persistenza.</dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista contenente oggetti di tipo <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> </dd></dl>
-
-<p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#a0896a26d21721eef897837f75f8f2c3c">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a>.</p>
-
-</div>
-</div>
-<a id="ac73fd95207f22803f383140ed49f3c37" name="ac73fd95207f22803f383140ed49f3c37"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac73fd95207f22803f383140ed49f3c37">&#9670;&#160;</a></span>salvaTutti()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.diem.softeng.dao.AulaDAOInterface.salvaTutti </td>
-          <td>(</td>
-          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>aule</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Salva tutte le istanze delle aule presenti nella lista su sistema di persistenza. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>aule != null </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> contenute nella lista aule sono state salvate nel sistema di persistenza.</dd></dl>
+<p>Aggiorna i dati di un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> già presente nel sistema di persistenza. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>aula != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>I dati dell'aula corrispondente all'id di aula sono stati aggiornati nel sistema di persistenza.</dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">aule</td><td>Lista di oggetti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> contenente l'id dell'aula da aggiornare e i nuovi valori. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#ab4ca7696596bf026353a4982d33c9c8a">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a>.</p>
+<p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#ae58319cbf710fe90ceb49dd0c3c29621">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a>.</p>
+
+</div>
+</div>
+<a id="a89101ffb1e18e5b764dc83ce804a4f4b" name="a89101ffb1e18e5b764dc83ce804a4f4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89101ffb1e18e5b764dc83ce804a4f4b">&#9670;&#160;</a></span>caricaTutti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Map&lt; String, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.softeng.dao.AulaDAOInterface.caricaTutti </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce una mappa composta da tutte le istanze delle aule presenti sul sistema di persistenza. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Restituisce una mappa non nulla (eventualmente vuota) contenente tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> recuperate dal sistema di persistenza, indicizzate per id.</dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Mappa contenente oggetti di tipo <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> associati al proprio identificativo. </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#a2919dde914f7403a285a4b6c6b795c0f">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a>.</p>
+
+</div>
+</div>
+<a id="a493fe7c75ec773453f07b0775f125e7f" name="a493fe7c75ec773453f07b0775f125e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a493fe7c75ec773453f07b0775f125e7f">&#9670;&#160;</a></span>elimina()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.dao.AulaDAOInterface.elimina </td>
+          <td>(</td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>aule</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina tutte le istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> presenti nella lista passata come parametro. </p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aule</td><td>Lista contenente le aule da eliminare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#a2d0f836e2a64d28009415e1cafbb3032">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a>.</p>
+
+</div>
+</div>
+<a id="aa49b3fbdc71c3344bcb1c4a5d1bbdc71" name="aa49b3fbdc71c3344bcb1c4a5d1bbdc71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa49b3fbdc71c3344bcb1c4a5d1bbdc71">&#9670;&#160;</a></span>salva()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.dao.AulaDAOInterface.salva </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html">DatabaseNonTrovatoException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Salva una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> nel sistema di persistenza. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd>aula != null </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>L'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> passata come parametro è salvata in maniera persistente.</dd></dl>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td>Oggetto della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_aula.html" title="Rappresenta un&#39;aula di un dipartimento universitario.">Aula</a> da salvare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1exception_1_1_database_non_trovato_exception.html" title="Eccezione controllata che viene lanciata se il database non viene trovato.">DatabaseNonTrovatoException</a></td><td>Se il file del database non viene trovato o è vuoto. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementato in <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#a6c945db97a17ec74274cbafc5ce8e323">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a>.</p>
 
 </div>
 </div>

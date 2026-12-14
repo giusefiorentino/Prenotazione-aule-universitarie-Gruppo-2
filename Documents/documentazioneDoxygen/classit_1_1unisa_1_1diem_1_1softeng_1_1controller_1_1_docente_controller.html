@@ -117,46 +117,259 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
+<tr class="memitem:a92b1adcfe4349d980e58fd106f5102ea" id="r_a92b1adcfe4349d980e58fd106f5102ea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92b1adcfe4349d980e58fd106f5102ea">setMainController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html">MainController</a> mainController)</td></tr>
+<tr class="memdesc:a92b1adcfe4349d980e58fd106f5102ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta il controller principale per la gestione della navigazione.  <br /></td></tr>
 <tr class="memitem:af1cdab6cc10aa530f1880cb0006903dc" id="r_af1cdab6cc10aa530f1880cb0006903dc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af1cdab6cc10aa530f1880cb0006903dc">setServices</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html">DocenteService</a> docenteService, <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a> prenotazioneService)</td></tr>
 <tr class="memdesc:af1cdab6cc10aa530f1880cb0006903dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inietta i service necessari al controller per operare sui dati.  <br /></td></tr>
 <tr class="memitem:a9d5e66eda79f746aa3d739038217202c" id="r_a9d5e66eda79f746aa3d739038217202c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9d5e66eda79f746aa3d739038217202c">initialize</a> ()</td></tr>
 <tr class="memdesc:a9d5e66eda79f746aa3d739038217202c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza i componenti dell'interfaccia grafica al caricamento della vista FXML.  <br /></td></tr>
+<tr class="memitem:afba6a011f4bc5356ba37a82ce3966efc" id="r_afba6a011f4bc5356ba37a82ce3966efc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afba6a011f4bc5356ba37a82ce3966efc">clearFields</a> ()</td></tr>
+<tr class="memdesc:afba6a011f4bc5356ba37a82ce3966efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ripulisce i campi del form di inserimento/modifica.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Membri privati</h2></td></tr>
+<tr class="memitem:a0c8dadbb04739d78fe524bbc70258a02" id="r_a0c8dadbb04739d78fe524bbc70258a02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0c8dadbb04739d78fe524bbc70258a02">handleClearCerca</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:a0c8dadbb04739d78fe524bbc70258a02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota rapidamente il campo di ricerca testuale.  <br /></td></tr>
+<tr class="memitem:a5051efa8086cd059ccf1f7cf44795e4c" id="r_a5051efa8086cd059ccf1f7cf44795e4c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5051efa8086cd059ccf1f7cf44795e4c">aggiornaTabella</a> ()</td></tr>
+<tr class="memdesc:a5051efa8086cd059ccf1f7cf44795e4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna gli elementi visualizzati nella tabella con l'elenco dei docenti ordinati per cognome.  <br /></td></tr>
+<tr class="memitem:abffb8db358083fdf16e604503036d3d2" id="r_abffb8db358083fdf16e604503036d3d2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abffb8db358083fdf16e604503036d3d2">forzaMaiuscolo</a> (TextField field)</td></tr>
+<tr class="memdesc:abffb8db358083fdf16e604503036d3d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo.  <br /></td></tr>
+<tr class="memitem:ad10b88b5a91726db6012e291891cafaf" id="r_ad10b88b5a91726db6012e291891cafaf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad10b88b5a91726db6012e291891cafaf">apriForm</a> (String titolo)</td></tr>
+<tr class="memdesc:ad10b88b5a91726db6012e291891cafaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra il pannello overlay del form con il titolo specificato.  <br /></td></tr>
+<tr class="memitem:a7d014d3cce7c545de42a99f50d70a303" id="r_a7d014d3cce7c545de42a99f50d70a303"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7d014d3cce7c545de42a99f50d70a303">chiudiForm</a> ()</td></tr>
+<tr class="memdesc:a7d014d3cce7c545de42a99f50d70a303"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nasconde il pannello overlay del form e ripulisce i campi.  <br /></td></tr>
+<tr class="memitem:a5d1a45376264416df0b645e2abcb1074" id="r_a5d1a45376264416df0b645e2abcb1074"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5d1a45376264416df0b645e2abcb1074">handleSvuotaForm</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:a5d1a45376264416df0b645e2abcb1074"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota tutti i campi attualmente compilati nel form.  <br /></td></tr>
+<tr class="memitem:ac4c6da01ae32a38447064ec110c736f5" id="r_ac4c6da01ae32a38447064ec110c736f5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac4c6da01ae32a38447064ec110c736f5">handleAnnullaForm</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:ac4c6da01ae32a38447064ec110c736f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chiude il form a comparsa annullando l'operazione in corso.  <br /></td></tr>
 <tr class="memitem:ae0642c9cd5e6688ff75c16a2da3b63d4" id="r_ae0642c9cd5e6688ff75c16a2da3b63d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0642c9cd5e6688ff75c16a2da3b63d4">handleSalvaDocente</a> (ActionEvent event)</td></tr>
-<tr class="memdesc:ae0642c9cd5e6688ff75c16a2da3b63d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conferma e salva le modifiche apportate ai dati del docente selezionato.  <br /></td></tr>
+<tr class="memdesc:ae0642c9cd5e6688ff75c16a2da3b63d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conferma e salva i dati inseriti nel form, creando un nuovo docente o aggiornando quello selezionato.  <br /></td></tr>
 <tr class="memitem:a42aab499ba6da5518b49cb6b17963a95" id="r_a42aab499ba6da5518b49cb6b17963a95"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a42aab499ba6da5518b49cb6b17963a95">handleEliminaDocente</a> (ActionEvent event)</td></tr>
-<tr class="memdesc:a42aab499ba6da5518b49cb6b17963a95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce l'eliminazione del docente selezionato nella TableView e delle relative prenotazioni.  <br /></td></tr>
+<tr class="memdesc:a42aab499ba6da5518b49cb6b17963a95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce l'eliminazione del docente selezionato nella TableView e delle relative prenotazioni, previa conferma.  <br /></td></tr>
 <tr class="memitem:aa94ec03ee728133e4c330ee7bd9d6fac" id="r_aa94ec03ee728133e4c330ee7bd9d6fac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa94ec03ee728133e4c330ee7bd9d6fac">handleCercaDocente</a> (ActionEvent event)</td></tr>
 <tr class="memdesc:aa94ec03ee728133e4c330ee7bd9d6fac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra l'elenco dei docenti visualizzati in tabella in base al cognome o al nome inserito.  <br /></td></tr>
+<tr class="memitem:ad4c9c5231f16bc22074d7c543c64a6bc" id="r_ad4c9c5231f16bc22074d7c543c64a6bc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad4c9c5231f16bc22074d7c543c64a6bc">handleSelezionaTutti</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:ad4c9c5231f16bc22074d7c543c64a6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seleziona tutti gli elementi presenti nella tabella.  <br /></td></tr>
 <tr class="memitem:a47d5c31c98c25329e06fea3f820e4c7a" id="r_a47d5c31c98c25329e06fea3f820e4c7a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a47d5c31c98c25329e06fea3f820e4c7a">handleAggiungiDocente</a> (ActionEvent event)</td></tr>
-<tr class="memdesc:a47d5c31c98c25329e06fea3f820e4c7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce l'aggiunta di un nuovo docente leggendo i dati dai campi del form.  <br /></td></tr>
+<tr class="memdesc:a47d5c31c98c25329e06fea3f820e4c7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apre il form vuoto per l'inserimento di un nuovo docente.  <br /></td></tr>
 <tr class="memitem:a0dfb4b0f20718187b6ded06f294ffbcc" id="r_a0dfb4b0f20718187b6ded06f294ffbcc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0dfb4b0f20718187b6ded06f294ffbcc">handleModificaDocente</a> (ActionEvent event)</td></tr>
-<tr class="memdesc:a0dfb4b0f20718187b6ded06f294ffbcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepara il form caricando i dati del docente selezionato per consentirne la modifica.  <br /></td></tr>
+<tr class="memdesc:a0dfb4b0f20718187b6ded06f294ffbcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepara e apre il form caricando i dati del docente selezionato per consentirne la modifica.  <br /></td></tr>
+<tr class="memitem:aabec515893aaa1eb590a51ca58ce046e" id="r_aabec515893aaa1eb590a51ca58ce046e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aabec515893aaa1eb590a51ca58ce046e">handleIndietro</a> (ActionEvent event)</td></tr>
+<tr class="memdesc:aabec515893aaa1eb590a51ca58ce046e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Riporta l'utente alla schermata principale tramite il controller principale.  <br /></td></tr>
+<tr class="memitem:a7d5688d3c4e20fe398c0301e52659412" id="r_a7d5688d3c4e20fe398c0301e52659412"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7d5688d3c4e20fe398c0301e52659412">confermaEliminazione</a> (String titolo, String messaggio)</td></tr>
+<tr class="memdesc:a7d5688d3c4e20fe398c0301e52659412"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra una finestra di dialogo di conferma prima di procedere con un'eliminazione.  <br /></td></tr>
+<tr class="memitem:a1ad75b42986580987b90326aa4cbda6e" id="r_a1ad75b42986580987b90326aa4cbda6e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1ad75b42986580987b90326aa4cbda6e">mostraErrore</a> (String titolo, String messaggio)</td></tr>
+<tr class="memdesc:a1ad75b42986580987b90326aa4cbda6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra una finestra di dialogo di errore con il messaggio specificato.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
 <tr class="memitem:ab6804ad50017a2732533d729afd10672" id="r_ab6804ad50017a2732533d729afd10672"><td class="memItemLeft">TableView&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab6804ad50017a2732533d729afd10672">docentiTable</a></td></tr>
-<tr class="memitem:a791ac7b987b87020b255f75f93897e0e" id="r_a791ac7b987b87020b255f75f93897e0e"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a791ac7b987b87020b255f75f93897e0e">nameCln</a></td></tr>
-<tr class="memitem:ac09151eac15318e85600bf4df0851fd3" id="r_ac09151eac15318e85600bf4df0851fd3"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac09151eac15318e85600bf4df0851fd3">cognomeCln</a></td></tr>
-<tr class="memitem:ad257d09620a690a362a26b2b1ea2823b" id="r_ad257d09620a690a362a26b2b1ea2823b"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad257d09620a690a362a26b2b1ea2823b">emailCln</a></td></tr>
-<tr class="memitem:a77268e9d4ebf8025ea96c1cac6284c34" id="r_a77268e9d4ebf8025ea96c1cac6284c34"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a77268e9d4ebf8025ea96c1cac6284c34">emailField</a></td></tr>
+<tr class="memitem:a84540730ce5866aee3ad2ccde957d065" id="r_a84540730ce5866aee3ad2ccde957d065"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a84540730ce5866aee3ad2ccde957d065">nomeCln</a></td></tr>
+<tr class="memitem:a509ffc730d3f47b0a324a8c4bc3b8f89" id="r_a509ffc730d3f47b0a324a8c4bc3b8f89"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a509ffc730d3f47b0a324a8c4bc3b8f89">cognomeCln</a></td></tr>
+<tr class="memitem:a4f10b3749756aa8b1bb1ef836591d264" id="r_a4f10b3749756aa8b1bb1ef836591d264"><td class="memItemLeft">TableColumn&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4f10b3749756aa8b1bb1ef836591d264">emailCln</a></td></tr>
 <tr class="memitem:afc41a666e65741b8cef3b00f2881dcea" id="r_afc41a666e65741b8cef3b00f2881dcea"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#afc41a666e65741b8cef3b00f2881dcea">nomeField</a></td></tr>
 <tr class="memitem:a189b2fdb1f552e394f654417d7bd4efa" id="r_a189b2fdb1f552e394f654417d7bd4efa"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a189b2fdb1f552e394f654417d7bd4efa">cognomeField</a></td></tr>
 <tr class="memitem:a96b6a61b79c9e859f5cc9375f724d8e2" id="r_a96b6a61b79c9e859f5cc9375f724d8e2"><td class="memItemLeft">TextField&#160;</td><td class="memItemRight"><a class="el" href="#a96b6a61b79c9e859f5cc9375f724d8e2">cercaField</a></td></tr>
+<tr class="memitem:a70189baf14aeaeca83ffa8c469a728dc" id="r_a70189baf14aeaeca83ffa8c469a728dc"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a70189baf14aeaeca83ffa8c469a728dc">clearCercaButton</a></td></tr>
+<tr class="memitem:ada77fac881810834d21442e49b27f8ac" id="r_ada77fac881810834d21442e49b27f8ac"><td class="memItemLeft">Label&#160;</td><td class="memItemRight"><a class="el" href="#ada77fac881810834d21442e49b27f8ac">statoFiltroLabel</a></td></tr>
+<tr class="memitem:af6f533b5ceb1ea2a919047bbf8982e0f" id="r_af6f533b5ceb1ea2a919047bbf8982e0f"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#af6f533b5ceb1ea2a919047bbf8982e0f">selezionaTuttiButton</a></td></tr>
 <tr class="memitem:ac937b9e79b4afd49e0347fb624a73fbb" id="r_ac937b9e79b4afd49e0347fb624a73fbb"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#ac937b9e79b4afd49e0347fb624a73fbb">rimuoviButton</a></td></tr>
 <tr class="memitem:a48bacc86c466f93dded866957dc23329" id="r_a48bacc86c466f93dded866957dc23329"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a48bacc86c466f93dded866957dc23329">modificaButton</a></td></tr>
 <tr class="memitem:a9050d8ffe793624615739117dc738b71" id="r_a9050d8ffe793624615739117dc738b71"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a9050d8ffe793624615739117dc738b71">aggiungiButton</a></td></tr>
 <tr class="memitem:a5d90786e92d3dafe44c5d6cc13ce6c2c" id="r_a5d90786e92d3dafe44c5d6cc13ce6c2c"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a5d90786e92d3dafe44c5d6cc13ce6c2c">salvaButton</a></td></tr>
+<tr class="memitem:a1d6123af6d487749b757d39f0fc92069" id="r_a1d6123af6d487749b757d39f0fc92069"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a1d6123af6d487749b757d39f0fc92069">svuotaButton</a></td></tr>
+<tr class="memitem:a607d7a07d95b0a1560d2d0b075ec72e4" id="r_a607d7a07d95b0a1560d2d0b075ec72e4"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a607d7a07d95b0a1560d2d0b075ec72e4">annullaButton</a></td></tr>
 <tr class="memitem:aa7f1dd3d0619b38b2e0beaf3d5a391ba" id="r_aa7f1dd3d0619b38b2e0beaf3d5a391ba"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#aa7f1dd3d0619b38b2e0beaf3d5a391ba">indietroButton</a></td></tr>
+<tr class="memitem:ae187b958ea6529682e5b7279dd0895fb" id="r_ae187b958ea6529682e5b7279dd0895fb"><td class="memItemLeft">StackPane&#160;</td><td class="memItemRight"><a class="el" href="#ae187b958ea6529682e5b7279dd0895fb">formOverlay</a></td></tr>
+<tr class="memitem:aa7b8c95d5687e3fe83980375d68c98c7" id="r_aa7b8c95d5687e3fe83980375d68c98c7"><td class="memItemLeft">Label&#160;</td><td class="memItemRight"><a class="el" href="#aa7b8c95d5687e3fe83980375d68c98c7">formTitoloLabel</a></td></tr>
 <tr class="memitem:a19a5bb551ad80ca6d6790a0074eb401b" id="r_a19a5bb551ad80ca6d6790a0074eb401b"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_docente_service.html">DocenteService</a>&#160;</td><td class="memItemRight"><a class="el" href="#a19a5bb551ad80ca6d6790a0074eb401b">docenteService</a></td></tr>
 <tr class="memitem:aba7b6714b15d25fae674028172a39f4d" id="r_aba7b6714b15d25fae674028172a39f4d"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1service_1_1_prenotazione_service.html">PrenotazioneService</a>&#160;</td><td class="memItemRight"><a class="el" href="#aba7b6714b15d25fae674028172a39f4d">prenotazioneService</a></td></tr>
+<tr class="memitem:a3db4af8ecbfcad1876229c6706d74048" id="r_a3db4af8ecbfcad1876229c6706d74048"><td class="memItemLeft">ObservableList&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3db4af8ecbfcad1876229c6706d74048">docenti</a></td></tr>
+<tr class="memitem:a62c5cea16b34093832633590d572b2d0" id="r_a62c5cea16b34093832633590d572b2d0"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html">MainController</a>&#160;</td><td class="memItemRight"><a class="el" href="#a62c5cea16b34093832633590d572b2d0">mainController</a></td></tr>
+<tr class="memitem:a6d9a83ae589e681044d668352e63acf5" id="r_a6d9a83ae589e681044d668352e63acf5"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a6d9a83ae589e681044d668352e63acf5">modalitaModifica</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Controller della vista dedicata alla gestione dei docenti. </p>
-<p>Gestisce le interazioni dell'utente con l'interfaccia grafica (tabella, form di inserimento/modifica e barra di ricerca), delegando la logica di business ai rispettivi Service. </p>
+<p>Gestisce le interazioni dell'utente con l'interfaccia grafica (tabella, form a comparsa di inserimento/modifica e barra di ricerca), delegando la logica di business ai rispettivi Service. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a id="a5051efa8086cd059ccf1f7cf44795e4c" name="a5051efa8086cd059ccf1f7cf44795e4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5051efa8086cd059ccf1f7cf44795e4c">&#9670;&#160;</a></span>aggiornaTabella()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.aggiornaTabella </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Aggiorna gli elementi visualizzati nella tabella con l'elenco dei docenti ordinati per cognome. </p>
+
+</div>
+</div>
+<a id="ad10b88b5a91726db6012e291891cafaf" name="ad10b88b5a91726db6012e291891cafaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad10b88b5a91726db6012e291891cafaf">&#9670;&#160;</a></span>apriForm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.apriForm </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>titolo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mostra il pannello overlay del form con il titolo specificato. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">titolo</td><td>Titolo da visualizzare in cima al pannello del form. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7d014d3cce7c545de42a99f50d70a303" name="a7d014d3cce7c545de42a99f50d70a303"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d014d3cce7c545de42a99f50d70a303">&#9670;&#160;</a></span>chiudiForm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.chiudiForm </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nasconde il pannello overlay del form e ripulisce i campi. </p>
+
+</div>
+</div>
+<a id="afba6a011f4bc5356ba37a82ce3966efc" name="afba6a011f4bc5356ba37a82ce3966efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afba6a011f4bc5356ba37a82ce3966efc">&#9670;&#160;</a></span>clearFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.clearFields </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ripulisce i campi del form di inserimento/modifica. </p>
+
+</div>
+</div>
+<a id="a7d5688d3c4e20fe398c0301e52659412" name="a7d5688d3c4e20fe398c0301e52659412"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d5688d3c4e20fe398c0301e52659412">&#9670;&#160;</a></span>confermaEliminazione()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.controller.DocenteController.confermaEliminazione </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>titolo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>messaggio</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mostra una finestra di dialogo di conferma prima di procedere con un'eliminazione. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">titolo</td><td>Titolo della finestra di dialogo. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">messaggio</td><td>Testo descrittivo della richiesta di conferma. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'utente conferma l'operazione, <code class="JavaDocCode">false</code> altrimenti. </dd></dl>
+
+</div>
+</div>
+<a id="abffb8db358083fdf16e604503036d3d2" name="abffb8db358083fdf16e604503036d3d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abffb8db358083fdf16e604503036d3d2">&#9670;&#160;</a></span>forzaMaiuscolo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.forzaMaiuscolo </td>
+          <td>(</td>
+          <td class="paramtype">TextField</td>          <td class="paramname"><span class="paramname"><em>field</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configura un campo di testo affinché ogni carattere digitato venga convertito automaticamente in maiuscolo. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">field</td><td>Campo di testo da formattare in maiuscolo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a47d5c31c98c25329e06fea3f820e4c7a" name="a47d5c31c98c25329e06fea3f820e4c7a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a47d5c31c98c25329e06fea3f820e4c7a">&#9670;&#160;</a></span>handleAggiungiDocente()</h2>
 
@@ -180,10 +393,43 @@ Attributi privati</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gestisce l'aggiunta di un nuovo docente leggendo i dati dai campi del form. </p>
+<p>Apre il form vuoto per l'inserimento di un nuovo docente. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di aggiunta. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac4c6da01ae32a38447064ec110c736f5" name="ac4c6da01ae32a38447064ec110c736f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4c6da01ae32a38447064ec110c736f5">&#9670;&#160;</a></span>handleAnnullaForm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.handleAnnullaForm </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chiude il form a comparsa annullando l'operazione in corso. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di annullamento. </td></tr>
   </table>
   </dd>
 </dl>
@@ -216,7 +462,40 @@ Attributi privati</h2></td></tr>
 <p>Filtra l'elenco dei docenti visualizzati in tabella in base al cognome o al nome inserito. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dall'interazione con il campo o pulsante di ricerca. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dall'interazione con il campo di ricerca. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0c8dadbb04739d78fe524bbc70258a02" name="a0c8dadbb04739d78fe524bbc70258a02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c8dadbb04739d78fe524bbc70258a02">&#9670;&#160;</a></span>handleClearCerca()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.handleClearCerca </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Svuota rapidamente il campo di ricerca testuale. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di pulizia ricerca. </td></tr>
   </table>
   </dd>
 </dl>
@@ -246,10 +525,43 @@ Attributi privati</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Gestisce l'eliminazione del docente selezionato nella TableView e delle relative prenotazioni. </p>
+<p>Gestisce l'eliminazione del docente selezionato nella TableView e delle relative prenotazioni, previa conferma. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di rimozione. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aabec515893aaa1eb590a51ca58ce046e" name="aabec515893aaa1eb590a51ca58ce046e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabec515893aaa1eb590a51ca58ce046e">&#9670;&#160;</a></span>handleIndietro()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.handleIndietro </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Riporta l'utente alla schermata principale tramite il controller principale. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante indietro. </td></tr>
   </table>
   </dd>
 </dl>
@@ -279,7 +591,7 @@ Attributi privati</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Prepara il form caricando i dati del docente selezionato per consentirne la modifica. </p>
+<p>Prepara e apre il form caricando i dati del docente selezionato per consentirne la modifica. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di modifica. </td></tr>
@@ -312,10 +624,76 @@ Attributi privati</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Conferma e salva le modifiche apportate ai dati del docente selezionato. </p>
+<p>Conferma e salva i dati inseriti nel form, creando un nuovo docente o aggiornando quello selezionato. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di salvataggio. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di conferma del form. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad4c9c5231f16bc22074d7c543c64a6bc" name="ad4c9c5231f16bc22074d7c543c64a6bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4c9c5231f16bc22074d7c543c64a6bc">&#9670;&#160;</a></span>handleSelezionaTutti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.handleSelezionaTutti </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seleziona tutti gli elementi presenti nella tabella. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante di selezione di tutti gli elementi. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5d1a45376264416df0b645e2abcb1074" name="a5d1a45376264416df0b645e2abcb1074"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d1a45376264416df0b645e2abcb1074">&#9670;&#160;</a></span>handleSvuotaForm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.handleSvuotaForm </td>
+          <td>(</td>
+          <td class="paramtype">ActionEvent</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Svuota tutti i campi attualmente compilati nel form. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">event</td><td>Evento generato dalla pressione del pulsante svuota. </td></tr>
   </table>
   </dd>
 </dl>
@@ -338,6 +716,69 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inizializza i componenti dell'interfaccia grafica al caricamento della vista FXML. </p>
+
+</div>
+</div>
+<a id="a1ad75b42986580987b90326aa4cbda6e" name="a1ad75b42986580987b90326aa4cbda6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ad75b42986580987b90326aa4cbda6e">&#9670;&#160;</a></span>mostraErrore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.mostraErrore </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>titolo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>messaggio</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mostra una finestra di dialogo di errore con il messaggio specificato. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">titolo</td><td>Titolo della finestra di errore. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">messaggio</td><td>Messaggio di errore da mostrare all'utente. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a92b1adcfe4349d980e58fd106f5102ea" name="a92b1adcfe4349d980e58fd106f5102ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92b1adcfe4349d980e58fd106f5102ea">&#9670;&#160;</a></span>setMainController()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.softeng.controller.DocenteController.setMainController </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html">MainController</a></td>          <td class="paramname"><span class="paramname"><em>mainController</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Imposta il controller principale per la gestione della navigazione. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mainController</td><td>Controller principale dell'applicazione. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -391,7 +832,30 @@ Attributi privati</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Pulsante per aggiungere un nuovo docente. </p>
+<p>Pulsante per aprire il form di creazione di un nuovo docente. </p>
+
+</div>
+</div>
+<a id="a607d7a07d95b0a1560d2d0b075ec72e4" name="a607d7a07d95b0a1560d2d0b075ec72e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a607d7a07d95b0a1560d2d0b075ec72e4">&#9670;&#160;</a></span>annullaButton</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Button it.unisa.diem.softeng.controller.DocenteController.annullaButton</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pulsante per annullare e chiudere il form. </p>
 
 </div>
 </div>
@@ -418,8 +882,8 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="ac09151eac15318e85600bf4df0851fd3" name="ac09151eac15318e85600bf4df0851fd3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac09151eac15318e85600bf4df0851fd3">&#9670;&#160;</a></span>cognomeCln</h2>
+<a id="a70189baf14aeaeca83ffa8c469a728dc" name="a70189baf14aeaeca83ffa8c469a728dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70189baf14aeaeca83ffa8c469a728dc">&#9670;&#160;</a></span>clearCercaButton</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -428,7 +892,30 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>,String&gt; it.unisa.diem.softeng.controller.DocenteController.cognomeCln</td>
+          <td class="memname">Button it.unisa.diem.softeng.controller.DocenteController.clearCercaButton</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pulsante per svuotare rapidamente il campo di ricerca testuale. </p>
+
+</div>
+</div>
+<a id="a509ffc730d3f47b0a324a8c4bc3b8f89" name="a509ffc730d3f47b0a324a8c4bc3b8f89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a509ffc730d3f47b0a324a8c4bc3b8f89">&#9670;&#160;</a></span>cognomeCln</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String&gt; it.unisa.diem.softeng.controller.DocenteController.cognomeCln</td>
         </tr>
       </table>
   </td>
@@ -487,6 +974,29 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
+<a id="a3db4af8ecbfcad1876229c6706d74048" name="a3db4af8ecbfcad1876229c6706d74048"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3db4af8ecbfcad1876229c6706d74048">&#9670;&#160;</a></span>docenti</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ObservableList&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>&gt; it.unisa.diem.softeng.controller.DocenteController.docenti</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Lista osservabile dei docenti mostrati nella tabella. </p>
+
+</div>
+</div>
 <a id="ab6804ad50017a2732533d729afd10672" name="ab6804ad50017a2732533d729afd10672"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab6804ad50017a2732533d729afd10672">&#9670;&#160;</a></span>docentiTable</h2>
 
@@ -510,8 +1020,8 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="ad257d09620a690a362a26b2b1ea2823b" name="ad257d09620a690a362a26b2b1ea2823b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad257d09620a690a362a26b2b1ea2823b">&#9670;&#160;</a></span>emailCln</h2>
+<a id="a4f10b3749756aa8b1bb1ef836591d264" name="a4f10b3749756aa8b1bb1ef836591d264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f10b3749756aa8b1bb1ef836591d264">&#9670;&#160;</a></span>emailCln</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -520,7 +1030,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>,String&gt; it.unisa.diem.softeng.controller.DocenteController.emailCln</td>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String&gt; it.unisa.diem.softeng.controller.DocenteController.emailCln</td>
         </tr>
       </table>
   </td>
@@ -533,8 +1043,8 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="a77268e9d4ebf8025ea96c1cac6284c34" name="a77268e9d4ebf8025ea96c1cac6284c34"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77268e9d4ebf8025ea96c1cac6284c34">&#9670;&#160;</a></span>emailField</h2>
+<a id="ae187b958ea6529682e5b7279dd0895fb" name="ae187b958ea6529682e5b7279dd0895fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae187b958ea6529682e5b7279dd0895fb">&#9670;&#160;</a></span>formOverlay</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -543,7 +1053,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">TextField it.unisa.diem.softeng.controller.DocenteController.emailField</td>
+          <td class="memname">StackPane it.unisa.diem.softeng.controller.DocenteController.formOverlay</td>
         </tr>
       </table>
   </td>
@@ -552,7 +1062,30 @@ Attributi privati</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Campo di testo per l'inserimento dell'indirizzo email del docente. </p>
+<p>Pannello overlay a comparsa per il form di inserimento e modifica. </p>
+
+</div>
+</div>
+<a id="aa7b8c95d5687e3fe83980375d68c98c7" name="aa7b8c95d5687e3fe83980375d68c98c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7b8c95d5687e3fe83980375d68c98c7">&#9670;&#160;</a></span>formTitoloLabel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Label it.unisa.diem.softeng.controller.DocenteController.formTitoloLabel</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Etichetta del titolo del form a comparsa. </p>
 
 </div>
 </div>
@@ -579,6 +1112,52 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
+<a id="a62c5cea16b34093832633590d572b2d0" name="a62c5cea16b34093832633590d572b2d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62c5cea16b34093832633590d572b2d0">&#9670;&#160;</a></span>mainController</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_main_controller.html">MainController</a> it.unisa.diem.softeng.controller.DocenteController.mainController</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Riferimento al controller principale per la navigazione tra viste. </p>
+
+</div>
+</div>
+<a id="a6d9a83ae589e681044d668352e63acf5" name="a6d9a83ae589e681044d668352e63acf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d9a83ae589e681044d668352e63acf5">&#9670;&#160;</a></span>modalitaModifica</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.diem.softeng.controller.DocenteController.modalitaModifica</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Indica se il form aperto è in modalità modifica (true) o nuova creazione (false). </p>
+
+</div>
+</div>
 <a id="a48bacc86c466f93dded866957dc23329" name="a48bacc86c466f93dded866957dc23329"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a48bacc86c466f93dded866957dc23329">&#9670;&#160;</a></span>modificaButton</h2>
 
@@ -598,12 +1177,12 @@ Attributi privati</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Pulsante per abilitare la modifica del docente selezionato. </p>
+<p>Pulsante per aprire il form di modifica del docente selezionato. </p>
 
 </div>
 </div>
-<a id="a791ac7b987b87020b255f75f93897e0e" name="a791ac7b987b87020b255f75f93897e0e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a791ac7b987b87020b255f75f93897e0e">&#9670;&#160;</a></span>nameCln</h2>
+<a id="a84540730ce5866aee3ad2ccde957d065" name="a84540730ce5866aee3ad2ccde957d065"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84540730ce5866aee3ad2ccde957d065">&#9670;&#160;</a></span>nomeCln</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -612,7 +1191,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>,String&gt; it.unisa.diem.softeng.controller.DocenteController.nameCln</td>
+          <td class="memname">TableColumn&lt;<a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1model_1_1_docente.html">Docente</a>, String&gt; it.unisa.diem.softeng.controller.DocenteController.nomeCln</td>
         </tr>
       </table>
   </td>
@@ -690,7 +1269,7 @@ Attributi privati</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Pulsante per eliminare il docente selezionato. </p>
+<p>Pulsante per eliminare i docenti selezionati. </p>
 
 </div>
 </div>
@@ -713,7 +1292,76 @@ Attributi privati</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Pulsante per salvare le modifiche apportate a un docente. </p>
+<p>Pulsante per confermare il salvataggio dei dati inseriti nel form. </p>
+
+</div>
+</div>
+<a id="af6f533b5ceb1ea2a919047bbf8982e0f" name="af6f533b5ceb1ea2a919047bbf8982e0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f533b5ceb1ea2a919047bbf8982e0f">&#9670;&#160;</a></span>selezionaTuttiButton</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Button it.unisa.diem.softeng.controller.DocenteController.selezionaTuttiButton</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pulsante per selezionare tutti i docenti presenti nella tabella. </p>
+
+</div>
+</div>
+<a id="ada77fac881810834d21442e49b27f8ac" name="ada77fac881810834d21442e49b27f8ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada77fac881810834d21442e49b27f8ac">&#9670;&#160;</a></span>statoFiltroLabel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Label it.unisa.diem.softeng.controller.DocenteController.statoFiltroLabel</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Etichetta informativa sopra la tabella. </p>
+
+</div>
+</div>
+<a id="a1d6123af6d487749b757d39f0fc92069" name="a1d6123af6d487749b757d39f0fc92069"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d6123af6d487749b757d39f0fc92069">&#9670;&#160;</a></span>svuotaButton</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Button it.unisa.diem.softeng.controller.DocenteController.svuotaButton</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pulsante per svuotare i campi del form. </p>
 
 </div>
 </div>

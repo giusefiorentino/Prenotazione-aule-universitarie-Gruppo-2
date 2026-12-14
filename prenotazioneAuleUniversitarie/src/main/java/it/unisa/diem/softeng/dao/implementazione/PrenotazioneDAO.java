@@ -1,13 +1,11 @@
 /**
  * @file PrenotazioneDAO.java
- * @brief   Definizione della classe PrenotazioneDAO.
- *          
+ * @brief Definizione della classe PrenotazioneDAO.
+ *
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
- * 
+ *
  * @author Gruppo2
- * 
- * 
-*/
+ */
 package it.unisa.diem.softeng.dao.implementazione;
 
 import it.unisa.diem.softeng.dao.DatabaseManager;
@@ -29,12 +27,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @brief Classe che implementa l'interfaccia PrenotazioneDAOInterface.
- * 
- * @invariant dbPath != null && dbPath.startsWith("jdbc:sqlite:") && dbPath.length() > "jdbc:sqlite:".length()
- * 
+ * @brief Classe che implementa l'interfaccia PrenotazioneDAOInterface mediante database SQLite.
+ *
+ * @invariant dbManager != null
+ *
  * @see PrenotazioneDAOInterface
-*/
+ */
 public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     private final DatabaseManager dbManager; /**< Gestore della connessione al database SQLite. */
 
@@ -55,15 +53,18 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     }
 
     /**
-     * @brief Salva tutte le istanze delle prenotazioni presenti nella lista su sistema di persistenza.
-     * 
-     * @pre prenotazioni != null
-     * @post Tutte le istanze di Prenotazione contenute nella lista prenotazioni sono state salvate nel database SQLite indicato da dbPath.
-     * 
-     * @param[in] prenotazioni Lista di oggetti della classe Prenotazione
+     * @brief Salva una nuova istanza di Prenotazione nel sistema di persistenza.
+     *
+     * @pre prenotazione != null
+     * @post L'istanza di Prenotazione passata come parametro è salvata in maniera persistente.
+     *
+     * @param[in] prenotazione Oggetto della classe Prenotazione da salvare.
+     * @throws IllegalArgumentException Se la prenotazione passata è nulla.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante il salvataggio.
      */
     @Override
-    public void salva(Prenotazione prenotazione) throws DatabaseNonTrovatoException{
+    public void salva(Prenotazione prenotazione) throws DatabaseNonTrovatoException {
         if (prenotazione == null) {
             throw new IllegalArgumentException("La prenotazione da salvare non può essere null");
         }
@@ -72,7 +73,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                      "data, ora_inizio, ora_fine, ricorrente, id_prenotazione_ricorrente, data_termine_ricorrente) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, prenotazione.getId());
             pstmt.setString(2, prenotazione.getAula().getId());
@@ -84,8 +85,8 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
             pstmt.setString(8, prenotazione.getOraFine().toString());
             pstmt.setInt(9, prenotazione.isRicorrente() ? 1 : 0);
             pstmt.setString(10, prenotazione.getIdPrenotazioneRicorrente());
-            pstmt.setString(11, prenotazione.getDataTerminePrenotazioneRicorrente() != null 
-                                ? prenotazione.getDataTerminePrenotazioneRicorrente().toString() 
+            pstmt.setString(11, prenotazione.getDataTerminePrenotazioneRicorrente() != null
+                                ? prenotazione.getDataTerminePrenotazioneRicorrente().toString()
                                 : null);
 
             pstmt.executeUpdate();
@@ -95,15 +96,17 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
     }
 
     /**
-     * @brief Restituisce una lista composta da tutte le istanze delle prenotazioni presenti sul sistema di persistenza.
-     * 
-     * @post Restituisce una lista non nulla (eventualmente vuota) contenente tutte le istanze di 
-     * Prenotazione recuperate dal database SQLite indicato da dbPath.
-     * 
-     * @return Lista contenente oggetti di tipo Prenotazione
+     * @brief Restituisce una mappa composta da tutte le istanze delle prenotazioni presenti sul sistema di persistenza.
+     *
+     * @post Restituisce una mappa non nulla (eventualmente vuota)
+     *       contenente tutte le istanze di Prenotazione recuperate dal sistema di persistenza, indicizzate per id.
+     *
+     * @return Mappa contenente oggetti di tipo Prenotazione associati al proprio identificativo.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante il caricamento.
      */
     @Override
-    public Map<String,Prenotazione> caricaTutti() throws DatabaseNonTrovatoException {
+    public Map<String, Prenotazione> caricaTutti() throws DatabaseNonTrovatoException {
         Map<String, Prenotazione> prenotazioniMap = new HashMap<>();
         String sql = "SELECT p.id, p.tipo_attivita, p.denominazione_corso, p.data, p.ora_inizio, p.ora_fine, " +
                      "p.ricorrente, p.id_prenotazione_ricorrente, p.data_termine_ricorrente, " +
@@ -113,11 +116,11 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                      "JOIN aule a ON p.id_aula = a.id_aula " +
                      "JOIN docenti d ON p.email_docente = d.email";
 
-        try (Connection conn = dbManager.getConnection();Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = dbManager.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 String id = rs.getString("id");
-                
+
                 Aula aula = new Aula(
                         rs.getString("id_aula"),
                         rs.getString("aula_nome"),
@@ -125,7 +128,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                         rs.getInt("aula_piano"),
                         rs.getInt("aula_capienza")
                 );
-                
+
                 Docente docente = new Docente(
                         rs.getString("docente_email"),
                         rs.getString("docente_nome"),
@@ -139,7 +142,7 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
                 LocalTime oraFine = LocalTime.parse(rs.getString("ora_fine"));
                 boolean ricorrente = rs.getInt("ricorrente") == 1;
                 String idRicorrente = rs.getString("id_prenotazione_ricorrente");
-                
+
                 String dataTermineStr = rs.getString("data_termine_ricorrente");
                 LocalDate dataTermine = (dataTermineStr != null) ? LocalDate.parse(dataTermineStr) : null;
 
@@ -154,16 +157,18 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
         }
         return prenotazioniMap;
     }
-    
+
     /**
-    * @brief Aggiorna i dati di un'istanza di Prenotazione già presente nel sistema di persistenza.
-    * 
-    * @pre prenotazione != null
-    * @post I dati della prenotazione corrispondente all'id sono stati aggiornati nel database SQLite.
-    * 
-    * @param[in] prenotazione Oggetto della classe Prenotazione contenente l'id identificativo e i nuovi valori.
-    * @throws IllegalArgumentException Se la prenotazione passata è null.
-    */
+     * @brief Aggiorna i dati di un'istanza di Prenotazione già presente nel sistema di persistenza.
+     *
+     * @pre prenotazione != null
+     * @post I dati della prenotazione corrispondente all'id di prenotazione sono stati aggiornati nel sistema di persistenza.
+     *
+     * @param[in] prenotazione Oggetto della classe Prenotazione contenente l'id della prenotazione da aggiornare e i nuovi valori.
+     * @throws IllegalArgumentException Se la prenotazione passata è nulla.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante l'aggiornamento.
+     */
     @Override
     public void aggiorna(Prenotazione prenotazione) throws DatabaseNonTrovatoException {
         if (prenotazione == null) {
@@ -172,11 +177,11 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
 
         String sql = "UPDATE prenotazioni SET id_aula = ?, email_docente = ?, tipo_attivita = ?, " +
                      "denominazione_corso = ?, data = ?, ora_inizio = ?, ora_fine = ?, " +
-                     "ricorrente = ?, id_prenotazione_ricorrente = ?, data_termine_ricorrente = ? "+
-                "WHERE id = ?";
-        
-        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            
+                     "ricorrente = ?, id_prenotazione_ricorrente = ?, data_termine_ricorrente = ? " +
+                     "WHERE id = ?";
+
+        try (Connection conn = dbManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
             pstmt.setString(1, prenotazione.getAula().getId());
             pstmt.setString(2, prenotazione.getDocente().getEmail());
             pstmt.setString(3, prenotazione.getTipo().name());
@@ -186,37 +191,39 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
             pstmt.setString(7, prenotazione.getOraFine().toString());
             pstmt.setInt(8, prenotazione.isRicorrente() ? 1 : 0);
             pstmt.setString(9, prenotazione.getIdPrenotazioneRicorrente());
-            pstmt.setString(10, prenotazione.getDataTerminePrenotazioneRicorrente() != null? prenotazione.getDataTerminePrenotazioneRicorrente().toString(): null);
-            
+            pstmt.setString(10, prenotazione.getDataTerminePrenotazioneRicorrente() != null ? prenotazione.getDataTerminePrenotazioneRicorrente().toString() : null);
+
             pstmt.setString(11, prenotazione.getId());
             pstmt.executeUpdate();
-                
+
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'aggiornamento della prenotazione sul database: " + e.getMessage(), e);
         }
     }
 
     /**
-    * @brief Elimina un'istanza di Prenotazione dal database SQLite tramite il suo identificativo.
-    *
-    * @pre id != null && !id.trim().isEmpty()
-    * @post La prenotazione con id corrispondente è stata eliminata dal database SQLite.
-    *
-    * @param[in] id Identificativo univoco della prenotazione da eliminare.
-    * @throws IllegalArgumentException Se l'id passato è nullo o vuoto.
-    */
+     * @brief Elimina un'istanza di Prenotazione dal sistema di persistenza individuandola tramite il suo id.
+     *
+     * @pre id != null && !id.trim().isEmpty()
+     * @post La prenotazione con identificativo pari a id non è più presente nel sistema di persistenza.
+     *
+     * @param[in] id Codice identificativo univoco della prenotazione da eliminare.
+     * @throws IllegalArgumentException Se l'id passato è nullo o vuoto.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante l'eliminazione.
+     */
     @Override
-    public void elimina(String id)  throws DatabaseNonTrovatoException{
+    public void elimina(String id) throws DatabaseNonTrovatoException {
         if (id == null || id.trim().isEmpty()) {
             throw new IllegalArgumentException("L'id della prenotazione da eliminare non può essere nullo o vuoto");
         }
         String sql = "DELETE FROM prenotazioni WHERE id = ?";
-        
+
         try (Connection conn = dbManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            
+
             pstmt.setString(1, id);
             pstmt.executeUpdate();
-            
+
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'eliminazione della prenotazione dal database: " + e.getMessage(), e);
         }
@@ -227,11 +234,14 @@ public class PrenotazioneDAO implements PrenotazioneDAOInterface {
      *
      * @pre prenotazioni != null && !prenotazioni.isEmpty()
      * @post Il sistema di persistenza non contiene alcuna prenotazione presente nella lista passata come parametro.
-     * 
-     * @param[in] prenotazioni Lista contentente le prenotazioni da eliminare.
+     *
+     * @param[in] prenotazioni Lista contenente le prenotazioni da eliminare.
+     * @throws IllegalArgumentException Se la lista è nulla, vuota o contiene elementi non validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante l'eliminazione.
      */
     @Override
-    public void elimina(List<Prenotazione> prenotazioni)  throws DatabaseNonTrovatoException{
+    public void elimina(List<Prenotazione> prenotazioni) throws DatabaseNonTrovatoException {
         if (prenotazioni == null || prenotazioni.isEmpty()) {
             throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
         }

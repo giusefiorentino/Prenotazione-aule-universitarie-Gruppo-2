@@ -5,8 +5,6 @@
  * Maggiori informazioni e dettagli riguardo il file e i suoi elementi sono presenti nel progetto.
  *
  * @author Gruppo2
- * 
- * 
  */
 package it.unisa.diem.softeng.service;
 
@@ -42,6 +40,7 @@ public class DocenteService {
      *       docenti contiene i dati caricati dalla persistenza.
      *
      * @param[in] docenteDAO Oggetto responsabile del salvataggio delle informazioni in maniera persistente.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto durante il caricamento iniziale.
      */
     public DocenteService(DocenteDAOInterface docenteDAO) throws DatabaseNonTrovatoException {
         this.docenteDAO = docenteDAO;
@@ -51,9 +50,9 @@ public class DocenteService {
     /**
      * @brief Restituisce una email istituzionale univoca da assegnare ad un docente.
      *
-     * Genera l'indirizzo nel formato "iniziale.cognomeN@studenti.unisa.it" assegnando
-     * il primo numero intero positivo disponibile a partire da 1 (es. "m.rossi1@studenti.unisa.it",
-     * oppure "m.rossi4@studenti.unisa.it" se ne esistono già 3 con la stessa iniziale e cognome).
+     * Genera l'indirizzo nel formato "iniziale.cognomeN@docenti.unisa.it" assegnando
+     * il primo numero intero positivo disponibile a partire da 1 (es. "m.rossi1@docenti.unisa.it",
+     * oppure "m.rossi4@docenti.unisa.it" se ne esistono già 3 con la stessa iniziale e cognome).
      *
      * @pre nome != null && !nome.trim().isEmpty() && cognome != null && !cognome.trim().isEmpty()
      * @post Restituisce una stringa email non nulla, non vuota e non ancora presente tra i docenti registrati.
@@ -88,7 +87,7 @@ public class DocenteService {
         if (nome == null || nome.trim().isEmpty() || cognome == null || cognome.trim().isEmpty()) {
             return false;
         }
-        if(!nome.matches("[\\p{L} ']+") || !cognome.matches("[\\p{L} ']+")){
+        if (!nome.matches("[\\p{L} ']+") || !cognome.matches("[\\p{L} ']+")) {
             return false;
         }
         return true;
@@ -103,6 +102,7 @@ public class DocenteService {
      * @param[in] nome Nome del docente.
      * @param[in] cognome Cognome del docente.
      * @throws ValidazioneException Se i dati inseriti non sono validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public void aggiungiDocente(String nome, String cognome) throws ValidazioneException, DatabaseNonTrovatoException {
         if (!controlloAttributi(nome, cognome)) {
@@ -129,6 +129,7 @@ public class DocenteService {
      * @param[in] docente Oggetto Docente selezionato da modificare.
      * @return Il nuovo oggetto Docente aggiornato (con la nuova email istituzionale).
      * @throws ValidazioneException Se il docente non esiste o se i nuovi dati inseriti non sono validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
     public Docente modificaDocente(String nome, String cognome, Docente docente) throws ValidazioneException, DatabaseNonTrovatoException {
         if (docente == null || !docenti.containsKey(docente.getEmail())) {
@@ -155,14 +156,16 @@ public class DocenteService {
      *
      * @pre docentiDaEliminare != null && !docentiDaEliminare.isEmpty()
      * @post Il sistema di persistenza non contiene alcun docente presente nella lista passata come parametro.
-     * 
-     * @param[in] docentiDaEliminare Lista contentente i docenti da eliminare.
+     *
+     * @param[in] docentiDaEliminare Lista contenente i docenti da eliminare.
+     * @throws ValidazioneException Se la lista dei docenti da eliminare è nulla o vuota.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
      */
-    public void eliminaDocenti(List<Docente> docentiDaEliminare) throws ValidazioneException, DatabaseNonTrovatoException{
+    public void eliminaDocenti(List<Docente> docentiDaEliminare) throws ValidazioneException, DatabaseNonTrovatoException {
         if (docentiDaEliminare == null || docentiDaEliminare.isEmpty()) {
             throw new ValidazioneException("Docenti da eliminare non validi.");
         }
-        
+
         docenteDAO.elimina(docentiDaEliminare);
         for (Docente d : docentiDaEliminare) {
             docenti.remove(d.getEmail());
@@ -170,7 +173,7 @@ public class DocenteService {
     }
 
     /**
-     * @brief Filtra e restituisce i docenti che contengono il testo cercato (nel nome, cognome o email).
+     * @brief Filtra e restituisce i docenti che contengono il testo cercato (nel nome o cognome).
      *
      * @post Restituisce una lista non nulla contenente tutti e soli i docenti in docenti che soddisfano il filtro di ricerca,
      *       senza modificare lo stato interno.
@@ -183,17 +186,16 @@ public class DocenteService {
         if (filtroTesto == null || filtroTesto.trim().isEmpty()) {
             return tuttiOrdinati;
         }
-        String filtro = (filtroTesto == null) ? "" : filtroTesto.trim().toLowerCase();
+        String filtro = filtroTesto.trim().toLowerCase();
 
         List<Docente> risultati = new ArrayList<>();
         for (Docente d : tuttiOrdinati) {
-            if(d!= null ){
+            if (d != null) {
                 if (d.getCognome().toLowerCase().contains(filtro)
-                    || d.getNome().toLowerCase().contains(filtro)) {
+                        || d.getNome().toLowerCase().contains(filtro)) {
                     risultati.add(d);
                 }
             }
-            
         }
         return risultati;
     }

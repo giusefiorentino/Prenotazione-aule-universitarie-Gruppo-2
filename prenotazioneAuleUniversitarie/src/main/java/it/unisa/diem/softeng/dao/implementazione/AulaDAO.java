@@ -48,22 +48,25 @@ public class AulaDAO implements AulaDAOInterface {
     }
 
     /**
-     * @brief Salva una nuova istanza di Aula nel database SQLite.
+     * @brief Salva una nuova istanza di Aula nel sistema di persistenza.
      *
      * @pre aula != null
-     * @post L'istanza di Aula passata come parametro è salvata nella tabella "aule" del database.
+     * @post L'istanza di Aula passata come parametro è salvata in maniera persistente.
      *
      * @param[in] aula Oggetto della classe Aula da salvare.
+     * @throws IllegalArgumentException Se l'aula passata è nulla.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante il salvataggio.
      */
     @Override
-    public void salva(Aula aula) throws DatabaseNonTrovatoException{
+    public void salva(Aula aula) throws DatabaseNonTrovatoException {
         if (aula == null) {
             throw new IllegalArgumentException("L'aula da salvare non può essere null");
         }
 
         String sql = "INSERT INTO aule (id_aula, nome, edificio, piano, capienza) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, aula.getId());
             pstmt.setString(2, aula.getNome().toUpperCase());
@@ -78,22 +81,25 @@ public class AulaDAO implements AulaDAOInterface {
     }
 
     /**
-     * @brief Aggiorna i dati di un'istanza di Aula già presente nel database SQLite.
+     * @brief Aggiorna i dati di un'istanza di Aula già presente nel sistema di persistenza.
      *
      * @pre aula != null
-     * @post I dati dell'aula corrispondente all'id di aula sono stati aggiornati nel database.
+     * @post I dati dell'aula corrispondente all'id di aula sono stati aggiornati nel sistema di persistenza.
      *
      * @param[in] aula Oggetto della classe Aula contenente l'id dell'aula da aggiornare e i nuovi valori.
+     * @throws IllegalArgumentException Se l'aula passata è nulla.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante l'aggiornamento.
      */
     @Override
-    public void aggiorna(Aula aula) throws DatabaseNonTrovatoException{
+    public void aggiorna(Aula aula) throws DatabaseNonTrovatoException {
         if (aula == null) {
             throw new IllegalArgumentException("L'aula da aggiornare non può essere null");
         }
 
         String sql = "UPDATE aule SET nome = ?, edificio = ?, piano = ?, capienza = ? WHERE id_aula = ?";
 
-        try (Connection conn = dbManager.getConnection();PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbManager.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, aula.getNome().toUpperCase());
             pstmt.setString(2, aula.getEdificio().toUpperCase());
@@ -102,7 +108,7 @@ public class AulaDAO implements AulaDAOInterface {
             pstmt.setString(5, aula.getId());
 
             pstmt.executeUpdate();
-            
+
         } catch (SQLException e) {
             throw new RuntimeException("Errore durante l'aggiornamento dell'aula sul database: " + e.getMessage(), e);
         }
@@ -111,12 +117,16 @@ public class AulaDAO implements AulaDAOInterface {
     /**
      * @brief Elimina tutte le istanze di Aula presenti nella lista passata come parametro.
      *
+     * @pre aule != null && !aule.isEmpty()
      * @post Il sistema di persistenza non contiene alcuna aula presente nella lista passata come parametro.
-     * 
-     * @param[in] prenotazioni Lista contentente le aule da eliminare.
+     *
+     * @param[in] aule Lista contenente le aule da eliminare.
+     * @throws IllegalArgumentException Se la lista è nulla, vuota o contiene elementi non validi.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante l'eliminazione.
      */
     @Override
-    public void elimina(List<Aula> aule) throws DatabaseNonTrovatoException{
+    public void elimina(List<Aula> aule) throws DatabaseNonTrovatoException {
         if (aule == null || aule.isEmpty()) {
             throw new IllegalArgumentException("La lista degli elementi da eliminare non può essere nulla o vuota.");
         }
@@ -143,15 +153,17 @@ public class AulaDAO implements AulaDAOInterface {
     }
 
     /**
-     * @brief Restituisce una mappa composta da tutte le istanze delle aule presenti nel database SQLite.
+     * @brief Restituisce una mappa composta da tutte le istanze delle aule presenti sul sistema di persistenza.
      *
-     * @post Restituisce una mappa non nulla (eventualmente vuota) contenente tutte le istanze di
-     *       Aula recuperate dal database SQLite, indicizzate per id.
+     * @post Restituisce una mappa non nulla (eventualmente vuota)
+     *       contenente tutte le istanze di Aula recuperate dal database SQLite, indicizzate per id.
      *
      * @return Mappa contenente oggetti di tipo Aula associati al proprio identificativo.
+     * @throws DatabaseNonTrovatoException Se il file del database non viene trovato o è vuoto.
+     * @throws RuntimeException Se si verifica un errore SQL durante il caricamento.
      */
     @Override
-    public Map<String, Aula> caricaTutti() throws DatabaseNonTrovatoException{
+    public Map<String, Aula> caricaTutti() throws DatabaseNonTrovatoException {
         Map<String, Aula> auleMap = new HashMap<>();
         String sql = "SELECT id_aula, nome, edificio, piano, capienza FROM aule";
 

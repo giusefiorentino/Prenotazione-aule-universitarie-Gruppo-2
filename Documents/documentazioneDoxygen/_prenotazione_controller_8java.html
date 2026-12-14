@@ -114,7 +114,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazione_
 
 <p>Definizione della classe PrenotazioneController.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unisa.diem.softeng.model.Aula;</code><br />
+<div class="textblock"><code>import it.unisa.diem.softeng.exception.ConflittoPrenotazioneException;</code><br />
+<code>import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;</code><br />
+<code>import it.unisa.diem.softeng.exception.ValidazioneException;</code><br />
+<code>import it.unisa.diem.softeng.model.Aula;</code><br />
 <code>import it.unisa.diem.softeng.model.Docente;</code><br />
 <code>import it.unisa.diem.softeng.model.Prenotazione;</code><br />
 <code>import it.unisa.diem.softeng.model.TipoAttivita;</code><br />
@@ -123,20 +126,52 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazione_
 <code>import it.unisa.diem.softeng.service.PrenotazioneService;</code><br />
 <code>import java.time.LocalDate;</code><br />
 <code>import java.time.LocalTime;</code><br />
+<code>import java.time.format.DateTimeFormatter;</code><br />
+<code>import java.time.format.DateTimeParseException;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.HashSet;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Optional;</code><br />
+<code>import java.util.Set;</code><br />
+<code>import java.util.TreeSet;</code><br />
+<code>import java.util.function.Supplier;</code><br />
+<code>import java.util.stream.Collectors;</code><br />
+<code>import javafx.application.Platform;</code><br />
+<code>import javafx.beans.binding.BooleanBinding;</code><br />
+<code>import javafx.beans.property.SimpleStringProperty;</code><br />
+<code>import javafx.collections.FXCollections;</code><br />
+<code>import javafx.collections.ListChangeListener;</code><br />
+<code>import javafx.collections.ObservableList;</code><br />
 <code>import javafx.event.ActionEvent;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonBar;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
 <code>import javafx.scene.control.CheckBox;</code><br />
 <code>import javafx.scene.control.ComboBox;</code><br />
+<code>import javafx.scene.control.DateCell;</code><br />
 <code>import javafx.scene.control.DatePicker;</code><br />
+<code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.scene.control.ListCell;</code><br />
+<code>import javafx.scene.control.SelectionMode;</code><br />
+<code>import javafx.scene.control.TableCell;</code><br />
+<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TableRow;</code><br />
 <code>import javafx.scene.control.TableView;</code><br />
 <code>import javafx.scene.control.TextField;</code><br />
-<code>import javafx.scene.control.Button;</code><br />
-<code>import javafx.scene.control.TableColumn;</code><br />
+<code>import javafx.scene.control.TextFormatter;</code><br />
+<code>import javafx.scene.control.cell.PropertyValueFactory;</code><br />
+<code>import javafx.scene.input.KeyCode;</code><br />
+<code>import javafx.scene.input.KeyEvent;</code><br />
+<code>import javafx.scene.input.MouseEvent;</code><br />
+<code>import javafx.scene.layout.StackPane;</code><br />
+<code>import javafx.util.StringConverter;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Esofteng_2Econtroller_2EPrenotazioneController" id="r_it_2Eunisa_2Ediem_2Esofteng_2Econtroller_2EPrenotazioneController"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html">it.unisa.diem.softeng.controller.PrenotazioneController</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controller della vista dedicata alla gestione delle prenotazioni delle aule.  <a href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#details">Continua...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controller della vista dedicata alla gestione delle prenotazioni.  <a href="classit_1_1unisa_1_1diem_1_1softeng_1_1controller_1_1_prenotazione_controller.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>

@@ -115,14 +115,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_aula_d_a_o_8j
 <p>Definizione della classe AulaDAO.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import it.unisa.diem.softeng.dao.AulaDAOInterface;</code><br />
+<code>import it.unisa.diem.softeng.dao.DatabaseManager;</code><br />
+<code>import it.unisa.diem.softeng.exception.DatabaseNonTrovatoException;</code><br />
 <code>import it.unisa.diem.softeng.model.Aula;</code><br />
-<code>import java.util.ArrayList;</code><br />
+<code>import java.sql.Connection;</code><br />
+<code>import java.sql.PreparedStatement;</code><br />
+<code>import java.sql.ResultSet;</code><br />
+<code>import java.sql.SQLException;</code><br />
+<code>import java.sql.Statement;</code><br />
+<code>import java.util.HashMap;</code><br />
 <code>import java.util.List;</code><br />
+<code>import java.util.Map;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EAulaDAO" id="r_it_2Eunisa_2Ediem_2Esofteng_2Edao_2Eimplementazione_2EAulaDAO"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html">it.unisa.diem.softeng.dao.implementazione.AulaDAO</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.html" title="Interfaccia che dichiara i metodi di salvataggio e caricamento degli oggetti di classe Aula su sistem...">AulaDAOInterface</a>.  <a href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#details">Continua...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe che implementa l'interfaccia <a class="el" href="interfaceit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1_aula_d_a_o_interface.html" title="Interfaccia che dichiara le operazioni CRUD (Create, Read, Update, Delete) di persistenza per gli ogg...">AulaDAOInterface</a> mediante database SQLite.  <a href="classit_1_1unisa_1_1diem_1_1softeng_1_1dao_1_1implementazione_1_1_aula_d_a_o.html#details">Continua...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Package</h2></td></tr>

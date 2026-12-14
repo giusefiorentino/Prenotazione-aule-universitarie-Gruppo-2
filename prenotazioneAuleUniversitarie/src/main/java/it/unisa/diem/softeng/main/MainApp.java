@@ -25,6 +25,16 @@ import javafx.stage.Stage;
  */
 public class MainApp extends Application {
 
+    /**
+     * @brief Inizializza e mostra la finestra principale dell'applicazione JavaFX.
+     *
+     * @pre primaryStage != null
+     * @post La vista principale MainView.fxml è caricata nello stage e visualizzata all'utente.
+     *
+     * @param[in] primaryStage Finestra principale dell'applicazione fornita dal runtime JavaFX.
+     * @throws IllegalStateException Se il file MainView.fxml non viene trovato nel classpath.
+     * @throws Exception Se si verifica un errore durante il caricamento della vista o delle risorse grafiche.
+     */
     @Override
     public void start(Stage primaryStage) throws Exception {
         URL fxmlUrl = getClass().getResource("/it/unisa/diem/softeng/view/MainView.fxml");
@@ -56,6 +66,11 @@ public class MainApp extends Application {
         primaryStage.show();
     }
 
+    /**
+     * @brief Punto di ingresso principale dell'applicazione JavaFX.
+     *
+     * @param[in] args Argomenti passati da riga di comando.
+     */
     public static void main(String[] args) {
         launch(args);
     }
