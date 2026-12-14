@@ -47,6 +47,7 @@
 
                                 <TableView fx:id="prenotazioniTable" VBox.vgrow="ALWAYS">
                                     <columns>
+                                        <TableColumn fx:id="idCln" prefWidth="115.0" text="ID" />
                                         <TableColumn fx:id="aulaCln" prefWidth="115.0" text="AULA" />
                                         <TableColumn fx:id="docenteCln" prefWidth="150.0" text="DOCENTE" />
                                         <TableColumn fx:id="tipoCln" prefWidth="115.0" text="TIPO" />

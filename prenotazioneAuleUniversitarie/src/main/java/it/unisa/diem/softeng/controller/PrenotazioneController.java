@@ -69,6 +69,7 @@ import javafx.util.StringConverter;
 public class PrenotazioneController {
 
     @FXML private TableView<Prenotazione> prenotazioniTable; /**< Tabella per la visualizzazione dell'elenco delle prenotazioni. */
+    @FXML private TableColumn<Prenotazione, String> idCln; /**< Colonna della tabella relativa all'id della prenotazione. */
     @FXML private TableColumn<Prenotazione, String> aulaCln; /**< Colonna della tabella relativa all'aula prenotata. */
     @FXML private TableColumn<Prenotazione, String> docenteCln; /**< Colonna della tabella relativa al docente associato. */
     @FXML private TableColumn<Prenotazione, TipoAttivita> tipoCln; /**< Colonna della tabella relativa alla tipologia di attività. */
@@ -145,6 +146,7 @@ public class PrenotazioneController {
         configuraFormatoData(dataFineRicorrenzaPicker, dateFormatter,
                 () -> (dataPicker.getValue() != null) ? dataPicker.getValue() : LocalDate.now());
 
+        idCln.setCellValueFactory(new PropertyValueFactory<>("id"));        
         aulaCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAula() != null ? cellData.getValue().getAula().toString().toUpperCase() : ""));
         docenteCln.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getDocente() != null ? cellData.getValue().getDocente().getCognome() + " " + cellData.getValue().getDocente().getNome() : ""));
         tipoCln.setCellValueFactory(new PropertyValueFactory<>("tipo"));
@@ -762,29 +764,6 @@ public class PrenotazioneController {
     @FXML
     private void handleCercaPrenotazione(ActionEvent event) {
         aggiornaTabella();
-        /*String testo = (cercaField != null && cercaField.getText() != null)
-                ? cercaField.getText().trim().toLowerCase()
-                : "";
-
-        if (testo.isEmpty()) {
-            aggiornaTabella();
-            return;
-        }
-
-        List<Prenotazione> filtrate = new ArrayList<>();
-        for (Prenotazione p : prenotazioneService.getTuttePrenotazioni().values()) {
-            boolean matchAula = p.getAula() != null && p.getAula().toString().toLowerCase().contains(testo);
-            boolean matchDocente = p.getDocente() != null
-                    && (p.getDocente().getNome().toLowerCase().contains(testo)
-                    || p.getDocente().getCognome().toLowerCase().contains(testo));
-            boolean matchTipo = p.getTipo() != null && p.getTipo().toString().toLowerCase().contains(testo);
-            boolean matchCorso = p.getDenominazioneCorso() != null && p.getDenominazioneCorso().toLowerCase().contains(testo);
-
-            if (matchAula || matchDocente || matchTipo || matchCorso) {
-                filtrate.add(p);
-            }
-        }
-        prenotazioni.setAll(filtrate);*/
     }
 
     /**

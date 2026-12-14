@@ -38,10 +38,10 @@
                                     <children>
                                         <Label style="-fx-font-size: 18px;" text="🔍" />
                                         <TextField fx:id="cercaField" onAction="#handleCercaAula" promptText="Cerca per nome o edificio..." styleClass="campo-ricerca-trasparente" HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="cercaDisponibilitaButton" onAction="#handleApriFiltroDisponibilita" styleClass="btn-filtro-pillola" text="Disponibilità" />
-                                        <Button fx:id="resetFiltroDisponibilitaButton" managed="false" onAction="#handleResetDisponibilita" styleClass="btn-reset-filtro" text="✕" visible="false">
+                                        <Button fx:id="filtriButton" onAction="#handleApriFiltri" styleClass="btn-filtro-pillola" text="Filtri" />
+                                        <Button fx:id="resetFiltriButton" managed="false" onAction="#handleResetFiltri" styleClass="btn-reset-filtro" text="✕" visible="false">
                                             <tooltip>
-                                                <Tooltip text="Rimuovi filtro disponibilità" />
+                                                <Tooltip text="Rimuovi filtri" />
                                             </tooltip>
                                         </Button>
                                     </children>
@@ -51,6 +51,7 @@
 
                                 <TableView fx:id="auleTable" VBox.vgrow="ALWAYS">
                                     <columns>
+                                        <TableColumn fx:id="idCln" prefWidth="200.0" text="ID" />
                                         <TableColumn fx:id="nomeCln" prefWidth="200.0" text="NOME" />
                                         <TableColumn fx:id="edificioCln" prefWidth="180.0" text="EDIFICIO" />
                                         <TableColumn fx:id="pianoCln" prefWidth="100.0" text="PIANO" />
@@ -153,12 +154,12 @@
                     </children>
                 </StackPane>
 
-                <!-- FORM RICERCA AULE DISPONIBILI PER DATA E FASCIA ORARIA -->
-                <StackPane fx:id="disponibilitaOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
+                <!-- FORM FILTRA AULE PER DATA, FASCIA ORARIA E/O CAPIENZA MINIMA -->
+                <StackPane fx:id="filtriOverlay" managed="false" style="-fx-background-color: rgba(0,0,0,0.45);" visible="false">
                     <children>
                         <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="520.0" spacing="22.0" style="-fx-background-color: #ffffff; -fx-border-color: #111111; -fx-border-width: 1.8px; -fx-border-radius: 18px; -fx-background-radius: 18px; -fx-padding: 28px 34px;">
                             <children>
-                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Cerca Aule Disponibili" />
+                                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Filtra Aule" />
 
                                 <VBox spacing="14.0">
                                     <children>
@@ -182,17 +183,24 @@
                                                 <TextField fx:id="dispOraFineField" promptText="HH:mm" styleClass="form-campo" HBox.hgrow="ALWAYS" />
                                             </children>
                                         </HBox>
+
+                                        <HBox styleClass="form-riga">
+                                            <children>
+                                                <Label styleClass="form-etichetta" text="CAPIENZA MINIMA" />
+                                                <TextField fx:id="capienzaMinimaField" promptText="Es. 50" styleClass="form-campo" HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
                                     </children>
                                 </VBox>
 
                                 <HBox alignment="CENTER" spacing="36.0">
                                     <children>
-                                        <Button fx:id="confermaDisponibilitaButton" onAction="#handleConfermaDisponibilita" styleClass="btn-cerchio-grande, btn-conferma-attivo" text="✓">
+                                        <Button fx:id="confermaFiltriButton" onAction="#handleConfermaFiltri" styleClass="btn-cerchio-grande, btn-conferma-attivo" text="✓">
                                             <tooltip>
-                                                <Tooltip text="Cerca disponibili" />
+                                                <Tooltip text="Applica filtri" />
                                             </tooltip>
                                         </Button>
-                                        <Button fx:id="annullaDisponibilitaButton" onAction="#handleChiudiFiltroDisponibilita" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
+                                        <Button fx:id="annullaFiltriButton" onAction="#handleChiudiFiltroFiltri" styleClass="btn-cerchio-grande, btn-annulla-attivo" text="✕">
                                             <tooltip>
                                                 <Tooltip text="Annulla" />
                                             </tooltip>

@@ -214,7 +214,7 @@ public class AulaService {
 
     for (Aula a : aule.values()) {
         if (a.getCapienza() >= capienzaMinima) {
-            boolean matchTesto = filtro.isEmpty() || a.getNome().toLowerCase().contains(filtro) || a.getEdificio().toLowerCase().contains(filtro);
+            boolean matchTesto = filtro.isEmpty() || a.getId().toLowerCase().contains(filtro) || a.getNome().toLowerCase().contains(filtro) || a.getEdificio().toLowerCase().contains(filtro);
 
             if (matchTesto) {
                 risultati.add(a);
@@ -246,6 +246,31 @@ public class AulaService {
             }
         }
         return auleDisponibili;
+    }
+    
+    /**
+     * @brief Filtra le aule in base al testo, alla capienza minima e/o alla disponibilità oraria.
+     *
+     * @pre capienzaMinima >= 0
+     * @post Restituisce la lista delle aule che soddisfano tutti i criteri impostati, senza modificare lo stato interno.
+     *
+     * @param[in] filtroTesto Testo da ricercare in nome o edificio (null o vuoto per nessun filtro testuale).
+     * @param[in] capienzaMinima Numero minimo di posti richiesti (0 se non filtrato per capienza).
+     * @param[in] idAuleOccupate Lista degli ID delle aule occupate nella fascia oraria richiesta (null se il filtro orario non è attivo).
+     * @return Lista delle aule filtrate.
+     */
+    public List<Aula> filtraAule(String filtroTesto, int capienzaMinima, List<String> idAuleOccupate) {
+        List<Aula> candidate = cercaAule(filtroTesto, capienzaMinima);
+        if (idAuleOccupate == null) {
+            return candidate;
+        }
+        List<Aula> risultati = new ArrayList<>();
+        for (Aula a : candidate) {
+            if (!idAuleOccupate.contains(a.getId())) {
+                risultati.add(a);
+            }
+        }
+        return risultati;
     }
 
     /**

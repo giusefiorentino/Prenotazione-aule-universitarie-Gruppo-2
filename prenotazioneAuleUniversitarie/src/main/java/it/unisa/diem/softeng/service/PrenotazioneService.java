@@ -473,7 +473,8 @@ public class PrenotazioneService {
         List<Prenotazione> risultati = new ArrayList<>();
         for (Prenotazione p : tuttiOrdinati) {
             if(p.getAula() != null && p.getDocente() != null && p.getDenominazioneCorso() != null){
-                if (p.getAula().toString().toLowerCase().contains(filtro)
+                if (p.getId().toLowerCase().contains(filtro)
+                        || p.getAula().toString().toLowerCase().contains(filtro)
                         || p.getDocente().toString().toLowerCase().contains(filtro)
                         || p.getData().toString().toLowerCase().contains(filtro)
                         || p.getDenominazioneCorso().toLowerCase().contains(filtro)
